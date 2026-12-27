@@ -4,26 +4,26 @@
   "zip": "minseo_golf_offline_pack_20261227.zip",
   "built_at": "2026-12-27 (Asia/Seoul)",
   "baseline": {
-    "tgm_units": 47,
+    "tgm_units": 49,
     "tgm_guide": 1,
     "symptoms": 30,
     "concepts": 9,
     "code_dict": 128,
     "golf_home_cards": 30,
-    "study_sheet_images": 50,
+    "study_sheet_images": 52,
     "core_cards": 5
   },
   "excluded_need_server": [
     "스윙 랩 (a2dbef70-b5c9-414b-96b0-4051211ac0f2)",
     "골프 사진 (fbd8fd42-af60-4c5c-9acb-68ee204a326a)"
   ],
-  "file_count": 80,
-  "total_bytes": 15303012,
+  "file_count": 82,
+  "total_bytes": 15786928,
   "files": [
     {
       "path": "README.txt",
       "bytes": 4372,
-      "sha256": "61378e44a05d107521872721b77608c8c8f022696182ed1e2d4b6cfb964ed778"
+      "sha256": "b7421bc584ba2cfe78f99b603378738f72458771e3e3b0cda78f47c85d304968"
     },
     {
       "path": "cards/tgm_hash_terms_pp_pa_guide_20261227.png",
@@ -78,7 +78,7 @@
     {
       "path": "index.html",
       "bytes": 17039,
-      "sha256": "80aff068ed61d3e12aab8b7052dbbbed4f445fcb9296b1dc1313135731efd648"
+      "sha256": "e00a2e606765cf8d74f8a9b97dfb5efae6f2917932b241de0e832619b33abc78"
     },
     {
       "path": "offline/golf_home/app.js",
@@ -88,7 +88,7 @@
     {
       "path": "offline/golf_home/data.js",
       "bytes": 335751,
-      "sha256": "0334219209648a78922e71551be463909208a104eaed00ebfa0e4f607b2a6c4d"
+      "sha256": "9dd1abe335bfb4169920c10b6fa0d739298de642c28aac5e161a05bfd41ae8a8"
     },
     {
       "path": "offline/golf_home/img/hash-guide.webp",
@@ -132,13 +132,13 @@
     },
     {
       "path": "offline/lesson_symptom_finder/data.js",
-      "bytes": 526330,
-      "sha256": "6b51cce07c6da8482e8824a92e070bde7873ac27f74100a7554f005decffcaeb"
+      "bytes": 549097,
+      "sha256": "8508771f413e925eecfa294a2988c5f61e7a1f1af27ba4158d9af405172736e4"
     },
     {
       "path": "offline/lesson_symptom_finder/index.html",
       "bytes": 3233,
-      "sha256": "7f5bf3caa0ca767d5d04aae73d42424ee3318077944a44e522c869e5d50fdb0d"
+      "sha256": "618f5bbab886f48ca1aabfcd5e746e4f293f6a2ee41ba7ae5ae920af0e2415b2"
     },
     {
       "path": "offline/lesson_symptom_finder/style.css",
@@ -157,8 +157,8 @@
     },
     {
       "path": "offline/tgm_study_cards/data.js",
-      "bytes": 879132,
-      "sha256": "d713116bca46ebe0b4e29c3a8368156865230879963f44350a2c9fd757f0260a"
+      "bytes": 982577,
+      "sha256": "36efba50512325374c0fcc7bd718b06186603c9e9e384412fefc6217e5e23b51"
     },
     {
       "path": "offline/tgm_study_cards/img/accumulator-combinations.webp",
@@ -221,9 +221,19 @@
       "sha256": "c1d4465cfdf78f837b86d20a674f00239af80dbf36fcba9f5d1fd777e657100b"
     },
     {
+      "path": "offline/tgm_study_cards/img/ch2-basic-power.webp",
+      "bytes": 179058,
+      "sha256": "7e79881d61ff43e4956fe93c6645213eb89645a1fa99e80059ab914b84d2ab61"
+    },
+    {
       "path": "offline/tgm_study_cards/img/ch2-directional-factors.webp",
       "bytes": 178352,
       "sha256": "7e8e9cde0500cc51b1e141e5ee360ef7ce17dde458564cbfcab518cb9dc38325"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/ch2-endless-belt.webp",
+      "bytes": 178646,
+      "sha256": "89cfe78c635d05bb0f9191a315e5b83a6d48cd48f153300fbfc1a261ce535379"
     },
     {
       "path": "offline/tgm_study_cards/img/ch2-impact-alignments.webp",
