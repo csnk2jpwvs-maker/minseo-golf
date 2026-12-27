@@ -1,0 +1,424 @@
+{
+  "name": "피클 독립 오프라인 백업 팩",
+  "folder": "tgm_offline_pack",
+  "zip": "minseo_golf_offline_pack_20261227.zip",
+  "built_at": "2026-12-27 (Asia/Seoul)",
+  "baseline": {
+    "tgm_units": 47,
+    "tgm_guide": 1,
+    "symptoms": 30,
+    "concepts": 9,
+    "code_dict": 128,
+    "golf_home_cards": 30,
+    "study_sheet_images": 50,
+    "core_cards": 5
+  },
+  "excluded_need_server": [
+    "스윙 랩 (a2dbef70-b5c9-414b-96b0-4051211ac0f2)",
+    "골프 사진 (fbd8fd42-af60-4c5c-9acb-68ee204a326a)"
+  ],
+  "file_count": 80,
+  "total_bytes": 15303012,
+  "files": [
+    {
+      "path": "README.txt",
+      "bytes": 4372,
+      "sha256": "61378e44a05d107521872721b77608c8c8f022696182ed1e2d4b6cfb964ed778"
+    },
+    {
+      "path": "cards/tgm_hash_terms_pp_pa_guide_20261227.png",
+      "bytes": 1355292,
+      "sha256": "8b566b67197bbd94e46f73c298fb08987d9d6d585c2c4b039503ff1ceea111e6"
+    },
+    {
+      "path": "cards/tgm_pa_photos_original_20261227.png",
+      "bytes": 657379,
+      "sha256": "7561e4f3311b62410ed71b369b2eb9101cfffe4a95a390009abbe2d3ef54671a"
+    },
+    {
+      "path": "cards/tgm_pp_photos_original_20261227.png",
+      "bytes": 118607,
+      "sha256": "26a3092b8278196b9cd88fb3faf15e1281da040d23990cfbfa8c6bd100158dc8"
+    },
+    {
+      "path": "cards/tgm_swing_assembler_recipe_20261227.png",
+      "bytes": 1774998,
+      "sha256": "a3a251a2d0a5979047be857e2d236ce14b7383eb1c825be9d43672957c2447c4"
+    },
+    {
+      "path": "cards/tgm_symptom_top10_cheatsheet_20261226.png",
+      "bytes": 475996,
+      "sha256": "c96f311b3cdbcc8692ea69d74e10ecff6811e11dc87475a06e1c18dc831f5718"
+    },
+    {
+      "path": "cards/thumb_tgm_hash_terms_pp_pa_guide_20261227.jpg",
+      "bytes": 158662,
+      "sha256": "4cc44b74878a87e0fe39ddbdc3d4b1ecdcd6363d7c69f91011c9e89325a3954b"
+    },
+    {
+      "path": "cards/thumb_tgm_pa_photos_original_20261227.jpg",
+      "bytes": 54258,
+      "sha256": "a93a61293aa94bfc81ab3cb986be9eaf80f44744b74a5e715041a1d98a2cb5ab"
+    },
+    {
+      "path": "cards/thumb_tgm_pp_photos_original_20261227.jpg",
+      "bytes": 23535,
+      "sha256": "911d79ff2b70870a3ee922f400bc6b8214ec741069ef57f5cb5da13950239f1e"
+    },
+    {
+      "path": "cards/thumb_tgm_swing_assembler_recipe_20261227.jpg",
+      "bytes": 240648,
+      "sha256": "4312ed32d682c14d86741a7109c5de83ccb35688917bc3d57139ec9c05f4eed1"
+    },
+    {
+      "path": "cards/thumb_tgm_symptom_top10_cheatsheet_20261226.jpg",
+      "bytes": 64375,
+      "sha256": "abe898d4efafb149e5aa11733631f056f45bb6f4dff4134b9210861694b89cc6"
+    },
+    {
+      "path": "index.html",
+      "bytes": 17039,
+      "sha256": "80aff068ed61d3e12aab8b7052dbbbed4f445fcb9296b1dc1313135731efd648"
+    },
+    {
+      "path": "offline/golf_home/app.js",
+      "bytes": 50002,
+      "sha256": "728da8e22800d6cc12e918a9bdc58f2b876e73c133c73c070942d6293ffa4c3f"
+    },
+    {
+      "path": "offline/golf_home/data.js",
+      "bytes": 335751,
+      "sha256": "0334219209648a78922e71551be463909208a104eaed00ebfa0e4f607b2a6c4d"
+    },
+    {
+      "path": "offline/golf_home/img/hash-guide.webp",
+      "bytes": 173290,
+      "sha256": "83be1e126ecf5c919f367c39cc071eff1d33cc029ed0b88bf96cc0c27c4bcaa8"
+    },
+    {
+      "path": "offline/golf_home/img/pa-orig.webp",
+      "bytes": 169694,
+      "sha256": "958c1ca55f00dc0747d69fe8a6cffa7e6927deaaa87ed7afc62b6a77b80bbcf8"
+    },
+    {
+      "path": "offline/golf_home/img/pp-orig.webp",
+      "bytes": 72626,
+      "sha256": "47dd3ea4109053d1402b4488e7ed8cc8b39923d04419b5c34d7b86c89050d3ad"
+    },
+    {
+      "path": "offline/golf_home/index.html",
+      "bytes": 65549,
+      "sha256": "d2f6d3d3e0cb4655e16b556f02d0e8ab7f057e366a2b123b6a7ce1b5ec6c89dd"
+    },
+    {
+      "path": "offline/golf_home/offline_patch.css",
+      "bytes": 342,
+      "sha256": "50496971670cff1c3c45f07ab22adaa630d4e71a51c8316c7c40fd3ae5fa2d7f"
+    },
+    {
+      "path": "offline/golf_home/style.css",
+      "bytes": 38192,
+      "sha256": "ac654d152bb6efc1805043f803fb8cc917428745b3ba135c3bb3883b3b5b19b3"
+    },
+    {
+      "path": "offline/lesson_symptom_finder/app.js",
+      "bytes": 34735,
+      "sha256": "f4180d1f47a41637de1922af50196f69677ede7b6edfc722c17d16a117e31547"
+    },
+    {
+      "path": "offline/lesson_symptom_finder/codes.js",
+      "bytes": 63052,
+      "sha256": "906cb1d590bf8a122fcfa7634da9a621c55af40978f5bce39f2522cd97a21ff3"
+    },
+    {
+      "path": "offline/lesson_symptom_finder/data.js",
+      "bytes": 526330,
+      "sha256": "6b51cce07c6da8482e8824a92e070bde7873ac27f74100a7554f005decffcaeb"
+    },
+    {
+      "path": "offline/lesson_symptom_finder/index.html",
+      "bytes": 3233,
+      "sha256": "7f5bf3caa0ca767d5d04aae73d42424ee3318077944a44e522c869e5d50fdb0d"
+    },
+    {
+      "path": "offline/lesson_symptom_finder/style.css",
+      "bytes": 25663,
+      "sha256": "c95378821ada5ae3b88dc3e7af8070b7dc20264fae5607ed6992868fe0bd37d3"
+    },
+    {
+      "path": "offline/offline_notice.html",
+      "bytes": 8005,
+      "sha256": "eac69be797f721d683299fb5b52f752f922f0d2c5d310cae7067f7a6de8167f4"
+    },
+    {
+      "path": "offline/tgm_study_cards/app.js",
+      "bytes": 33888,
+      "sha256": "454db05ccf02d52ccbb294295b9d80ace69c7d6d39fe31c01254bbfe4360ace5"
+    },
+    {
+      "path": "offline/tgm_study_cards/data.js",
+      "bytes": 879132,
+      "sha256": "d713116bca46ebe0b4e29c3a8368156865230879963f44350a2c9fd757f0260a"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/accumulator-combinations.webp",
+      "bytes": 178180,
+      "sha256": "f6c0cdf9e6f5c81f0598d5db83426cfd13ee5b443c74a16adc2e9d6c764bafae"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/accumulators.webp",
+      "bytes": 85850,
+      "sha256": "fe93f01a6b1547420493ee007b0021b1ab7e0d69807f2e9f4d7bc4e76e496884"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/address.webp",
+      "bytes": 178428,
+      "sha256": "fda7a4e7dbdc5fc3729651af0bdd966bf650847381325814de16f7aeb79bfa3e"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/basic-grips.webp",
+      "bytes": 177516,
+      "sha256": "92db6ba2afef66793e6baf1cc21663c220dfff68480dc8729a1a5464947dba36"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/basic-plane-angles.webp",
+      "bytes": 177144,
+      "sha256": "f5b1a8bdb0cb56dcc99e295f61e2f867011269e65606946158b07e47cf1e705e"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/basic-requirements.webp",
+      "bytes": 177494,
+      "sha256": "451ca6c196821db21cd6f1e28705d271c28917c9817714396921b328242c33a1"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/ch1-inclined-plane.webp",
+      "bytes": 178856,
+      "sha256": "d9e6ccec09fe5fdaf1efda62e79a11b6ccb58fab87b43f7df53303372aa8662d"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/ch1-left-wrist.webp",
+      "bytes": 178100,
+      "sha256": "024f35a79cd296535755461b914991c47fd1216ff96c1043bd55dc6e38d3f78e"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/ch1-part1.webp",
+      "bytes": 178304,
+      "sha256": "19aa5ff344f3b5f865273a0c1d9fa34da38a5c6c58d31c4455a2ce0aeb86244a"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/ch1-part2.webp",
+      "bytes": 178064,
+      "sha256": "ed046194a50d9f63343843f2a1310e33a0b56dad1404a519bf47494c4c727471"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/ch1-pressure-points.webp",
+      "bytes": 178088,
+      "sha256": "1c9177124347a2c58f8bf754b053c8300e4d77974a5ac08277b2af19fc93359f"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/ch2-acceleration-wristcock.webp",
+      "bytes": 178032,
+      "sha256": "c1d4465cfdf78f837b86d20a674f00239af80dbf36fcba9f5d1fd777e657100b"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/ch2-directional-factors.webp",
+      "bytes": 178352,
+      "sha256": "7e8e9cde0500cc51b1e141e5ee360ef7ce17dde458564cbfcab518cb9dc38325"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/ch2-impact-alignments.webp",
+      "bytes": 177344,
+      "sha256": "6c4031ebaba630c1099fbe702ca5b1213f8f84366d8c8c823986486df1b69341"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/ch2-part1.webp",
+      "bytes": 177916,
+      "sha256": "7624028d446ca2b1cde2b249f5ba954741736cb44d8c465c9057e5b94d26ff83"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/ch2-plane-hinge-motion.webp",
+      "bytes": 178766,
+      "sha256": "abff6713417bbe98b9c7864f0ef2ec677a2e39791100bb34ed6935b3abff7627"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/drag-loading-swinging.webp",
+      "bytes": 178706,
+      "sha256": "22abdd97313c0ce68cb0896471de66a4d164b6707341993570745270a9145ecc"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/drive-loading-hitting.webp",
+      "bytes": 176268,
+      "sha256": "4d46c940e9b01f712b1b247edb1d88a5a78490293a9debbcb4b986c3b7e81bec"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/foot-action.webp",
+      "bytes": 169316,
+      "sha256": "c1ac5e3bb2984794c8165ffb13cd2bb2e35726428d8f01283663138340209068"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/grip-types.webp",
+      "bytes": 178118,
+      "sha256": "cb46a1f3beb4f465ade3ad38741c9af3fbf9434fd31f11a5998252b2c1032d62"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/hash-guide.webp",
+      "bytes": 178976,
+      "sha256": "cd1aa16cc5127e09839d26c41efab0de98f48a438e562a38bac509444384509e"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/hash-pa-orig.webp",
+      "bytes": 169694,
+      "sha256": "958c1ca55f00dc0747d69fe8a6cffa7e6927deaaa87ed7afc62b6a77b80bbcf8"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/hash-pp-orig.webp",
+      "bytes": 106712,
+      "sha256": "78adf28489897b1ff2f24eb43191f6b1b66077a7df7a80f228250730024f2b57"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/hinge-actions-full.webp",
+      "bytes": 177780,
+      "sha256": "5b64f481e48dc26b8aa22c7ece40bfa5749d2729b086349c3ce515b31a4729c2"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/hinge.webp",
+      "bytes": 67946,
+      "sha256": "d6166c4ca2a6ad020905db8146befe5d32c6b49660e174265dec574b10c2cb0b"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/hip-action.webp",
+      "bytes": 137770,
+      "sha256": "2749d7a3f5c152c7208ce4491fe3dcf13205b456595c7279e6192d412290f1b4"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/hip.webp",
+      "bytes": 131158,
+      "sha256": "18d87158259c1e45aaf8b7edd5b249f9c2916301ac91dd4c827bb107d51f45da"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/imperatives.webp",
+      "bytes": 63780,
+      "sha256": "bab6668aba699c6b3dfdb0b7191a1728007ffce7c11cb64d2f1b57d1b87a8a0c"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/knee-action.webp",
+      "bytes": 179030,
+      "sha256": "8ee14071a7166a23b64564182d5ce946011a99c698e44bed9978fb35f03dea6e"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/lag-loading.webp",
+      "bytes": 177564,
+      "sha256": "1098a20e5cfbe2a642c6abe77c4e7907846264ece8e5c1f62005d896d768b6d4"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/left-wrist-action.webp",
+      "bytes": 178934,
+      "sha256": "cb38295d2ca7063b8e2985423a833dd1552bbd8e34ae10b1105649924715d364"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/mechanical-checklist.webp",
+      "bytes": 177890,
+      "sha256": "0a0d3f2169556ff4e2cb0abdbe45ad278894a8ef38ee6c745e3d55cce381d406"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/pivot.webp",
+      "bytes": 80196,
+      "sha256": "a84dee960cbdd0ff5b3e16c9b58d4ad3e0924a866b776064d9f93f86f6596c7b"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/plane-angle-variations.webp",
+      "bytes": 176482,
+      "sha256": "8899a69996351a1563d65bd9d23494d44232158e5a951e1e20c8db681161f807"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/plane-line.webp",
+      "bytes": 178282,
+      "sha256": "67e016397893c8aac798c96e5241727ccd7b69d2b18e03c176fb02756dacb81b"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/pp-assembly.webp",
+      "bytes": 176952,
+      "sha256": "94c0770812e2d7ff7880577f93a9ff7e6539ca1cd80334b13d9fc4f350319091"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/pp-delivery.webp",
+      "bytes": 178464,
+      "sha256": "d8165de70b3376b5fe3f4371b03a5f26a46f2e56edda9eef46dc2420590d3797"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/pp-loading.webp",
+      "bytes": 145854,
+      "sha256": "5f382ffa0842c45d87e1e440d48c1cf623075bd361561eadd5687ca85d4a9170"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/pp-release.webp",
+      "bytes": 178686,
+      "sha256": "a06030edc3e8a37b3f0d2cd4795dc31a6ebbaa345ce08d7cc56c669ba8ceead1"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/preface.webp",
+      "bytes": 179138,
+      "sha256": "13356995a6514eaa686c28cf0f6708c954e9f919a4718b2323b50234b0cba6b2"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/pressure-points-full.webp",
+      "bytes": 177188,
+      "sha256": "17fb4d1f46d965b9bb7af1e52cc10ff475761983418e614d479e7b8a95fefc0a"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/pressure.webp",
+      "bytes": 64912,
+      "sha256": "0254273c4329ca6096977d3e9b4da03215dfed99b4031fc9367a9126ae3fe0e0"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/shoulder.webp",
+      "bytes": 100906,
+      "sha256": "89f1a13e983738c71687045bf1fcd119bddb97160a04b1e4f86b6479584c57b8"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/snares.webp",
+      "bytes": 78500,
+      "sha256": "95deb0686c86c33c2bfacd9771677fe9796b6a2d3feb836a6af2fd734908fa74"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/stroke-patterns.webp",
+      "bytes": 176698,
+      "sha256": "7a15a45b29bca84deb7a0b540fba924123c3d976a36ef30d3fe505e5f59fbc60"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/strokes.webp",
+      "bytes": 177098,
+      "sha256": "f82baddebd0a4afdabd81341d2d7fdda3fb3104ae826c02884f3f22227aa97d3"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/the-computer.webp",
+      "bytes": 178758,
+      "sha256": "4dbe571cecd69673a9c12b6140e1c4d8975c322d50f652e0789c3d78f3c63569"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/the-fix.webp",
+      "bytes": 159204,
+      "sha256": "52a952e407884b5aa0756742c0ac1a1ea0ceb2112e08346e5521f3c5fe17f078"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/trigger-types.webp",
+      "bytes": 178094,
+      "sha256": "6d4551a5f0f92b7b46447684c8f7e1e7b4fb7b52276f2fa3d55786915412be80"
+    },
+    {
+      "path": "offline/tgm_study_cards/img/zones.webp",
+      "bytes": 63484,
+      "sha256": "026a664602e893f5e6a3377bf261137dfeacef258133c51925384d9ee7f94c09"
+    },
+    {
+      "path": "offline/tgm_study_cards/index.html",
+      "bytes": 699,
+      "sha256": "3c4e85ce03a87819247efde327ac280128766e133e9ca2d3092d4f9264629f0c"
+    },
+    {
+      "path": "offline/tgm_study_cards/style.css",
+      "bytes": 22696,
+      "sha256": "7be12f5f7b77f65f6b1768384b0675325cc53369f7f9672b799a3f1256ce2919"
+    }
+  ]
+}

@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF8F3">
+<title>오늘의 골프</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="offline_patch.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="top-inner">
+    <h1 class="brand">오늘의 골프</h1>
+    <p class="top-date" id="todayDate">오늘</p>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ═══════════════ 오늘 탭 ═══════════════ -->
+  <section id="panelToday" class="panel" aria-label="오늘">
+    <article class="card hero" id="heroCard" aria-labelledby="heroTitle">
+      <div class="hero-head">
+        <span class="tag" id="heroTag">오늘 3분 핵심</span>
+        <span class="hero-count" id="heroCount">1 / 30</span>
+      </div>
+      <h2 class="hero-title" id="heroTitle"></h2>
+      <div class="hero-analogy" id="heroAnalogy"></div>
+      <div class="line check-line">
+        <span class="line-mark" aria-hidden="true">✓</span>
+        <div class="line-body">
+          <span class="line-label">연습장 체크</span>
+          <span class="line-text" id="heroCheck"></span>
+        </div>
+      </div>
+      <div class="line say-line">
+        <div class="line-body">
+          <span class="line-label">회원한테 할 말</span>
+          <span class="line-text say-text" id="heroSay"></span>
+        </div>
+        <button type="button" class="copy-btn" id="heroCopy" aria-label="회원한테 할 말 복사">복사</button>
+      </div>
+      <button type="button" class="detail-toggle" id="heroDetailBtn" aria-expanded="false" aria-controls="heroDetail">원문 용어 · 공식 코드 · 세부 조건 자세히 <span class="caret" aria-hidden="true">▾</span></button>
+      <div class="detail" id="heroDetail" hidden></div>
+      <button type="button" class="next-btn" id="heroNext">다음 카드 <span aria-hidden="true">↻</span></button>
+    </article>
+
+    <section class="quick" aria-labelledby="quickTitle">
+      <h2 class="sec-title" id="quickTitle">바로 열기</h2>
+      <div class="quick-grid">
+        <a class="quick-tile" href="../lesson_symptom_finder/index.html">
+          <span class="qt-emoji" aria-hidden="true">🩺</span>
+          <span class="qt-name">증상 찾기</span>
+          <span class="qt-sub">회원 미스샷 3초 해결</span>
+        </a>
+        <a class="quick-tile" href="../tgm_study_cards/index.html">
+          <span class="qt-emoji" aria-hidden="true">🃏</span>
+          <span class="qt-name">TGM 카드</span>
+          <span class="qt-sub">단원별 요약·시트</span>
+        </a>
+        <a class="quick-tile" href="../offline_notice.html#swing-lab">
+          <span class="qt-emoji" aria-hidden="true">🔬</span>
+          <span class="qt-name">스윙 랩</span>
+          <span class="qt-sub">영상으로 자세 보기</span>
+          <span class="qt-tag">오프라인 미포함 · 안내</span>
+        </a>
+        <a class="quick-tile" href="../offline_notice.html#golf-photo">
+          <span class="qt-emoji" aria-hidden="true">🖼️</span>
+          <span class="qt-name">골프 사진</span>
+          <span class="qt-sub">내 메모 사진·영상</span>
+          <span class="qt-tag">오프라인 미포함 · 안내</span>
+        </a>
+      </div>
+      <button type="button" class="hash-guide" id="hashGuideBtn" aria-haspopup="dialog" aria-controls="hgBackdrop">
+        <span class="hash-guide-mark" aria-hidden="true">#️⃣</span>
+        <span class="hash-guide-body">
+          <span class="hash-guide-name">#용어 그림 (PP·PA #1~#4)</span>
+          <span class="hash-guide-sub">1초 암기 표 · 통합 카드 · 원문 사진</span>
+        </span>
+        <span class="hash-guide-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="hash-guide asm-guide" id="asmOpenBtn" aria-haspopup="dialog" aria-controls="asmBackdrop">
+        <span class="hash-guide-mark" aria-hidden="true">🧩</span>
+        <span class="hash-guide-body">
+          <span class="hash-guide-name">스윙 조립기 (5단계 레시피)</span>
+          <span class="hash-guide-sub">엔진→그립→플레인→릴리즈 · 궁합 체크 · 레슨 멘트</span>
+        </span>
+        <span class="hash-guide-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="hash-guide ms-guide" id="msOpenBtn" aria-haspopup="dialog" aria-controls="msBackdrop">
+        <span class="hash-guide-mark" aria-hidden="true">🏆</span>
+        <span class="hash-guide-body">
+          <span class="hash-guide-name">마스터 레슨 &amp; 말하기 사전</span>
+          <span class="hash-guide-sub">코치 5명 · 선수 3명 · 임진한·박하림 비유 &amp; 정석 영상</span>
+        </span>
+        <span class="hash-guide-go" aria-hidden="true">›</span>
+      </button>
+    </section>
+
+    <section class="card quiz" id="quizCard" aria-labelledby="quizTitle">
+      <div class="quiz-head">
+        <h2 class="quiz-title" id="quizTitle">1분 퀴즈</h2>
+        <span class="quiz-count" id="quizCount">오늘 0문제 풀었어요</span>
+      </div>
+      <p class="quiz-q" id="quizQ"></p>
+      <div class="quiz-opts" id="quizOpts" role="group" aria-label="보기"></div>
+      <div class="quiz-result" id="quizResult" hidden>
+        <p class="quiz-verdict" id="quizVerdict"></p>
+        <p class="quiz-why" id="quizWhy"></p>
+        <p class="quiz-exact" id="quizExact"></p>
+      </div>
+      <button type="button" class="next-quiz" id="quizNext" hidden>다음 문제 →</button>
+    </section>
+  </section>
+
+  <!-- ═══════════════ 레슨 탭 ═══════════════ -->
+  <section id="panelLesson" class="panel" aria-label="레슨" hidden>
+    <div class="panel-head">
+      <h2 class="panel-title">회원 미스샷, 3초에 찾기</h2>
+      <p class="panel-sub">증상을 누르면 딱 3줄만 나와요 — 왜 · 오늘 연습 · 회원한테 할 말</p>
+    </div>
+    <div class="sym-chips" id="symChips" role="group" aria-label="자주 나오는 미스샷 10개"></div>
+    <p class="lesson-foot">더 많은 증상(30개)은 <a href="../lesson_symptom_finder/index.html">증상 찾기</a>에서</p>
+  </section>
+
+  <!-- ═══════════════ 복습 탭 ═══════════════ -->
+  <section id="panelReview" class="panel" aria-label="복습" hidden>
+    <div class="prog card">
+      <div class="prog-top">
+        <span class="prog-title">핵심 개념 30장</span>
+        <span class="prog-text" id="progText">30장 중 0장 완료</span>
+      </div>
+      <div class="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progBar"><i id="progFill"></i></div>
+    </div>
+    <div class="cat-chips" id="catChips" role="group" aria-label="카테고리"></div>
+    <div class="review-list" id="reviewList"></div>
+  </section>
+
+</main>
+
+<nav class="nav" aria-label="탭 이동">
+  <div class="nav-inner">
+    <button type="button" class="nav-btn" id="navToday" data-tab="today" aria-current="page">오늘</button>
+    <button type="button" class="nav-btn" id="navLesson" data-tab="lesson">레슨</button>
+    <button type="button" class="nav-btn" id="navReview" data-tab="review">복습</button>
+  </div>
+</nav>
+
+<!-- 레슨 3초 카드 시트 -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">✕</button>
+    <p class="sheet-tag" id="sheetTag">현장 3초 카드</p>
+    <h2 class="sheet-title" id="sheetTitle"></h2>
+    <p class="sheet-sub" id="sheetSub"></p>
+    <ol class="three">
+      <li class="three-item">
+        <span class="three-num" aria-hidden="true">1</span>
+        <div class="three-body">
+          <span class="three-label">왜 생기나요</span>
+          <p class="three-text" id="sWhy"></p>
+        </div>
+      </li>
+      <li class="three-item">
+        <span class="three-num" aria-hidden="true">2</span>
+        <div class="three-body">
+          <span class="three-label">오늘 연습 1가지</span>
+          <p class="three-text" id="sDrill"></p>
+        </div>
+      </li>
+      <li class="three-item">
+        <span class="three-num" aria-hidden="true">3</span>
+        <div class="three-body">
+          <span class="three-label">회원한테 할 말</span>
+          <p class="three-text say-text" id="sSay"></p>
+          <button type="button" class="copy-btn" id="sCopy" aria-label="회원한테 할 말 복사">복사</button>
+        </div>
+      </li>
+    </ol>
+    <button type="button" class="detail-toggle" id="sDetailBtn" aria-expanded="false" aria-controls="sDetail">원문 용어 · 공식 코드 · 세부 조건 자세히 <span class="caret" aria-hidden="true">▾</span></button>
+    <div class="detail" id="sDetail" hidden></div>
+  </div>
+</div>
+
+<!-- #용어 그림 뷰어 (PP·PA #1~#4) -->
+<div class="hg-backdrop" id="hgBackdrop" hidden>
+  <div class="hg" id="hg" role="dialog" aria-modal="true" aria-labelledby="hgTitle">
+    <header class="hg-head">
+      <div class="hg-head-text">
+        <p class="hg-kicker">TGM 7판 #번호 용어 · CH 1 p.41·43 · CH 6 p.183~187 · CH 10 p.445~452</p>
+        <h2 class="hg-title" id="hgTitle">#용어 그림 — PP · PA #1~#4</h2>
+      </div>
+      <button type="button" class="hg-close" id="hgClose" aria-label="닫기">✕</button>
+    </header>
+
+    <div class="hg-scroll" id="hgScroll">
+      <section class="hg-memo" aria-labelledby="hgMemoTitle">
+        <div class="hg-memo-head">
+          <h3 class="hg-memo-title" id="hgMemoTitle">1초 암기 — PP #N ↔ PA #N ‘같은 번호 짝꿍’</h3>
+          <span class="hg-memo-src">원문 p.43 #03</span>
+        </div>
+        <ol class="hg-pairs">
+          <li class="hg-pair">
+            <span class="hg-side"><span class="hg-chip hg-pp">PP #1</span><span class="hg-pname">오른손 힐</span></span>
+            <span class="hg-arrow" aria-hidden="true">↔</span>
+            <span class="hg-side"><span class="hg-chip hg-pa">PA #1</span><span class="hg-pname">벤딩하는 오른팔</span></span>
+            <span class="hg-tag">근력 · 오른팔이 미는 곳</span>
+          </li>
+          <li class="hg-pair">
+            <span class="hg-side"><span class="hg-chip hg-pp">PP #2</span><span class="hg-pname">왼손 마지막 세 손가락</span></span>
+            <span class="hg-arrow" aria-hidden="true">↔</span>
+            <span class="hg-side"><span class="hg-chip hg-pa">PA #2</span><span class="hg-pname">왼 손목 콕킹</span></span>
+            <span class="hg-tag">속도 · 왼손이 코킹을 느끼는 곳</span>
+          </li>
+          <li class="hg-pair">
+            <span class="hg-side"><span class="hg-chip hg-pp">PP #3</span><span class="hg-pname">오른 검지 첫 관절</span></span>
+            <span class="hg-arrow" aria-hidden="true">↔</span>
+            <span class="hg-side"><span class="hg-chip hg-pa">PA #3</span><span class="hg-pname">왼 손목 회전</span></span>
+            <span class="hg-tag">전달 · 페이스·헤드를 느끼는 곳</span>
+          </li>
+          <li class="hg-pair">
+            <span class="hg-side"><span class="hg-chip hg-pp">PP #4</span><span class="hg-pname">왼팔-몸통 접촉면</span></span>
+            <span class="hg-arrow" aria-hidden="true">↔</span>
+            <span class="hg-side"><span class="hg-chip hg-pa">PA #4</span><span class="hg-pname">왼팔-왼어깨 앵글</span></span>
+            <span class="hg-tag">반지름 · 몸통 회전이 닿는 곳</span>
+          </li>
+        </ol>
+        <p class="hg-memo-foot">PP = 어디를 누르나(센서) · PA = 무엇이 힘을 내나(엔진) — <b>번호만 맞추면 끝!</b></p>
+        <p class="hg-memo-quote">“파워 어큐뮬레이터와 마찬가지로 15가지 조합을 만들며 일반적으로 ‘같은 번호’의 프레슈어 포인트에 의해 각 파워 어큐뮬레이터가 작동한다.” — CH 1 #03, p.43</p>
+      </section>
+
+      <div class="hg-tools">
+        <div class="hg-tabs" role="tablist" aria-label="그림 전환">
+          <button type="button" class="hg-tab" id="hgTabGuide" role="tab" aria-selected="true" aria-controls="hgStage">통합 카드</button>
+          <button type="button" class="hg-tab" id="hgTabPp" role="tab" aria-selected="false" aria-controls="hgStage">PP 원문 사진</button>
+          <button type="button" class="hg-tab" id="hgTabPa" role="tab" aria-selected="false" aria-controls="hgStage">PA 원문 사진</button>
+        </div>
+        <div class="hg-zoom-row">
+          <span class="hg-zoom-label" id="hgZoomLabel">확대</span>
+          <div class="hg-zoom" role="group" aria-labelledby="hgZoomLabel">
+            <button type="button" class="hg-zoom-btn" id="hgZoom10" aria-pressed="true">1×</button>
+            <button type="button" class="hg-zoom-btn" id="hgZoom15" aria-pressed="false">1.5×</button>
+            <button type="button" class="hg-zoom-btn" id="hgZoom20" aria-pressed="false">2×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hg-stage" id="hgStage" role="tabpanel" aria-label="용어 그림" data-zoom="1">
+        <img class="hg-img" id="hgImg" alt="#용어 그림 통합 카드 — PP #1~#4 프레슈어 포인트 · PA #1~#4 파워 어큐뮬레이터">
+      </div>
+      <p class="hg-cap" id="hgCap">통합 카드 — PP #1~#4 · PA #1~#4 (TGM 7판 원문 도해 + 직접 만든 카드)</p>
+      <p class="hg-err" id="hgErr" hidden>그림을 불러오지 못했어요. 잠시 뒤 다시 열어 보세요.</p>
+      <p class="hg-hint">1.5×·2×로 확대하면 그림을 좌우로 밀어서 볼 수 있어요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 🧩 스윙 조립기 (5단계 레시피) 뷰어 -->
+<div class="hg-backdrop asm-backdrop" id="asmBackdrop" hidden>
+  <div class="hg" id="asm" role="dialog" aria-modal="true" aria-labelledby="asmTitle">
+    <header class="hg-head">
+      <div class="hg-head-text">
+        <p class="hg-kicker">TGM 7판 · CH 12 12-1·12-2 · CH 10 10-1·10-2·10-6·10-10 · CH 2 #07 p.100</p>
+        <h2 class="hg-title" id="asmTitle">🧩 스윙 조립기 — 5단계 레시피</h2>
+      </div>
+      <button type="button" class="hg-close" id="asmClose" aria-label="닫기">✕</button>
+    </header>
+
+    <div class="hg-scroll" id="asmScroll">
+      <section class="asm-presets" aria-labelledby="asmPresetTitle">
+        <h3 class="asm-sec-title" id="asmPresetTitle">대표 완성 레시피 — 누르면 5단계가 한 번에 세팅돼요</h3>
+        <div class="asm-preset-row" role="group" aria-label="대표 완성 레시피 3개">
+          <button type="button" class="asm-preset" id="asmPresetSlice" data-preset="slice" aria-pressed="false">초보 슬라이서 교정</button>
+          <button type="button" class="asm-preset" id="asmPresetSwinger" data-preset="swinger" aria-pressed="true">부드러운 스윙어 (12-2)</button>
+          <button type="button" class="asm-preset" id="asmPresetHitter" data-preset="hitter" aria-pressed="false">파워 히터 / 펀치 샷 (12-1)</button>
+        </div>
+      </section>
+
+      <p class="asm-guide-note" id="asmGuideNote" hidden></p>
+
+      <section class="asm-step" aria-labelledby="asmStep1Title">
+        <div class="asm-step-head">
+          <h3 class="asm-step-title" id="asmStep1Title"><span class="asm-step-num">1단계</span> · 엔진</h3>
+          <span class="asm-step-warn">절대 섞기 금지!</span>
+        </div>
+        <div class="asm-opts" role="group" aria-labelledby="asmStep1Title">
+          <button type="button" class="asm-opt" id="asmEngineSwinger" data-step="engine" data-value="swinger" aria-pressed="true">
+            <span class="asm-opt-mark" aria-hidden="true">✓</span><span class="asm-opt-txt">스윙어 (원심력 · 12-2)</span>
+          </button>
+          <button type="button" class="asm-opt" id="asmEngineHitter" data-step="engine" data-value="hitter" aria-pressed="false">
+            <span class="asm-opt-mark" aria-hidden="true">✓</span><span class="asm-opt-txt">히터 (오른팔 밀기 · 12-1)</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="asm-step" aria-labelledby="asmStep2Title">
+        <div class="asm-step-head">
+          <h3 class="asm-step-title" id="asmStep2Title"><span class="asm-step-num">2단계</span> · 그립 + 손목</h3>
+        </div>
+        <div class="asm-opts" role="group" aria-labelledby="asmStep2Title">
+          <button type="button" class="asm-opt" id="asmGripNeutral" data-step="grip" data-value="neutral" aria-pressed="true">
+            <span class="asm-opt-mark" aria-hidden="true">✓</span><span class="asm-opt-txt">뉴트럴 그립 (균형)</span>
+          </button>
+          <button type="button" class="asm-opt" id="asmGripStrong" data-step="grip" data-value="strong" aria-pressed="false">
+            <span class="asm-opt-mark" aria-hidden="true">✓</span><span class="asm-opt-txt">스트롱 그립 (슬라이스 방지)</span>
+          </button>
+          <button type="button" class="asm-opt" id="asmGripWeak" data-step="grip" data-value="weak" aria-pressed="false">
+            <span class="asm-opt-mark" aria-hidden="true">✓</span><span class="asm-opt-txt">위크 그립 (훅 방지)</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="asm-step" aria-labelledby="asmStep3Title">
+        <div class="asm-step-head">
+          <h3 class="asm-step-title" id="asmStep3Title"><span class="asm-step-num">3단계</span> · 플레인 기울기</h3>
+        </div>
+        <div class="asm-opts" role="group" aria-labelledby="asmStep3Title">
+          <button type="button" class="asm-opt" id="asmPlaneShoulder" data-step="plane" data-value="shoulder" aria-pressed="true">
+            <span class="asm-opt-mark" aria-hidden="true">✓</span><span class="asm-opt-txt">어깨 플레인 (긴 턴·아크)</span>
+          </button>
+          <button type="button" class="asm-opt" id="asmPlaneElbow" data-step="plane" data-value="elbow" aria-pressed="false">
+            <span class="asm-opt-mark" aria-hidden="true">✓</span><span class="asm-opt-txt">팔꿈치 플레인 (짧은 턴·앵글)</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="asm-step" aria-labelledby="asmStep4Title">
+        <div class="asm-step-head">
+          <h3 class="asm-step-title" id="asmStep4Title"><span class="asm-step-num">4단계</span> · 릴리즈 (임팩트 구간)</h3>
+        </div>
+        <div class="asm-opts" role="group" aria-labelledby="asmStep4Title">
+          <button type="button" class="asm-opt" id="asmReleaseAuto" data-step="release" data-value="auto" aria-pressed="true">
+            <span class="asm-opt-mark" aria-hidden="true">✓</span><span class="asm-opt-txt">자동 풀림 (원심력 릴리즈)</span>
+          </button>
+          <button type="button" class="asm-opt" id="asmReleaseHold" data-step="release" data-value="hold" aria-pressed="false">
+            <span class="asm-opt-mark" aria-hidden="true">✓</span><span class="asm-opt-txt">유지·밀기 (오른팔 트러스트)</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="asm-step" aria-labelledby="asmStep5Title">
+        <div class="asm-step-head">
+          <h3 class="asm-step-title" id="asmStep5Title"><span class="asm-step-num">5단계</span> · 고정 3요소</h3>
+          <span class="asm-step-always">자동 체크 · 항상 고정</span>
+        </div>
+        <ul class="asm-fixed" aria-label="항상 고정 3요소">
+          <li><span class="asm-check" aria-hidden="true">✓</span><span class="asm-fixed-txt"><b>고정된 스윙 센터</b> (머리·척추 축)</span></li>
+          <li><span class="asm-check" aria-hidden="true">✓</span><span class="asm-fixed-txt"><b>임팩트 정렬</b></span></li>
+          <li><span class="asm-check" aria-hidden="true">✓</span><span class="asm-fixed-txt"><b>클럽헤드 래그</b> (손 앞섬)</span></li>
+        </ul>
+      </section>
+
+      <section class="asm-compat ok" id="asmCompat" aria-live="polite" aria-labelledby="asmCompatTitle">
+        <h3 class="asm-sec-title" id="asmCompatTitle">실시간 궁합(호환성)</h3>
+        <p class="asm-verdict" id="asmVerdict">✅ 궁합 완벽! 원심력으로 자연스럽게 풀리는 스윙</p>
+        <p class="asm-why" id="asmWhy"></p>
+        <button type="button" class="asm-fix" id="asmFix" hidden>자동으로 맞추기</button>
+        <p class="asm-note" id="asmNote"></p>
+      </section>
+
+      <section class="asm-result" aria-labelledby="asmResultTitle">
+        <h3 class="asm-sec-title" id="asmResultTitle">회원에게 바로 말하는 1줄 레슨 멘트</h3>
+        <div class="line say-line asm-say-line">
+          <div class="line-body">
+            <span class="line-label">회원한테 할 말</span>
+            <span class="line-text say-text" id="asmSay"></span>
+          </div>
+          <button type="button" class="copy-btn" id="asmCopy" aria-label="회원한테 할 말 복사">복사</button>
+        </div>
+        <p class="asm-picked" id="asmPicked"></p>
+        <button type="button" class="detail-toggle" id="asmDetailBtn" aria-expanded="false" aria-controls="asmDetail">원문 용어 · TGM 코드 자세히 <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="detail" id="asmDetail" hidden></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- 🏆 마스터 레슨 & 말하기 사전 뷰어 -->
+<div class="hg-backdrop ms-backdrop" id="msBackdrop" hidden>
+  <div class="hg" id="ms" role="dialog" aria-modal="true" aria-labelledby="msTitle">
+    <header class="hg-head">
+      <div class="hg-head-text">
+        <p class="hg-kicker">코치 5명 · 선수 3명 · 2026-12-27 웹 검증 · TGM 5단계 조립</p>
+        <h2 class="hg-title" id="msTitle">🏆 마스터 레슨 &amp; 말하기 사전</h2>
+      </div>
+      <button type="button" class="hg-close" id="msClose" aria-label="닫기">✕</button>
+    </header>
+
+    <div class="hg-scroll" id="msScroll">
+      <div class="ms-tabs" role="tablist" aria-label="마스터 레슨 보기 전환">
+        <button type="button" class="ms-tab" id="msTabTalk" role="tab" aria-selected="true" aria-controls="msPanelTalk">말하기 사전</button>
+        <button type="button" class="ms-tab" id="msTabCoaches" role="tab" aria-selected="false" aria-controls="msPanelCoaches">코치 5명</button>
+        <button type="button" class="ms-tab" id="msTabPlayers" role="tab" aria-selected="false" aria-controls="msPanelPlayers">선수 3명</button>
+      </div>
+
+      <!-- 1 · 말하기 사전 (기본 탭) -->
+      <section class="ms-panel" id="msPanelTalk" role="tabpanel" aria-labelledby="msTabTalk">
+        <p class="ms-intro">레슨 때 말이 막히면 1초 만에 꺼내 쓰는 <b>비유·멘트</b>예요. <b>복사</b>를 누르면 회원한테 바로 말하거나 카톡 복습 멘트로 보낼 수 있어요. 공통점은 <b>회원이 이미 아는 생활 동작에 빗대고, 한 번에 하나만</b> 말하는 것.</p>
+
+        <article class="ms-card ms-card-imj" aria-labelledby="msImjTitle">
+          <header class="ms-card-head">
+            <span class="ms-role">🎤 임진한 · 레슨의 대부</span>
+            <h3 class="ms-card-title" id="msImjTitle">임진한 프로 스타일</h3>
+            <p class="ms-card-sub">좋은 점 먼저 → 고칠 점 하나 → ‘꼭’ 빼기</p>
+          </header>
+          <ul class="ms-rules">
+            <li><b>좋은 점부터 칭찬, 고칠 점은 하나.</b> “이런 점은 참 좋다. 근데 저런 점은 좀 안 좋으니 고쳐보면 어떨까” — 좋은 점을 먼저 말하면 회원은 ‘나머지는 그대로 두고 이것만 고치면 되는구나’로 정리돼요.</li>
+            <li><b>‘꼭’ 자를 뺀다.</b> “백스윙은 꼭 이래야 돼” 대신 “내가 불안하지 않은 스윙”이 기준 — 운전대를 멀찍이 잡는 사람·붙여 잡는 사람이 있듯, 짐 퓨릭의 8자 스윙도 그에게는 가장 편한 스윙이에요.</li>
+            <li><b>“세상에 나쁜 스윙은 없다.”</b> 나쁜 건 스윙이 아니라 룰·에티켓을 안 지키는 골퍼뿐.</li>
+            <li><b>리듬은 숫자로.</b> 스탠스 절반으로 좁게 → 백스윙 때 왼다리 들며 “하나” → 내딛으며 “둘”. “스윙은 1초20~1초25면 끝나요 — 억지로 만들지 말고 물 흐르듯.”</li>
+            <li><b>말하기 훈련은 신문 사설 읽기.</b> 복잡한 현상을 제한된 분량으로 핵심만 전달하는 방식 — 아마추어 스윙을 1년간 직접 따라 쳐 보며 “왜 임팩트 때 힘을 못 싣는지”를 몸으로 파악했다.</li>
+          </ul>
+
+          <h4 class="ms-sub-title">생활 동작 비유 7개 — 그대로 가져다 쓰면 돼요</h4>
+          <ul class="ms-analogies">
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">기둥</span>
+                <p class="ms-an-use">임팩트 전에 상체가 앞으로 나가면 집 기둥이 무너지는 것과 같아요 — 체중 이동·축</p>
+                <p class="ms-an-say">“임팩트 때 상체가 먼저 나가면 집 기둥이 무너지는 거예요. 기둥만 세워 두고 쳐 봐요.”</p>
+                <span class="ms-an-src">조선일보 올댓골프 2019</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpIm1" data-copy="임팩트 때 상체가 먼저 나가면 집 기둥이 무너지는 거예요. 기둥만 세워 두고 쳐 봐요." aria-label="기둥 비유 멘트 복사">복사</button>
+            </li>
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">물수제비</span>
+                <p class="ms-an-use">스냅으로 던지면 돌이 안 떠요 — 손목 스냅은 ‘튕김’이 아니라 물 흐르듯</p>
+                <p class="ms-an-say">“물수제비를 돌을 튕기듯 던지면 돌이 안 뜨죠? 손목 스냅도 튕기는 게 아니라 물 위를 흐르듯 해요.”</p>
+                <span class="ms-an-src">국민일보 2024</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpIm2" data-copy="물수제비를 돌을 튕기듯 던지면 돌이 안 뜨죠? 손목 스냅도 튕기는 게 아니라 물 위를 흐르듯 해요." aria-label="물수제비 비유 멘트 복사">복사</button>
+            </li>
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">먼지떨이 · 승마 채찍질</span>
+                <p class="ms-an-use">손목을 쓰는 감각 연상 훈련</p>
+                <p class="ms-an-say">“먼지떨이를 털거나 승마 채찍을 휙 치듯 — 손목이 그렇게 움직이는 느낌으로 해 봐요.”</p>
+                <span class="ms-an-src">국민일보 2024</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpIm3" data-copy="먼지떨이를 털거나 승마 채찍을 휙 치듯 — 손목이 그렇게 움직이는 느낌으로 해 봐요." aria-label="먼지떨이·승마 채찍 비유 멘트 복사">복사</button>
+            </li>
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">볼펜·매직 잡기</span>
+                <p class="ms-an-use">빠지거나 돌아가지 않게, 손목·팔꿈치에 힘 안 들어가게 잡기 — 그립</p>
+                <p class="ms-an-say">“볼펜이나 매직을 잡듯, 빠지지도 돌아가지도 않게, 손목과 팔꿈치에 힘을 빼고 잡아 봐요.”</p>
+                <span class="ms-an-src">서울경제 2023</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpIm4" data-copy="볼펜이나 매직을 잡듯, 빠지지도 돌아가지도 않게, 손목과 팔꿈치에 힘을 빼고 잡아 봐요." aria-label="볼펜·매직 잡기 비유 멘트 복사">복사</button>
+            </li>
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">볼펜 잡고 척추 고정 회전</span>
+                <p class="ms-an-use">왼쪽 골반이 빠지는 느낌으로 도는 연습 — 회전</p>
+                <p class="ms-an-say">“볼펜을 잡은 채로 척추를 세워 고정하고, 왼쪽 골반이 빠지는 느낌으로 돌아 보세요.”</p>
+                <span class="ms-an-src">서울경제 2023</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpIm5" data-copy="볼펜을 잡은 채로 척추를 세워 고정하고, 왼쪽 골반이 빠지는 느낌으로 돌아 보세요." aria-label="볼펜 잡고 회전 비유 멘트 복사">복사</button>
+            </li>
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">“가장 아름다운 스윙은 연습 스윙”</span>
+                <p class="ms-an-use">공 없이 맨손 연습 스윙 — 긴장 빼기</p>
+                <p class="ms-an-say">“공 없이 연습 스윙 한번 해 보세요 — 공이 없을 때가 제일 아름다운 스윙이래요. 그 느낌 그대로 쳐요.”</p>
+                <span class="ms-an-src">국민일보 2024</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpIm6" data-copy="공 없이 연습 스윙 한번 해 보세요 — 공이 없을 때가 제일 아름다운 스윙이래요. 그 느낌 그대로 쳐요." aria-label="연습 스윙 비유 멘트 복사">복사</button>
+            </li>
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">약(弱) 스윙 · 클럽 무게</span>
+                <p class="ms-an-use">힘은 팔이 아니라 채 끝 무게에서 — 헤드 스피드는 팔 스피드가 아니에요</p>
+                <p class="ms-an-say">“힘으로 세게 치지 말고 약하게 스윙해 보세요 — 헤드 스피드는 팔 힘이 아니라 클럽 끝 무게에서 나와요.”</p>
+                <span class="ms-an-src">국민일보 2024 · 서울경제 2023</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpIm7" data-copy="힘으로 세게 치지 말고 약하게 스윙해 보세요 — 헤드 스피드는 팔 힘이 아니라 클럽 끝 무게에서 나와요." aria-label="약 스윙 비유 멘트 복사">복사</button>
+            </li>
+          </ul>
+
+          <div class="ms-ment">
+            <span class="ms-ment-label">회원 멘트 예</span>
+            <p class="ms-ment-text" id="msImjEx">좋아요, 클럽이 바르게 올라가요. 이건 그대로 두고, 임팩트 때 왼손목만 평평하게 — 집 기둥이 안 무너지게만 생각해요.</p>
+            <button type="button" class="copy-btn ms-copy" id="msCpImEx" data-copy="좋아요, 클럽이 바르게 올라가요. 이건 그대로 두고, 임팩트 때 왼손목만 평평하게 — 집 기둥이 안 무너지게만 생각해요." aria-label="임진한 회원 멘트 예 복사">복사</button>
+          </div>
+        </article>
+
+        <article class="ms-card ms-card-phl" aria-labelledby="msPhlTitle">
+          <header class="ms-card-head">
+            <span class="ms-role">🎤 박하림 · 아마추어 눈높이</span>
+            <h3 class="ms-card-title" id="msPhlTitle">박하림 프로 스타일</h3>
+            <p class="ms-card-sub">목표 먼저, 동작은 나중</p>
+          </header>
+          <ul class="ms-rules">
+            <li><b>“숫자를 읽을 줄 알아야 더하기·빼기를 하지.”</b> 타이거 우즈가 100이면 일반 아마추어는 50까지 — “처음부터 미분·적분을 풀 수는 없다.” 순서가 핵심이에요.</li>
+            <li><b>못 박기 · 벽 망치.</b> 목표점에 못을 박는다는 의식만 주면 <b>백스윙은 예비 동작</b>이 돼요 — 들어서 내리는 동작을 따로 가르치지 않아요. “여기 벽이 있는데 들어서 땅땅땅(못 박기) → 릴리즈하면 그대로 힌지가 풀린다.”</li>
+            <li><b>옛 표현을 단순화.</b> “예전엔 ‘오른손은 파워, 왼손은 핸들’이라고 했지만 그게 어렵잖아” → 벽에 망치질하듯 단순하게.</li>
+            <li><b>카메라를 레슨 회원이라 생각하고 말한다.</b> 대본 없이 재치 있는 멘트 + 손동작으로 — “알고 있던 ‘레슨의 정석’이 잘못되었다면?”</li>
+          </ul>
+
+          <h4 class="ms-sub-title">비유 &amp; 표현 — 복사해서 바로 말해요</h4>
+          <ul class="ms-analogies">
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">못 박기 · 벽 망치</span>
+                <p class="ms-an-use">목표점에 못을 박는다는 의식만 주면 백스윙은 예비 동작 — 릴리즈하면 그대로 힌지가 풀려요</p>
+                <p class="ms-an-say">“백스윙 생각은 놓고, 저 타깃에 못을 박는다는 것만 생각해요. 들어가는 건 그 못을 박기 위한 준비 동작이에요.”</p>
+                <span class="ms-an-src">박하림프로 유튜브 2026-03</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpPhl1" data-copy="백스윙 생각은 놓고, 저 타깃에 못을 박는다는 것만 생각해요. 들어가는 건 그 못을 박기 위한 준비 동작이에요." aria-label="못 박기 비유 멘트 복사">복사</button>
+            </li>
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">오른손은 파워, 왼손은 핸들</span>
+                <p class="ms-an-use">옛 표현을 단순화한 말 — 오른손이 힘, 왼손이 핸들</p>
+                <p class="ms-an-say">“오른손은 파워, 왼손은 핸들이에요 — 어렵게 느껴지면 벽에 망치질하듯 단순하게 해요.”</p>
+                <span class="ms-an-src">박하림프로 유튜브 2026-03</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpPhl2" data-copy="오른손은 파워, 왼손은 핸들이에요 — 어렵게 느껴지면 벽에 망치질하듯 단순하게 해요." aria-label="오른손 파워·왼손 핸들 멘트 복사">복사</button>
+            </li>
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">원반을 던지세요</span>
+                <p class="ms-an-use">드라이버 정타 — 원반을 던지듯</p>
+                <p class="ms-an-say">“드라이버는 원반을 던지세요 — 정타가 나는 느낌이에요.”</p>
+                <span class="ms-an-src">박하림프로 유튜브</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpPhl3" data-copy="드라이버는 원반을 던지세요 — 정타가 나는 느낌이에요." aria-label="원반 던지기 멘트 복사">복사</button>
+            </li>
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">망치 그립</span>
+                <p class="ms-an-use">망치를 쥐듯 잡는 그립</p>
+                <p class="ms-an-say">“그립은 망치를 쥐듯이 잡아 보세요.”</p>
+                <span class="ms-an-src">박하림프로 유튜브</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpPhl4" data-copy="그립은 망치를 쥐듯이 잡아 보세요." aria-label="망치 그립 멘트 복사">복사</button>
+            </li>
+          </ul>
+          <div class="ms-namechips">
+            <span class="ms-namechip">물고기 드릴</span>
+            <span class="ms-namechip">“벌려벌려”</span>
+            <span class="ms-namechip">“야비한 우드샷”</span>
+            <span class="ms-namechip">“야비한 숏게임”</span>
+            <span class="ms-namechip">“만능 공식”</span>
+          </div>
+          <p class="ms-namechip-note">이름만 들어도 동작이 그려지는 말 — 재치 있는 멘트 + 손동작.</p>
+        </article>
+
+        <article class="ms-card" aria-labelledby="msOtherTitle">
+          <header class="ms-card-head">
+            <span class="ms-role">🎬 다른 세 코치</span>
+            <h3 class="ms-card-title" id="msOtherTitle">다른 세 코치의 비유 한 줄</h3>
+          </header>
+          <ul class="ms-analogies">
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">린 블레이크</span>
+                <p class="ms-an-use">“클럽헤드를 휘두르는 게 아니라 손을 휘두운다” · 젖은 대걸레 끌기(wet mop) · 회전하는 드럼·자이로스코프 · 물병 수평(왼손목) — 클럽헤드 래그 · 왼손목 평평 · 회전(피벗) 설명</p>
+                <p class="ms-an-say">“클럽을 휘두르는 게 아니라 손을 휘두르는 거예요 — 젖은 대걸레를 끄는 것처럼 헤드 무게를 느껴 봐요.”</p>
+                <span class="ms-an-src">lynnblakegolf.com · Mark Immelman 2022</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpOther1" data-copy="클럽을 휘두르는 게 아니라 손을 휘두르는 거예요 — 젖은 대걸레를 끄는 것처럼 헤드 무게를 느껴 봐요." aria-label="린 블레이크 비유 멘트 복사">복사</button>
+            </li>
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">피터 코웬</span>
+                <p class="ms-an-use">스파이럴 스테어케이스(왼발→오른 어깨로 나선 상승) · 도끼로 통나무 베기 · 회전목마 그네 의자(“안쪽이 돌면 바깥이 안쪽을 앞지른다”) · “말은 수레를 끌지만, 힘은 땅을 밀어서 낸다” — 체중 이동 · 코일 · 릴리즈 · 플레인</p>
+                <p class="ms-an-say">“체중을 옮기는 게 아니라 왼발에서 오른 어깨까지 나선 계단처럼 감아 올라가요 — 말은 수레를 끌지만, 힘은 땅을 밀어서 내요.”</p>
+                <span class="ms-an-src">Golf Digest 2019 · Worldwide Golf 2016</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpOther2" data-copy="체중을 옮기는 게 아니라 왼발에서 오른 어깨까지 나선 계단처럼 감아 올라가요 — 말은 수레를 끌지만, 힘은 땅을 밀어서 내요." aria-label="피터 코웬 비유 멘트 복사">복사</button>
+            </li>
+            <li class="ms-analogy">
+              <div class="ms-an-body">
+                <span class="ms-an-name">최종환</span>
+                <p class="ms-an-use">엄지 = 페이스 센서 · 리듬은 “하나~둘~” 두 번의 같은 힘 · “인바디” 패턴 테스트 · “가짜 불안감 내려놓기” — 퍼팅 방향 · 리듬 · 거리 · 그린 읽기</p>
+                <p class="ms-an-say">“그립 윗면에 엄지를 올리고 그 평평한 느낌을 스트로크 끝까지 — 백스윙은 ‘하나’, 전환은 ‘둘’, 같은 힘으로요.”</p>
+                <span class="ms-an-src">최종환 퍼팅아카데미 · 전자신문 2023</span>
+              </div>
+              <button type="button" class="copy-btn ms-copy" id="msCpOther3" data-copy="그립 윗면에 엄지를 올리고 그 평평한 느낌을 스트로크 끝까지 — 백스윙은 ‘하나’, 전환은 ‘둘’, 같은 힘으로요." aria-label="최종환 비유 멘트 복사">복사</button>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- 2 · 코치 5명 -->
+      <section class="ms-panel" id="msPanelCoaches" role="tabpanel" aria-labelledby="msTabCoaches" hidden>
+        <article class="ms-card" aria-labelledby="msLynnTitle">
+          <header class="ms-card-head">
+            <span class="ms-role">코치 1 · TGM 원전 해설 (GSED)</span>
+            <h3 class="ms-card-title" id="msLynnTitle">린 블레이크 (Lynn Blake)</h3>
+            <p class="ms-card-sub">전문 영역 · TGM 원전 해설 (GSED)</p>
+          </header>
+          <ul class="ms-points">
+            <li>1980년 TGM 공부가 막혀 저자 호머 켈리에게 직접 전화 → 1983년 켈리 별세까지 3년간 개인 지도. 1982년 1월 마지막 Master Class 수료(전 세계 12명 졸업생 중 1명). 2004년 The Golfing Machine LLC 최고 등급 <b>GSED</b> 취득.</li>
+            <li><b>3기능 → 3임퍼러티브 → 3스테이션</b>: 클럽의 세 기능(클럽페이스·클럽헤드·클럽샤프트)을 세 임퍼러티브(Flat Left Wrist · Clubhead Lag Pressure Point = PP#3 · Straight Plane Line)로 어드레스→탑→피니시 내내 통제. “<b>클럽헤드를 치는 게 아니라 손을 친다</b>.”</li>
+            <li>TGM의 심장 = <b>Clubhead Lag</b>(PP#3, 오른손 검지 첫 관절)은 절대 풀지 않고, 풀리는 건 4개의 Power Accumulator뿐. 수업 구조: 3핵심(힌지 액션=페이스 · 각운동=헤드 · 경사면=샤프트) → Basic Motion → Acquired Motion → Total Motion.</li>
+          </ul>
+          <div class="ms-ment">
+            <span class="ms-ment-label">회원 1줄 멘트</span>
+            <p class="ms-ment-text">“클럽이 알아서 맞히게 두는 게 아니에요 — 손이 클럽 페이스를 잡고(왼손목 평평), 헤드를 느끼고(검지에 무게), 샤프트를 한 줄에 태우는(플레인) 거예요.”</p>
+            <button type="button" class="copy-btn ms-copy" id="msCpLynn" data-copy="클럽이 알아서 맞히게 두는 게 아니에요 — 손이 클럽 페이스를 잡고(왼손목 평평), 헤드를 느끼고(검지에 무게), 샤프트를 한 줄에 태우는(플레인) 거예요." aria-label="린 블레이크 회원 멘트 복사">복사</button>
+          </div>
+          <h4 class="ms-sub-title">🎬 정석 유튜브 5편 — 탭하면 바로 시청</h4>
+          <ol class="ms-yt-list">
+            <li class="ms-yt"><a class="ms-yt-link" href="https://www.youtube.com/watch?v=hzG7thLPnBU">Lynn Blake Explains The Secret of Golf</a><span class="ms-yt-meta">lynnblakegolf · 211K 뷰 · 제일 먼저: 젖은 대걸레(wet mop)로 클럽헤드 래그·PP#3</span></li>
+            <li class="ms-yt"><a class="ms-yt-link" href="https://www.youtube.com/watch?v=O2nVzomIuT0">Hand Pressure Point Locations</a><span class="ms-yt-meta">lynnblakegolf · 58K 뷰 · PP #1~#4 손 위치</span></li>
+            <li class="ms-yt"><a class="ms-yt-link" href="https://www.youtube.com/watch?v=wVbPjf10XLQ">The Dynamic Flat Left Wrist</a><span class="ms-yt-meta">lynnblakegolf · 45K 뷰 · ‘동적인’ 왼손목 평평(FLW)</span></li>
+            <li class="ms-yt"><a class="ms-yt-link" href="https://www.youtube.com/watch?v=vusxx23sntM">Swing or Hit?</a><span class="ms-yt-meta">lynnblakegolf · 38K 뷰 · Swinger vs Hitter</span></li>
+            <li class="ms-yt"><a class="ms-yt-link" href="https://www.youtube.com/watch?v=QZggoxWpBEc">“The Golfing Machine” Decoded with Lynn Blake</a><span class="ms-yt-meta">Mark Immelman · 58분 · 3기능·3임퍼러티브·파워 패키지·“비밀” 총정리</span></li>
+          </ol>
+          <p class="ms-src"><b>출처</b> lynnblakegolf.com · Mark Immelman 2022 · YouTube @lynnblakegolf</p>
+        </article>
+
+        <article class="ms-card" aria-labelledby="msCowenTitle">
+          <header class="ms-card-head">
+            <span class="ms-role">코치 2 · 메이저 챔피언 배출</span>
+            <h3 class="ms-card-title" id="msCowenTitle">피터 코웬 (Pete Cowen)</h3>
+            <p class="ms-card-sub">전문 영역 · 메이저 챔피언 배출 코치 (1951년생 · 잉글랜드)</p>
+          </header>
+          <ul class="ms-points">
+            <li>유러피언 투어 프로(1976년 잠비아 오픈 1승) → 코치. 2010 UK Coach of the Year(전 종목 대상). 지도: 리 웨스트우드 · 로리 맥길로이 · 그레이엄 맥도웰 · 루이 오스티허젠 · 대니 윌렛 · 세르히오 가르시아 · 대런 클라크 · 헨릭 스텐손 · 게리 우드랜드 · 브룩스 켑카.</li>
+            <li><b>배움의 피라미드(Pyramid of Learning)</b> 4층: ① Solid Foundations(조준·스탠스·자세·그립) ② Dynamic Body Movement(밸런스·바디 액션·경로·평면) ③ Power(손-눈·공격각·스피드·프레셔) ④ Attitude(루틴·드릴).</li>
+            <li><b>스파이럴 스테어케이스</b>: 체중은 좌우가 아니라 <b>나선으로 위로</b> — 왼발→오른 어깨. 스텐손이 매일 이 드릴을 한다. <b>도끼 드릴</b>: 클럽 토를 아래로 돌려 통나무를 베듯 스윙 → 같은 동작을 골프 평면으로.</li>
+          </ul>
+          <div class="ms-ment">
+            <span class="ms-ment-label">회원 1줄 멘트</span>
+            <p class="ms-ment-text">“체중을 왼발에서 오른발로 ‘옮기는’ 게 아니에요 — 왼발에서 오른 어깨까지 나선 계단처럼 감아 올라가고, 아래로는 그 반대로 풀려요.”</p>
+            <button type="button" class="copy-btn ms-copy" id="msCpCowen" data-copy="체중을 왼발에서 오른발로 ‘옮기는’ 게 아니에요 — 왼발에서 오른 어깨까지 나선 계단처럼 감아 올라가고, 아래로는 그 반대로 풀려요." aria-label="피터 코웬 회원 멘트 복사">복사</button>
+          </div>
+          <p class="ms-src"><b>출처</b> Golf Digest 2019 · Worldwide Golf 2016 · Pyramid of Learning · Wikipedia</p>
+        </article>
+
+        <article class="ms-card" aria-labelledby="msCjhTitle">
+          <header class="ms-card-head">
+            <span class="ms-role">코치 3 · 퍼팅 전문</span>
+            <h3 class="ms-card-title" id="msCjhTitle">최종환 프로</h3>
+            <p class="ms-card-sub">전문 영역 · 퍼팅 전문 (최종환 퍼팅아카데미 원장 · 경기 화성 동탄)</p>
+          </header>
+          <ul class="ms-points">
+            <li><b>퍼팅 3기술</b>: ① 원하는 방향으로 출발 ② 거리 조절 ③ 그린 읽기. 방향은 <b>페이스가 90%</b>, 경로가 10% — 목표는 페이스 통제와 정타.</li>
+            <li><b>리듬이 먼저</b>: 테이크백과 전환에서 쓰는 <b>두 번의 힘이 똑같아야</b> 리듬이 좋다. 리듬을 잡은 뒤에 스트로크 크기로 거리를 만든다 — “하나~둘~”.</li>
+            <li><b>손목은 level 유지</b>: 퍼터 그립 윗면의 평평한 면을 엄지로 느끼는 게 ‘센서’ — 왼손목 윗면이 평평(level)한 상태를 스트로크 끝까지 유지. 아카데미에 LynnBlake Certified Program·인증 교습가 과정이 있다.</li>
+          </ul>
+          <div class="ms-ment">
+            <span class="ms-ment-label">회원 1줄 멘트</span>
+            <p class="ms-ment-text">“퍼터 페이스가 방향의 90%를 정해요. 그립 윗면에 엄지를 올리고 그 평평한 느낌을 끝까지 안 잃는 것 — 그리고 백스윙은 ‘하나’, 전환은 ‘둘’, 같은 힘으로요.”</p>
+            <button type="button" class="copy-btn ms-copy" id="msCpCjh" data-copy="퍼터 페이스가 방향의 90%를 정해요. 그립 윗면에 엄지를 올리고 그 평평한 느낌을 끝까지 안 잃는 것 — 그리고 백스윙은 ‘하나’, 전환은 ‘둘’, 같은 힘으로요." aria-label="최종환 회원 멘트 복사">복사</button>
+          </div>
+          <p class="ms-src"><b>출처</b> cjhputting.co.kr · 전자신문 2023 · 이데일리 2023 · Golf with Aimee 2024</p>
+        </article>
+
+        <article class="ms-card ms-card-phl" aria-labelledby="msPhlCTitle">
+          <header class="ms-card-head">
+            <span class="ms-role">코치 4 · 아마추어 눈높이</span>
+            <h3 class="ms-card-title" id="msPhlCTitle">박하림 프로</h3>
+            <p class="ms-card-sub">전문 영역 · 아마추어 눈높이 레슨 (KPGA 프로 · 유튜브 85.2만)</p>
+          </header>
+          <ul class="ms-points">
+            <li>KPGA 프로(2014년 데뷔). 유튜브 ‘박하림프로’ 구독 85.2만 · 영상 2,606 · 누적 조회 2억 651만(2026-12-27 기준). 세종 ‘박하림 골프 아카데미’ 운영. TV조선 ‘골프왕’, JTBC GOLF ‘올댓스윙’ 진행.</li>
+            <li>철학: “선수를 가르치는 프로가 아니라 <b>아마추어를 가르치는 프로</b>.” “숫자를 읽을 줄 알아야 더하기·빼기를 하지, 처음부터 미분·적분을 풀 수 없다.”</li>
+            <li>대표 비유: <b>“못 박는다”</b> — 타깃에 못을 박는다는 목표 의식만 주면 백스윙은 예비 동작. “벽 망치” · “원반을 던지세요” · “망치 그립” · “물고기 드릴”.</li>
+          </ul>
+          <div class="ms-ment">
+            <span class="ms-ment-label">회원 1줄 멘트</span>
+            <p class="ms-ment-text">“백스윙 생각은 놓고, 저 타깃에 못을 박는다는 것만 생각해요. 들어가는 건 그 못을 박기 위한 준비 동작이에요.”</p>
+            <button type="button" class="copy-btn ms-copy" id="msCpPhl" data-copy="백스윙 생각은 놓고, 저 타깃에 못을 박는다는 것만 생각해요. 들어가는 건 그 못을 박기 위한 준비 동작이에요." aria-label="박하림 회원 멘트 복사">복사</button>
+          </div>
+          <p class="ms-src"><b>출처</b> 박하림프로 유튜브 · 데일리안 2024 · 전자신문 2023 · ZDNet 2025</p>
+        </article>
+
+        <article class="ms-card ms-card-imj" aria-labelledby="msImjCTitle">
+          <header class="ms-card-head">
+            <span class="ms-role">코치 5 · 한국 레슨의 대부</span>
+            <h3 class="ms-card-title" id="msImjCTitle">임진한 프로</h3>
+            <p class="ms-card-sub">전문 영역 · 한국 레슨의 대부 (투어 8승 · 임진한클라스 52만)</p>
+          </header>
+          <ul class="ms-points">
+            <li>투어 프로 출신: 1977년 프로 입회(최상호와 동기), 정규 투어 8승(국내 5·일본 2·싱가포르 1). 주니어 시절 <b>안병훈·배상문</b> 지도. ‘레슨의 대부’ 별명. 유튜브 ‘임진한클라스’ 구독 52만(2025).</li>
+            <li>철학: <b>“세상에 나쁜 스윙은 없다”</b> · “‘꼭’ 자 빼기” · <b>좋은 점 먼저 칭찬, 고칠 점은 하나</b>.</li>
+            <li>비유: 기둥 · 물수제비 · 먼지떨이 · 승마 채찍 · 볼펜 잡기 · 연습 스윙 · 약(弱) 스윙(클럽 무게). 말하기 훈련: 매일 신문 사설 읽기 · 아마추어 스윙 1년간 따라 치기.</li>
+          </ul>
+          <div class="ms-ment">
+            <span class="ms-ment-label">회원 1줄 멘트</span>
+            <p class="ms-ment-text">“좋아요, 이 부분은 그대로 둬요. 임팩트 때 상체가 먼저 나가면 집 기둥이 무너지는 거예요 — 기둥만 세워 두고, 손목은 물수제비 던지듯 스윙해요.”</p>
+            <button type="button" class="copy-btn ms-copy" id="msCpImj" data-copy="좋아요, 이 부분은 그대로 둬요. 임팩트 때 상체가 먼저 나가면 집 기둥이 무너지는 거예요 — 기둥만 세워 두고, 손목은 물수제비 던지듯 스윙해요." aria-label="임진한 회원 멘트 복사">복사</button>
+          </div>
+          <p class="ms-src"><b>출처</b> 서울경제 2025·2023 · 국민일보 2024 · 조선일보 올댓골프 2019 · YouTube 임진한클라스</p>
+        </article>
+      </section>
+
+      <!-- 3 · 선수 3명 -->
+      <section class="ms-panel" id="msPanelPlayers" role="tabpanel" aria-labelledby="msTabPlayers" hidden>
+        <article class="ms-card" aria-labelledby="msTigerTitle">
+          <header class="ms-card-head">
+            <span class="ms-role">선수 1 · 컨트롤 샷</span>
+            <h3 class="ms-card-title" id="msTigerTitle">타이거 우즈</h3>
+            <p class="ms-card-sub">‘스팅어’로 읽는 컨트롤 샷</p>
+          </header>
+          <ul class="ms-points">
+            <li>코치 연대기: 부치 하먼(1996~2002.08) → 행크 해니(2004.03~2010.05) → 숀 폴리(2010.08~2014.08) → 크리스 코모(2014.09~2017.12) → 2018.01부터 셀프(2019 마스터스 우승).</li>
+            <li>시그니처 <b>‘스팅어’</b>: 낮은 탄도로 220야드 캐리 + 40~50야드 롤. “공이 공중에 오래 있으면 그만큼 휘어질 시간도 길어진다 — 빨리 땅에 내려라.”</li>
+            <li>고정값: <b>bowed left wrist</b> · “keep the club on plane” · 3/4 백스윙 + 짧은 피니시 · 핸들 포워드.</li>
+          </ul>
+          <h4 class="ms-sub-title">TGM 5단계 포인트</h4>
+          <ul class="ms-stages">
+            <li><span class="ms-stage-n">1 엔진</span><span class="ms-stage-t">풀샷 = 스윙어 성향 / 스팅어·펀치 = 펀치샷(히터 쪽) 성향</span><span class="ms-tag ms-tag-applied">적용·해석</span><span class="ms-tag ms-tag-unknown">본인 TGM 엔진 기록 미확인</span></li>
+            <li><span class="ms-stage-n">2 그립·손목</span><span class="ms-stage-t">bowed left wrist(왼손목을 꺾어 누르며) · 손등 너클을 땅으로</span><span class="ms-tag ms-tag-applied">적용·해석</span></li>
+            <li><span class="ms-stage-n">3 플레인</span><span class="ms-stage-t">“클럽을 플레인에 두는 것”에 집중(행크 해니)</span><span class="ms-tag ms-tag-verified">검증</span></li>
+            <li><span class="ms-stage-n">4 힌지·릴리즈</span><span class="ms-stage-t">스팅어 = 10-3-A Punch + 10-10-C Angled Hinge + 3/4 스윙</span><span class="ms-tag ms-tag-applied">적용·해석</span></li>
+            <li><span class="ms-stage-n">5 고정 3요소</span><span class="ms-stage-t">3/4 백스윙 + 짧은 피니시 · 핸들을 임팩트로 더 앞으로</span><span class="ms-tag ms-tag-applied">적용·해석</span></li>
+          </ul>
+          <div class="ms-ment">
+            <span class="ms-ment-label">회원 1줄 멘트</span>
+            <p class="ms-ment-text">“우즈는 ‘스팅어’라는 컨트롤 샷을 항상 준비해 뒀대요 — 공이 오래 떠 있으면 휘어질 시간도 길어지니까, 스윙은 짧게, 왼손목은 꺾어 누르고, 핸들을 앞에 두고 치는 거예요.”</p>
+            <button type="button" class="copy-btn ms-copy" id="msCopyTiger" data-copy="우즈는 ‘스팅어’라는 컨트롤 샷을 항상 준비해 뒀대요 — 공이 오래 떠 있으면 휘어질 시간도 길어지니까, 스윙은 짧게, 왼손목은 꺾어 누르고, 핸들을 앞에 두고 치는 거예요." aria-label="타이거 우즈 회원 멘트 복사">복사</button>
+          </div>
+          <button type="button" class="ms-asm-btn" id="msAsmTiger" data-asm="tiger" data-guide="🐯 타이거 우즈 — 스팅어·펀치샷(히터 쪽 · 적용·해석): 히터(12-1) · 뉴트럴 그립 · 팔꿈치 플레인 · 유지·밀기(10-10-C Angled Hinge) + 3/4 스윙 · 핸들 포워드. 풀샷은 스윙어 성향(적용·해석)이에요.">🐯 타이거 우즈 세팅으로 조립기에서 열어 보기</button>
+          <p class="ms-src"><b>출처</b> Golf Digest 2025·2018·2021 · GolfWRX 2020 · The Ringer 2018</p>
+        </article>
+
+        <article class="ms-card" aria-labelledby="msRoryTitle">
+          <header class="ms-card-head">
+            <span class="ms-role">선수 2 · 지면을 밀고 늦게 풀기</span>
+            <h3 class="ms-card-title" id="msRoryTitle">로리 맥길로이</h3>
+            <p class="ms-card-sub">지면을 밀고, 늦게 풀고, 끝까지 균형</p>
+          </header>
+          <ul class="ms-points">
+            <li>코치: 마이클 배넌(8살부터) + 피트 코웬(2021년 3월 말 합류) — 다운스윙·오른팔 위치를 손봄, 드라이버를 페이드로 바꿈(2021 웰스파고 우승).</li>
+            <li>3D 분석: 역대 본 힙 속도 최고 — 탑에서 힙 -40° → 임팩트 직전 +7° → 임팩트 +29°. “NASCAR 무브 — 계속 왼쪽으로 돌기(keep turning left)”, 열린 힙 + <b>닫힌 어깨</b>.</li>
+            <li>밸런스: 타이거 — “로리가 균형 잃는 걸 본 적 있냐?” 로리 — “아버지가 ‘피니시를 공이 멈출 때까지 잡아라’고 하셨다.”</li>
+          </ul>
+          <h4 class="ms-sub-title">TGM 5단계 포인트</h4>
+          <ul class="ms-stages">
+            <li><span class="ms-stage-n">1 엔진</span><span class="ms-stage-t">스윙어 (원심력 · 12-2 Drag Loading)</span><span class="ms-tag ms-tag-applied">적용·해석</span></li>
+            <li><span class="ms-stage-n">2 그립·손목</span><span class="ms-stage-t">Strong 왼손 그립(10-2 Strong) · 왼손목 살짝 컵 + 풀 힌지</span><span class="ms-tag ms-tag-applied">적용·해석</span></li>
+            <li><span class="ms-stage-n">3 플레인</span><span class="ms-stage-t">Turned Shoulder Plane + 다운스윙 싱글 시프트 · 샤프트가 오른팔뚝 위</span><span class="ms-tag ms-tag-applied">적용·해석</span></li>
+            <li><span class="ms-stage-n">4 힌지·릴리즈</span><span class="ms-stage-t">Horizontal Hinge에 가까운 릴리즈 · 홀드 오프가 전혀 없다(zero hold off)</span><span class="ms-tag ms-tag-applied">적용·해석</span></li>
+            <li><span class="ms-stage-n">5 고정 3요소</span><span class="ms-stage-t">피니시 홀드 · 끝까지 균형</span><span class="ms-tag ms-tag-verified">검증</span></li>
+          </ul>
+          <div class="ms-ment">
+            <span class="ms-ment-label">회원 1줄 멘트</span>
+            <p class="ms-ment-text">“맥길로이처럼 멀리 치려면 순서예요 — 아래(다리·지면)가 먼저 밀고, 힙이 열려도 어깨는 늦게 닫혀 있다가, 피니시까지 균형으로 멈출 수 있어야 해요.”</p>
+            <button type="button" class="copy-btn ms-copy" id="msCopyRory" data-copy="맥길로이처럼 멀리 치려면 순서예요 — 아래(다리·지면)가 먼저 밀고, 힙이 열려도 어깨는 늦게 닫혀 있다가, 피니시까지 균형으로 멈출 수 있어야 해요." aria-label="로리 맥길로이 회원 멘트 복사">복사</button>
+          </div>
+          <button type="button" class="ms-asm-btn" id="msAsmRory" data-asm="rory" data-guide="🏌️ 로리 맥길로이 — 스윙어(12-2 원심력 · 적용·해석) · 스트롱 왼손 그립(10-2 Strong) · 어깨 플레인(Turned Shoulder) · 자동 풀림(Horizontal Hinge에 가까운 릴리즈 · 적용·해석).">🏌️ 로리 맥길로이 세팅으로 조립기에서 열어 보기</button>
+          <p class="ms-src"><b>출처</b> GOLF.com 2021·2022·2026 · Golf Monthly 2022 · Golf Digest 2021 · ESPN 2021</p>
+        </article>
+
+        <article class="ms-card" aria-labelledby="msBrysonTitle">
+          <header class="ms-card-head">
+            <span class="ms-role">선수 3 · TGM Zero Shift</span>
+            <h3 class="ms-card-title" id="msBrysonTitle">브라이슨 디셈보</h3>
+            <p class="ms-card-sub">TGM ‘Zero Shift’를 몸으로 증명한 사람</p>
+          </header>
+          <ul class="ms-points">
+            <li>15세 때 코치 마이크 시가 TGM을 건네줌 — “The Golfing Machine은 레시피북.” “<b>Chapter 10, Section 7, Variation A — Zero shift.</b> 내 스윙이 거기서 나왔다.”</li>
+            <li>어드레스 손 높이 = 임팩트 손 높이 · 백스윙과 다운스윙이 같은 경로. <b>TGM 7판 p.423 10-7-A ZERO</b> 원문 예시에 “브라이슨 디셈보 · TURNED SHOULDER PLANE ANGLE”이 직접 적혀 있음.</li>
+            <li>장비: 아이언 전부 같은 길이 37.5인치(5i~PW) · 라이 67° 통일 · 스윙웨이트 C3.5(2025) · 오버사이즈 그립을 <b>손바닥</b>으로 잡고 손목 콕은 거의 안 씀.</li>
+          </ul>
+          <h4 class="ms-sub-title">TGM 5단계 포인트</h4>
+          <ul class="ms-stages">
+            <li><span class="ms-stage-n">1 엔진</span><span class="ms-stage-t">자료마다 달라 엔진 분류는 미확인 — 정체성은 10-7-A ZERO</span><span class="ms-tag ms-tag-unknown">미확인</span></li>
+            <li><span class="ms-stage-n">2 그립·손목</span><span class="ms-stage-t">손바닥 그립 · 손목 콕 최소 → 페이스 회전 최소</span><span class="ms-tag ms-tag-verified">검증</span></li>
+            <li><span class="ms-stage-n">3 플레인</span><span class="ms-stage-t">Turned Shoulder Plane(10-6-B) + 10-7-A ZERO(한 평면 고정 · 백스윙·다운스윙 같은 경로)</span><span class="ms-tag ms-tag-verified">검증</span><span class="ms-tag ms-tag-applied">적용·해석</span></li>
+            <li><span class="ms-stage-n">4 힌지·릴리즈</span><span class="ms-stage-t">PA#3 각도를 거의 없앤 셈 — ‘힘’보다 ‘반복성’을 산 스윙 · 회원에게 그대로 권하지 않는다</span><span class="ms-tag ms-tag-applied">적용·해석</span></li>
+            <li><span class="ms-stage-n">5 고정 3요소</span><span class="ms-stage-t">어드레스 손 높이 = 임팩트 손 높이 · 같은 길이 클럽</span><span class="ms-tag ms-tag-verified">검증</span></li>
+          </ul>
+          <div class="ms-ment">
+            <span class="ms-ment-label">회원 1줄 멘트</span>
+            <p class="ms-ment-text">“브라이슨은 ‘기계라면 어떻게 스윙할까?’를 생각했대요 — 어드레스 손 높이를 임팩트 때도 그대로 두고, 백스윙·다운스윙을 같은 평면 하나로 지나가게. 대신 그건 아이언 길이를 다 맞춘 사람 얘기예요.”</p>
+            <button type="button" class="copy-btn ms-copy" id="msCopyBryson" data-copy="브라이슨은 ‘기계라면 어떻게 스윙할까?’를 생각했대요 — 어드레스 손 높이를 임팩트 때도 그대로 두고, 백스윙·다운스윙을 같은 평면 하나로 지나가게. 대신 그건 아이언 길이를 다 맞춘 사람 얘기예요." aria-label="브라이슨 디셈보 회원 멘트 복사">복사</button>
+          </div>
+          <button type="button" class="ms-asm-btn" id="msAsmBryson" data-asm="bryson" data-guide="🧠 브라이슨 디셈보 — 엔진(스윙어/히터) 분류는 미확인. 정체성은 10-7-A ZERO(한 평면 고정) + Turned Shoulder Plane(10-6-B) · 같은 길이 아이언 — 회원에게 그대로 권하지 않아요.">🧠 브라이슨 디셈보 세팅으로 조립기에서 열어 보기</button>
+          <p class="ms-src"><b>출처</b> GOLF.com 2019·2018·2025 · Golf Digest 2016·2025 · TGM 7판 p.423</p>
+        </article>
+      </section>
+
+      <footer class="ms-foot">
+        <p class="ms-foot-title">검증 기준</p>
+        <p class="ms-foot-line"><b>검증</b> = 공식·언론·영상 원문 확인 · <b>적용·해석</b> = TGM 5단계로 옮겨 본 해석 · <b>미확인</b> = 공개 자료에서 못 찾음 (2026-12-27 웹 확인 기준)</p>
+        <p class="ms-foot-line">TGM 5단계 조립: ① 엔진(스윙어 12-2 / 히터 12-1) ② 그립+손목 ③ 플레인 ④ 힌지·릴리즈 ⑤ 고정 3요소(고정된 스윙 센터 · 임팩트 정렬 · 클럽헤드 래그)</p>
+        <p class="ms-foot-src"><b>출처</b> 린 블레이크 — lynnblakegolf.com · Mark Immelman 2022 / 피터 코웬 — Golf Digest 2019 · Worldwide Golf 2016 · Wikipedia / 최종환 — cjhputting.co.kr · 전자신문 2023 · 이데일리 2023 · Golf with Aimee 2024 / 박하림 — 박하림프로 유튜브 · 데일리안 2024 · 전자신문 2023 / 임진한 — 서울경제 2025·2023 · 국민일보 2024 · 조선일보 2019</p>
+        <p class="ms-foot-src">선수 — 타이거 우즈: Golf Digest 2025·2018·2021 · GolfWRX 2020 / 로리 맥길로이: GOLF.com 2021·2022·2026 · Golf Monthly 2022 · ESPN 2021 / 브라이슨 디셈보: GOLF.com 2019·2018·2025 · Golf Digest 2016·2025 · TGM 7판 p.423</p>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript><p style="padding:24px;font-family:sans-serif">오늘의 골프를 보려면 스크립트를 켜 주세요.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
