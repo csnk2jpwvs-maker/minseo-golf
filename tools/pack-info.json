@@ -1,0 +1,266 @@
+{
+  "name": "도구·보드 6개 오프라인 정적 팩 (개인정보 제거 공개판)",
+  "built_at": "2026-12-27 (Asia/Seoul)",
+  "baseline": {
+    "apps": 6,
+    "auction_items": 15,
+    "housing_notices": 6,
+    "events": 22,
+    "dashboard_symbols": 5,
+    "dashboard_fg_markets": 5,
+    "project_projects": 4,
+    "project_public_items": 0
+  },
+  "apps": [
+    {
+      "slug": "timing-calculator",
+      "title": "종목 타점 계산기",
+      "kind": "기존 정적 앱 그대로(개인정보 0)",
+      "files": [
+        "index.html",
+        "app.js",
+        "style.css"
+      ]
+    },
+    {
+      "slug": "timing-dashboard",
+      "title": "종목 타점 대시보드",
+      "kind": "백엔드 응답 스냅샷 내장 + fetch shim",
+      "snapshot": {
+        "collectedAt": "2026-12-27 16:24:03",
+        "barDateBySymbol": {
+          "005930.KS": "2026-12-24",
+          "000660.KS": "2026-12-24",
+          "105560.KS": "2026-12-24",
+          "GOOGL": "2026-12-24",
+          "BTC-USD": "2026-12-27"
+        },
+        "symbols": [
+          "005930.KS",
+          "000660.KS",
+          "105560.KS",
+          "GOOGL",
+          "BTC-USD"
+        ],
+        "fgMarkets": [
+          "kospi",
+          "kosdaq",
+          "nasdaq",
+          "dow",
+          "crypto"
+        ]
+      },
+      "files": [
+        "index.html",
+        "app.js",
+        "style.css",
+        "data.js",
+        "static-shim.js"
+      ]
+    },
+    {
+      "slug": "daejeon-auction-board",
+      "title": "대전 소형 오피스텔 경매 보드",
+      "kind": "기존 정적 앱 스냅샷 data.js 내장(개인 표현 3곳 치환)",
+      "items": 15,
+      "files": [
+        "index.html",
+        "app.js",
+        "style.css",
+        "data.js"
+      ]
+    },
+    {
+      "slug": "housing-board",
+      "title": "청약·LH 공고 보드",
+      "kind": "기존 정적 앱 스냅샷 data.js(개인 표현·자동확인 문구 정리)",
+      "notices": 6,
+      "files": [
+        "index.html",
+        "app.js",
+        "style.css",
+        "data.js"
+      ]
+    },
+    {
+      "slug": "revenue-dashboard",
+      "title": "무료 이벤트 보드 (수익 대시보드 공개판)",
+      "kind": "스토어 사본 state 에서 공개 이벤트 정보만",
+      "events": 22,
+      "excluded_entries": 5,
+      "excluded_fields": 19,
+      "files": [
+        "index.html",
+        "app.js",
+        "style.css",
+        "data.js"
+      ]
+    },
+    {
+      "slug": "project-hub",
+      "title": "프로젝트 허브 보드 (프로젝트 보드 공개판)",
+      "kind": "스토어 사본 state 에서 프로젝트 구조만",
+      "projects": 4,
+      "excluded_items": 23,
+      "public_items": 0,
+      "files": [
+        "index.html",
+        "app.js",
+        "style.css",
+        "data.js"
+      ]
+    }
+  ],
+  "excluded": {
+    "revenue_personal_entries": 5,
+    "revenue_fields": [
+      "개인 응모·제출 여부",
+      "응모 때 고른 선택지",
+      "응모 때 쓴 답변",
+      "상태 메모",
+      "개인 힌트",
+      "응모일",
+      "수익 금액",
+      "당첨 여부"
+    ],
+    "project_items": 23
+  },
+  "notes": [
+    "모든 앱은 서버(api)·피클 없이 이 폴더 안의 파일만으로 동작한다.",
+    "입력·관심·체크는 브라우저 localStorage에만 저장된다."
+  ],
+  "file_count": 26,
+  "total_bytes": 731356,
+  "files": [
+    {
+      "path": "README.txt",
+      "bytes": 2988,
+      "sha256": "3f5e4107cf9cdff7762e687bd7cef5e956cc32fd37dcc364732f7febe7df5005"
+    },
+    {
+      "path": "daejeon-auction-board/app.js",
+      "bytes": 34091,
+      "sha256": "ec5f63cfd2680f57d6881af6cd34861f680548e8027a9972baca381f355437ff"
+    },
+    {
+      "path": "daejeon-auction-board/data.js",
+      "bytes": 27040,
+      "sha256": "afb943588cc398ea393c8222767fcc146ddd25c6627086934ecb0dbf1344ee0c"
+    },
+    {
+      "path": "daejeon-auction-board/index.html",
+      "bytes": 778,
+      "sha256": "d838b4a7f9af9ef63523318c33f493e2da1e81a2d7d52de34876ac1287bfc638"
+    },
+    {
+      "path": "daejeon-auction-board/style.css",
+      "bytes": 20049,
+      "sha256": "0a32416ffa092b84672fc6de9b65e7817c9ba277d5e6d47087fd3e8deb0cceed"
+    },
+    {
+      "path": "housing-board/app.js",
+      "bytes": 27890,
+      "sha256": "3315404c619a2dc728aae2468ca5c062daa0116704b778ba752f5af24f4629ed"
+    },
+    {
+      "path": "housing-board/data.js",
+      "bytes": 21127,
+      "sha256": "63d4863eb67f6fb3d51e9559785d0f7e7388ccd90d26933daadcdd26a3e83aed"
+    },
+    {
+      "path": "housing-board/index.html",
+      "bytes": 9427,
+      "sha256": "ac22b5ac5e69a8f8e64507c482a3b56fdcc46843ecaed0046130d7e57690bb9b"
+    },
+    {
+      "path": "housing-board/style.css",
+      "bytes": 24152,
+      "sha256": "927d160e956fe1620d9f8b5647ff6305e9cdf5ef25071a596cfafd701b2f5cb8"
+    },
+    {
+      "path": "index.html",
+      "bytes": 12405,
+      "sha256": "dac23eddf8f091a66c0859d7c9e62540cf75c17e9eafa69bb55d3701a2881d22"
+    },
+    {
+      "path": "project-hub/app.js",
+      "bytes": 10247,
+      "sha256": "0c50fff84d842e746f0297d02e4511fed1ac30c8c1159f39acca09da84db4443"
+    },
+    {
+      "path": "project-hub/data.js",
+      "bytes": 1782,
+      "sha256": "0ffca7a2cb4bc5647a657930180d80a5dbde61a20b94677dea65cb96add29e64"
+    },
+    {
+      "path": "project-hub/index.html",
+      "bytes": 2178,
+      "sha256": "6a0ff8ef6fcb10514dce5a34aba43474684b4a96651f253be159502dfc56dc14"
+    },
+    {
+      "path": "project-hub/style.css",
+      "bytes": 7611,
+      "sha256": "d2dc4816a816edbe4319fcde48012a2688c3569a50ec2d49c888c6fea9d50052"
+    },
+    {
+      "path": "revenue-dashboard/app.js",
+      "bytes": 13703,
+      "sha256": "44aad866e04c5df4c60defc738b5f8c9ef0eb0bbe91148270e7af740b8669e59"
+    },
+    {
+      "path": "revenue-dashboard/data.js",
+      "bytes": 18942,
+      "sha256": "367fb82d2251c66c2a56f24090af396dd797e98389b485a5701832b1643abc43"
+    },
+    {
+      "path": "revenue-dashboard/index.html",
+      "bytes": 1917,
+      "sha256": "d07224968a55442dcf268d74866c2bfc591b13e57ff5da310f32a171405753f2"
+    },
+    {
+      "path": "revenue-dashboard/style.css",
+      "bytes": 8032,
+      "sha256": "5c395d7e86e04505407ba0515dcc75c8ac329b87052b3003a7572cfcf43e1f3d"
+    },
+    {
+      "path": "timing-calculator/app.js",
+      "bytes": 73639,
+      "sha256": "f41efcfaefc567a4d568d67df84b436bc6fb86d225b01975d7e45db6e127db97"
+    },
+    {
+      "path": "timing-calculator/index.html",
+      "bytes": 12276,
+      "sha256": "4ee9dc3c0f1696f4b41a52199b739427104ea257170a5eef797725823a7696dc"
+    },
+    {
+      "path": "timing-calculator/style.css",
+      "bytes": 21974,
+      "sha256": "98a87237e62b6e2ee5c97df714eb737658d5c247b12c01495fe6affa99f6b910"
+    },
+    {
+      "path": "timing-dashboard/app.js",
+      "bytes": 79799,
+      "sha256": "91ca967d47a77dc8233b5b4a50459e3f559df00a190b3f9375d074fd4c037a6e"
+    },
+    {
+      "path": "timing-dashboard/data.js",
+      "bytes": 257668,
+      "sha256": "e42a2d89284c4348c9a066cafe4d60ef84a5c4a0df76752cee20423d6a4f0e30"
+    },
+    {
+      "path": "timing-dashboard/index.html",
+      "bytes": 9069,
+      "sha256": "e242062b81f6f17e4f0ce652ac44d4a7c2009188ecc421d647dad1e0a83f3e6c"
+    },
+    {
+      "path": "timing-dashboard/static-shim.js",
+      "bytes": 3886,
+      "sha256": "85e3c7c150df04801f8ebbcefe63000edc6bb7c73e6632afef94ecc5f7046b07"
+    },
+    {
+      "path": "timing-dashboard/style.css",
+      "bytes": 28686,
+      "sha256": "2d3eae36b8eed3c95f7cc0726f12d6690bfc71f15a06c3d224a82245bbc21fb4"
+    }
+  ]
+}

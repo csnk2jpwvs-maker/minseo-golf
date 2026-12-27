@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F5EF">
+<title>무료 이벤트 보드</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <p class="kicker">FREE EVENTS · 공공기관 이벤트</p>
+    <h1>무료 이벤트 보드</h1>
+    <p class="lead">공공기관·지자체가 여는 무료 이벤트·공모전을 <b>마감순</b>으로 모아 봐요.</p>
+    <p class="asof" id="asOf"></p>
+  </header>
+
+  <section aria-label="요약">
+    <ul class="stats" id="stats"></ul>
+  </section>
+
+  <div class="tools">
+    <label class="search" for="q">
+      <span class="sr-only">검색</span>
+      <input id="q" type="search" placeholder="기관 · 제목 · 보상 검색" autocomplete="off" spellcheck="false">
+    </label>
+  </div>
+
+  <div class="chips" id="filters" role="group" aria-label="마감으로 거르기"></div>
+  <div class="chips chips-cat" id="catFilters" role="group" aria-label="분류로 거르기"></div>
+
+  <p class="result" id="result" aria-live="polite"></p>
+  <ul class="list" id="list"></ul>
+  <div class="empty" id="empty" hidden></div>
+
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>공개 정보만 모은 정적 보드예요 — 기관·제목·보상·마감·참여 방법·공식 링크만 들어 있고, 개인 응모·제출 기록이나 수익은 담지 않았어요.</p>
+    <p>마감일·당첨 인원은 바뀔 수 있으니 신청 전에 공식 공지를 꼭 확인하세요. 관심 표시(★)는 이 브라우저에만 저장돼요.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

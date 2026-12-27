@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F6F2">
+<title>프로젝트 허브 보드</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <p class="kicker">PROJECT HUB · 공개 구조판</p>
+    <h1>프로젝트 허브 보드</h1>
+    <p class="lead">할 일을 프로젝트별 카드로 모아 보는 보드예요. 공개판에는 <b>프로젝트 구조</b>만 담았어요.</p>
+    <p class="asof" id="asOf"></p>
+  </header>
+
+  <p class="notice" id="notice"></p>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="프로젝트"></nav>
+
+  <section class="pcard" id="pcard" aria-live="polite"></section>
+
+  <section class="mine" aria-labelledby="mineTitle">
+    <h2 id="mineTitle">내 메모 <small>이 브라우저에만 저장</small></h2>
+    <form id="noteForm" autocomplete="off">
+      <label class="fld">제목<input id="noteTitle" type="text" maxlength="80" placeholder="예: 이번 주에 확인할 것"></label>
+      <label class="fld">메모<textarea id="noteMemo" rows="2" maxlength="500" placeholder="짧게 적어 두세요"></textarea></label>
+      <p class="err" id="noteErr" hidden></p>
+      <button type="submit" class="btn add" id="noteAdd">＋ 메모 추가</button>
+    </form>
+    <ul class="notes" id="noteList"></ul>
+    <p class="empty" id="noteEmpty">이 프로젝트에 추가한 메모가 없어요.</p>
+  </section>
+
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>공개판이라 원래 보드의 개인 기록(가족·연인, 학업, 수입·지출, 연락처·주소 등)은 모두 뺐어요. 남은 것은 프로젝트 4개의 구조와 항목 수뿐이에요.</p>
+    <p>여기서 적은 「내 메모」는 이 브라우저(localStorage)에만 저장되고 어디로도 보내지 않아요.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

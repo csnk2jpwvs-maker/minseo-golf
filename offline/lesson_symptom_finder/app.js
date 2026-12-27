@@ -238,7 +238,7 @@
       for (var q = 0; q < QUICK.length; q++) quickNames.push(esc(QUICK[q]));
       return '<article class="cc cc-miss">' +
         '<p class="cc-miss-t">‘' + esc(String(state.q == null ? '' : state.q).trim()) + '’에 해당하는 TGM 코드가 아직 없어요</p>' +
-        '<p class="cc-miss-d">아직 빈 페이지 정리 중이라 없는 코드예요 — CH 1~9 / 10-1~10-9는 순서대로 채우는 중이에요. 없는 번호일 수도 있어요.</p>' +
+        '<p class="cc-miss-d">아직 등록되지 않은 코드예요. 확인된 코드만 실어 두었고, 빈 단원·빈 코드는 계속 채우고 있어요. 없는 번호일 수도 있어요.</p>' +
         '<p class="cc-miss-d">있는 코드 예: ' + quickNames.join(' · ') + '</p>' +
         '</article>';
     }

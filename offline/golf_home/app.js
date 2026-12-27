@@ -692,6 +692,7 @@
     release: { auto: '자동 풀림', hold: '유지·밀기' }
   };
   var asmState = { engine: 'swinger', grip: 'neutral', plane: 'shoulder', release: 'auto' };
+  var asmRef = null; // 선수 카드에서 연 세팅 중 미확인·해석 주석이 있는 경우 { set, why }
 
   function asmLoadState() {
     var s = {};
@@ -733,6 +734,13 @@
         ok: false,
         text: '❌ 호환 충돌! 두 절차는 호환되지 않습니다 (p.100 #07)',
         why: '히터는 오른팔 트러스트가 왼 손목 언콕을 만드는데, 자동 풀림은 스윙어의 원심력 릴리즈예요. 엔진을 그대로 두고 릴리즈를 유지·밀기로 바꾸거나, 엔진을 스윙어로 바꾸세요.'
+      };
+    }
+    if (asmRef && asmSame(s, asmRef.set)) {
+      return {
+        ok: true,
+        text: '📋 참고 세팅 (미확인·해석 포함) — 확정 궁합 판정 아님',
+        why: asmRef.why
       };
     }
     if (s.engine === 'swinger') {
@@ -804,14 +812,14 @@
 
     h += '<div class="d-row"><span class="d-label">3단계 · 플레인 기울기 — 10-6 The Basic Plane Angles</span>';
     h += ref(s.plane === 'shoulder', '<b>어깨 플레인 — 10-6-B TURNED SHOULDER · 10-6-C SQUARED SHOULDER · 10-6-D TURNING SHOULDER</b> <span class="d-code">어깨를 기준점으로 세우는 경사면</span><br>긴 백스윙 턴 = 어프러치 아크(ARC of Approach)');
-    h += ref(s.plane === 'elbow', '<b>팔꿈치 플레인 — 10-6-A ELBOW</b> <span class="d-code">“오른 팔꿈치가 히리에 닿는 곳이 이 플레인 앵글이 사용되는 기준점” · 가장 플랫</span><br>백스핀 감소·매우 플랫한 어택 앵글 · 최대 #3 어큐뮬레이터(이른 릴리즈) 필요 · 짧은 백스윙 턴 = 어프러치 앵글(ANGLE of Approach)');
+    h += ref(s.plane === 'elbow', '<b>팔꿈치 플레인 — 10-6-A ELBOW</b> <span class="d-code">“오른 팔꿈치가 허리에 닿는 곳이 이 플레인 앵글이 사용되는 기준점” · 가장 플랫</span><br>백스핀 감소·매우 플랫한 어택 앵글 · 최대 #3 어큐뮬레이터(이른 릴리즈) 필요 · 짧은 백스윙 턴 = 어프러치 앵글(ANGLE of Approach)');
     h += '<p class="d-text d-code">“긴 백 스트로크 숄더 턴(스윙어)은 어프러치 아크(ARC of Approach)를 만들며 짧은 숄더 턴(히터)은 어프러치 앵글(ANGLE of Approach)을 만든다” — CH 2 #03 · p.96</p></div>';
 
     h += '<div class="d-row"><span class="d-label">4단계 · 릴리즈(임팩트 구간) — 10-10 Hinge Actions · p.100 #07</span>';
-    h += ref(s.release === 'auto', '<b>자동 풀림 — 스윙어의 원심력 릴리즈</b> <span class="d-code">12-2 #03 DUAL HORIZONTAL · 10-10-D DUAL HORIZONTAL</span><br>“릴리즈 중에 원심력은 Swinger의 원 손목을 언콕해 주고”');
-    h += ref(s.release === 'hold', '<b>유지·밀기 — 히터의 오른팔 트러스트</b> <span class="d-code">12-1 #03 ANGLED HINGE · 10-10-C ANGLED (Closing and Layback)</span><br>“오른팔 트러스트는 Hitter의 원 손목 언콕을 만든다”');
+    h += ref(s.release === 'auto', '<b>자동 풀림 — 스윙어의 원심력 릴리즈</b> <span class="d-code">12-2 #03 DUAL HORIZONTAL · 10-10-D DUAL HORIZONTAL</span><br>“릴리즈 중에 원심력은 Swinger의 왼 손목을 언콕해 주고”');
+    h += ref(s.release === 'hold', '<b>유지·밀기 — 히터의 오른팔 트러스트</b> <span class="d-code">12-1 #03 ANGLED HINGE · 10-10-C ANGLED (Closing and Layback)</span><br>“오른팔 트러스트는 Hitter의 왼 손목 언콕을 만든다”');
     h += '<p class="d-text">10-10-A HORIZONTAL(Closing only) · 10-10-B VERTICAL(laying back only) · 10-10-C ANGLED · 10-10-D DUAL HORIZONTAL · 10-10-E DUAL VERTICAL</p>';
-    h += '<p class="d-text"><b>p.100 #07 FULL EXTENSION —</b> “릴리즈 중에 원심력은 Swinger의 원 손목을 언콕해 주고 오른팔 트러스트는 Hitter의 원 손목 언콕을 만든다. 하지만 두 절차는 호환되지 않는다.” <span class="d-code">CH 2 #07 · p.100</span></p></div>';
+    h += '<p class="d-text"><b>p.100 #07 FULL EXTENSION —</b> “릴리즈 중에 원심력은 Swinger의 왼 손목을 언콕해 주고 오른팔 트러스트는 Hitter의 왼 손목 언콕을 만든다. 하지만 두 절차는 호환되지 않는다.” <span class="d-code">CH 2 #07 · p.100</span></p></div>';
 
     h += '<div class="d-row"><span class="d-label">5단계 · 고정 3요소 (모든 조합 공통)</span>';
     h += '<p class="d-ref"><b>① 고정된 스윙 센터(머리·척추 축)</b> <span class="d-code">Stationary Head (THREE ESSENTIALS · p.63 #03) · CH 2 #02 · p.95</span><br>“진정한 스윙 센터는 바디 포지션과 관계없이, 고정된 머리(Stationary Head)와 발 사이에 있다” · Axis Tilt</p>';
@@ -882,6 +890,7 @@
 
   function asmSelect(step, value) {
     if (asmState[step] === value) return;
+    asmRef = null;
     asmState[step] = value;
     asmSaveState();
     refreshAsm();
@@ -890,15 +899,18 @@
   function asmApplyPreset(key) {
     var p = ASM_PRESETS[key];
     if (!p) return;
+    asmRef = null;
     asmState = { engine: p.engine, grip: p.grip, plane: p.plane, release: p.release };
     asmSaveState();
     refreshAsm();
     toast('레시피를 세팅했어요');
   }
 
-  function openAsm(guide) {
+  function openAsm(guide, refSet, refWhy) {
     var bd = $('asmBackdrop');
     if (!bd) return;
+    var g = (typeof guide === 'string') ? guide : '';
+    asmRef = (g && refSet && /미확인|해석/.test(g)) ? { set: refSet, why: refWhy || '' } : null;
     asmState = asmLoadState();
     refreshAsm();
     $('asmDetailBtn').setAttribute('aria-expanded', 'false');
@@ -907,7 +919,6 @@
     $('asmDetail').setAttribute('data-filled', '0');
     var gn = $('asmGuideNote');
     if (gn) {
-      var g = (typeof guide === 'string') ? guide : '';
       if (g) { gn.textContent = g; gn.hidden = false; }
       else { gn.textContent = ''; gn.hidden = true; }
     }
@@ -977,9 +988,12 @@
 
   // 선수 카드 → 어울리는 조합을 세팅하고 스윙 조립기를 연다 (gh.asm.* 저장)
   var MS_ASM_SETS = {
-    tiger: { engine: 'hitter', grip: 'neutral', plane: 'elbow', release: 'hold' },
-    rory: { engine: 'swinger', grip: 'strong', plane: 'shoulder', release: 'auto' },
-    bryson: { engine: 'swinger', grip: 'neutral', plane: 'shoulder', release: 'auto' }
+    tiger: { engine: 'hitter', grip: 'neutral', plane: 'elbow', release: 'hold',
+      why: '타이거 우즈는 스팅어·펀치샷(히터 쪽)을 적용·해석한 세팅이에요. 풀샷은 스윙어 성향으로 해석되므로 확정된 궁합 판정이 아니에요.' },
+    rory: { engine: 'swinger', grip: 'strong', plane: 'shoulder', release: 'auto',
+      why: '로리 맥길로이는 공개 스윙 분석을 바탕으로 한 적용·해석 세팅이에요. 엔진·그립·플레인·릴리즈 분류가 확정된 것은 아니에요.' },
+    bryson: { engine: 'swinger', grip: 'neutral', plane: 'shoulder', release: 'auto',
+      why: '브라이슨 디셈보는 엔진(스윙어/히터) 분류가 미확인이고, 10-7-A ZERO(한 평면 고정) + Turned Shoulder Plane(10-6-B) 해석을 참고한 세팅이에요. 회원에게 그대로 권하지 마세요.' }
   };
   function msOpenAsmFor(btn) {
     if (!btn) return;
@@ -990,7 +1004,7 @@
     closeMs(true);
     asmState = { engine: set.engine, grip: set.grip, plane: set.plane, release: set.release };
     asmSaveState();
-    openAsm(guide);
+    openAsm(guide, set, set.why);
     toast('스윙 조립기에 세팅했어요');
   }
 
@@ -1069,6 +1083,7 @@
     });
     $('asmFix').addEventListener('click', function () {
       var to = asmState.engine === 'swinger' ? 'auto' : 'hold';
+      asmRef = null;
       asmState.release = to;
       asmSaveState();
       refreshAsm();

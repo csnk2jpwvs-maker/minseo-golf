@@ -240,7 +240,7 @@
         '<button type="button" class="pbtn" data-act="home">← 단원 목록</button>' +
         '<button type="button" class="pbtn next" data-act="open" data-slug="' + esc(first) + '">1번 단원 →</button>' +
       '</nav>' : '') +
-      '<p class="src">0번 #용어 가이드 — 진도(46단원)에는 세지 않아요<br>' + esc(SOURCE) + '</p>' +
+      '<p class="src">0번 #용어 가이드 — 진도(' + UNITS.length + '단원)에는 세지 않아요<br>' + esc(SOURCE) + '</p>' +
     '</div>';
 
     if (state.zoom) html += guideLightboxHTML();

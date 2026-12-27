@@ -18,12 +18,12 @@
     "골프 사진 (fbd8fd42-af60-4c5c-9acb-68ee204a326a)"
   ],
   "file_count": 82,
-  "total_bytes": 15786928,
+  "total_bytes": 15814587,
   "files": [
     {
       "path": "README.txt",
       "bytes": 4372,
-      "sha256": "b7421bc584ba2cfe78f99b603378738f72458771e3e3b0cda78f47c85d304968"
+      "sha256": "98b71a51147a8620f0caffca5a25dd635a6bcd241870d8cc825253aa04834515"
     },
     {
       "path": "cards/tgm_hash_terms_pp_pa_guide_20261227.png",
@@ -77,18 +77,18 @@
     },
     {
       "path": "index.html",
-      "bytes": 17039,
-      "sha256": "e00a2e606765cf8d74f8a9b97dfb5efae6f2917932b241de0e832619b33abc78"
+      "bytes": 20867,
+      "sha256": "a4e24af8abd6ad1ae6121863d1fde7c20d815ce6faf839f484e5a6097fab812d"
     },
     {
       "path": "offline/golf_home/app.js",
-      "bytes": 50002,
-      "sha256": "728da8e22800d6cc12e918a9bdc58f2b876e73c133c73c070942d6293ffa4c3f"
+      "bytes": 51135,
+      "sha256": "369de32d485e7c68daebd5cc3800e43f1bf8a4cf0137247fa4ad7d3e568213fd"
     },
     {
       "path": "offline/golf_home/data.js",
-      "bytes": 335751,
-      "sha256": "574dc0e2ade259707765f86b5ee049c1d5443f11bb87363922608fd92bb3bd2e"
+      "bytes": 335623,
+      "sha256": "b9a137033d13e5e348dacf1722f41e4cf574983a28432ef28a4e0c7ea8cd9eed"
     },
     {
       "path": "offline/golf_home/img/hash-guide.webp",
@@ -122,8 +122,8 @@
     },
     {
       "path": "offline/lesson_symptom_finder/app.js",
-      "bytes": 34735,
-      "sha256": "f4180d1f47a41637de1922af50196f69677ede7b6edfc722c17d16a117e31547"
+      "bytes": 34747,
+      "sha256": "4a59ddfee9c765857edf98e0875bc453b78ad504d6bd49a59af203f41a27ee48"
     },
     {
       "path": "offline/lesson_symptom_finder/codes.js",
@@ -132,13 +132,13 @@
     },
     {
       "path": "offline/lesson_symptom_finder/data.js",
-      "bytes": 549097,
-      "sha256": "8508771f413e925eecfa294a2988c5f61e7a1f1af27ba4158d9af405172736e4"
+      "bytes": 572103,
+      "sha256": "910171f722736c48fc9a73e58bb7bd38dd038377f98312e5c13d83f88aebd8b9"
     },
     {
       "path": "offline/lesson_symptom_finder/index.html",
       "bytes": 3233,
-      "sha256": "618f5bbab886f48ca1aabfcd5e746e4f293f6a2ee41ba7ae5ae920af0e2415b2"
+      "sha256": "322b41de0dcd869e6d1ddd135f817d6fad2637f643ee2b7d505f0062a08d7396"
     },
     {
       "path": "offline/lesson_symptom_finder/style.css",
@@ -152,13 +152,13 @@
     },
     {
       "path": "offline/tgm_study_cards/app.js",
-      "bytes": 33888,
-      "sha256": "454db05ccf02d52ccbb294295b9d80ace69c7d6d39fe31c01254bbfe4360ace5"
+      "bytes": 33906,
+      "sha256": "296161fd6747068e4bf9d7425e50ace76d6923d15a9c909bd0c7e1286451bc2a"
     },
     {
       "path": "offline/tgm_study_cards/data.js",
-      "bytes": 982577,
-      "sha256": "36efba50512325374c0fcc7bd718b06186603c9e9e384412fefc6217e5e23b51"
+      "bytes": 982367,
+      "sha256": "d97958e064d275221f53351925c2ee010c1606d402d252f3bcf504c45d9ca7d7"
     },
     {
       "path": "offline/tgm_study_cards/img/accumulator-combinations.webp",

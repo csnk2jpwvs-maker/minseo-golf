@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<meta name="color-scheme" content="dark">
+<title>종목 타점 계산기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-in">
+    <span class="tb-disc">ⓘ 지표 정리·리스크 관리 참고용이며 매매 권유가 아닙니다.</span>
+    <span class="tb-dot" id="tbDot" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 입력 -->
+  <section class="card" id="card-input">
+    <div class="inhead">
+      <span class="ctitle">입력 수치 <span class="sub" id="inSub">예시 값</span></span>
+      <span class="pill blue" id="inPill">예시 수치</span>
+    </div>
+    <div class="cbody">
+      <div class="insum" id="inSum"></div>
+      <button type="button" class="bigbtn" id="btnEdit" data-act="edit">✎ 내 종목 수치로 바꾸기</button>
+      <div id="formWrap" hidden></div>
+    </div>
+  </section>
+
+  <!-- 3초 판단 -->
+  <section class="card" id="card-hero">
+    <button type="button" class="chead" data-act="toggle" data-card="hero" aria-expanded="true" aria-controls="heroBody">
+      <span class="ctitle">3초 판단 <span class="sub">종합 점수 · 진입·손절·목표 · 권장 비중</span></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="cbody" id="heroBody"></div>
+  </section>
+
+  <!-- 타점 · 손익비 -->
+  <section class="card" id="card-levels">
+    <button type="button" class="chead" data-act="toggle" data-card="levels" aria-expanded="true" aria-controls="levelsBody">
+      <span class="ctitle">타점 · 손익비 <span class="sub">1차·2차 매수 · 손절 · 목표 · ATR 비중</span></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="cbody" id="levelsBody"></div>
+  </section>
+
+  <!-- 거시 방어 -->
+  <section class="card" id="card-macro">
+    <button type="button" class="chead" data-act="toggle" data-card="macro" aria-expanded="true" aria-controls="macroBody">
+      <span class="ctitle">거시 방어 · 탈출/회복 <span class="sub">VIX · 달러 · 금리 · 기준 지수</span></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="cbody" id="macroBody"></div>
+  </section>
+
+  <!-- 매수·매도 기준 -->
+  <section class="card" id="card-criteria">
+    <button type="button" class="chead" data-act="toggle" data-card="criteria" aria-expanded="true" aria-controls="criteriaBody">
+      <span class="ctitle">매수·매도 기준 <span class="sub">찐공포 4조건 · 매도 4조건 · 주봉 20주선</span></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="cbody" id="criteriaBody"></div>
+  </section>
+
+  <!-- 4관점 스코어카드 -->
+  <section class="card" id="card-score">
+    <button type="button" class="chead" data-act="toggle" data-card="score" aria-expanded="true" aria-controls="scoreBody">
+      <span class="ctitle">4관점 스코어카드 <span class="sub">추세 · 평균회귀 · 가격행동 · 매크로 · 성향 3종</span></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="cbody" id="scoreBody"></div>
+  </section>
+
+  <!-- 도움말 -->
+  <section class="card collapsed" id="card-help">
+    <button type="button" class="chead" data-act="toggle" data-card="help" aria-expanded="false" aria-controls="helpBody">
+      <span class="ctitle">📖 어떤 숫자를 어디서 보나요? <span class="sub">— 읽는 법 · 입력 도움말</span></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="cbody" id="helpBody">
+      <div class="sub-title">읽는 법 <span class="src">위에서 아래로</span></div>
+      <ol class="guide-list">
+        <li><b class="gk">① 3초 판단</b>종합 점수 0~100 (<b>65↑ 매수 우위</b> / 45~64 대기 / <b>45↓ 회피</b>), 상태 배지. <b>탈출 n/4</b> = 위험 신호(많을수록 현금), <b>회복 n/3</b> = 반등 확인. 4칸 = 1차 진입가 · 손절가 · 1차 목표가(손익비) · ATR 권장 비중.</li>
+        <li><b class="gk">② 타점</b>1차 매수는 볼린저 밴드 하단, 2차 매수는 1차 −10% 또는 최근 60일 저점, 손절은 2차 −0.5 ATR, 1차 목표는 20일 고가(작으면 손절폭 2배), 2차 목표는 60일 고가. 손익비와 ATR 기반 권장 비중을 함께 봅니다.</li>
+        <li><b class="gk">③ 거시 방어</b>VIX 22↑ · 달러인덱스 106↑ · 미 10년물 5%↑ · 지수 200일선 아래 = 탈출 신호. 회복 신호는 지수 20일선 위 3일 연속 · VIX 18 미만 5일 · 거래량 동반 반등 1.2배↑. 값이 없는 항목은 ‘미확인’으로 두고 그 판정만 보류합니다.</li>
+        <li><b class="gk">④ 매수·매도 기준</b><b>찐공포 4조건</b>(%B · %K · CCI · RSI)이 모두 맞으면 매수 검토. 100일선 위면 완화 기준, 아래면 엄격 기준. 매도 4조건 중 3개 이상이면 익절 구간이고, 주봉 20주선 아래면 추세매수 금지.</li>
+        <li><b class="gk">⑤ 4관점 · 성향</b>추세추종 30% · 평균회귀 20% · 수급·가격행동 20% · 매크로·리스크 30% 가중 평균. 성향 탭(추세추종형 / 역발상 분할형 / 보수적 방어형)은 같은 수치를 다른 눈으로 본 적합도입니다.</li>
+      </ol>
+
+      <div class="divider"></div>
+
+      <div class="sub-title">어떤 숫자를 어디서 보나요? <span class="src">주소는 글자 안내이며 누를 필요 없습니다</span></div>
+      <div class="htable">
+        <div class="hrow">
+          <div class="hk">현재가 · 전일 종가</div>
+          <div class="hv"><span class="hsrc">네이버 금융</span>naver.com → 금융 → 국내증시(또는 해외증시) → 종목 검색 → 맨 위 현재가와 ‘전일’ 값</div>
+          <div class="hv"><span class="hsrc">야후 파이낸스</span>finance.yahoo.com → 종목 검색 → Summary → Price · Previous Close</div>
+        </div>
+        <div class="hrow">
+          <div class="hk">20 · 60 · 100 · 200일선</div>
+          <div class="hv"><span class="hsrc">네이버 금융</span>종목 차트 → 일봉 → 이동평균 설정에서 기간 20·60·100·200을 모두 켜고 각 선의 현재 값 읽기</div>
+          <div class="hv"><span class="hsrc">야후 파이낸스</span>Chart → Indicators → Moving Average (20 · 60 · 100 · 200 각각 추가)</div>
+        </div>
+        <div class="hrow">
+          <div class="hk">볼린저 상단 · 하단(20,2)</div>
+          <div class="hv"><span class="hsrc">네이버 금융</span>차트 → 보조지표 → 볼린저 밴드(기간 20, 승수 2) → 상단·하단 값</div>
+          <div class="hv"><span class="hsrc">야후 파이낸스</span>Chart → Indicators → Bollinger Bands (20, 2)</div>
+        </div>
+        <div class="hrow">
+          <div class="hk">ATR(14) · ATR%</div>
+          <div class="hv"><span class="hsrc">네이버 금융</span>제공 화면이 있으면 ATR%만 확인해 입력하고 ATR(14) 칸은 비워 두세요</div>
+          <div class="hv"><span class="hsrc">야후 파이낸스</span>Chart → Indicators → ATR (14) → 가장 최근 값. ATR만 넣으면 ATR%는 자동으로 계산됩니다</div>
+        </div>
+        <div class="hrow">
+          <div class="hk">20일 고가 · 60일 고가 · 60일 저점</div>
+          <div class="hv"><span class="hsrc">네이버 금융</span>일봉 차트에서 최근 20봉·60봉의 가장 높은 고가와 가장 낮은 저가 눈금 읽기</div>
+          <div class="hv"><span class="hsrc">야후 파이낸스</span>Historical Data 표의 High · Low 중 최근 20행·60행의 최댓값·최솟값</div>
+        </div>
+        <div class="hrow">
+          <div class="hk">거래량 (오늘 · 20일 평균)</div>
+          <div class="hv"><span class="hsrc">네이버 금융</span>종목 화면 아래 거래량 막대의 최근 봉과 최근 20일 평균</div>
+          <div class="hv"><span class="hsrc">야후 파이낸스</span>Historical Data 표의 Volume → 최근 값과 최근 20일 평균</div>
+        </div>
+        <div class="hrow">
+          <div class="hk">RSI(14) · %K(14) · CCI(20)</div>
+          <div class="hv"><span class="hsrc">네이버 금융</span>차트 → 보조지표에서 RSI, Stochastic(Slow, 14), CCI(20)을 각각 켜고 현재 값 읽기</div>
+          <div class="hv"><span class="hsrc">야후 파이낸스</span>Chart → Indicators → RSI (14) · Stochastic · CCI</div>
+        </div>
+        <div class="hrow">
+          <div class="hk">주봉 20주선 · 기울기</div>
+          <div class="hv"><span class="hsrc">네이버 금융</span>차트 → 주봉 → 20주 이동평균 값. 4주 전 값과 비교해 (지금 ÷ 4주 전 − 1) × 100</div>
+          <div class="hv"><span class="hsrc">야후 파이낸스</span>Chart → 1주봉 → Moving Average (20) → 같음</div>
+        </div>
+        <div class="hrow">
+          <div class="hk">VIX · 달러인덱스 · 미 10년물</div>
+          <div class="hv"><span class="hsrc">네이버 금융</span>해외증시 화면의 주요 지수와 환율·금리 목록에서 확인</div>
+          <div class="hv"><span class="hsrc">야후 파이낸스</span>^VIX · DX-Y.NYB · ^TNX 검색 → 가장 최근 값(^TNX는 % 그대로)</div>
+        </div>
+        <div class="hrow">
+          <div class="hk">기준 지수 현재값 · 20일선 · 200일선</div>
+          <div class="hv"><span class="hsrc">네이버 금융</span>국내증시·해외증시 상단의 코스피·코스닥·S&amp;P 500 값과 지수 차트의 20·200일선</div>
+          <div class="hv"><span class="hsrc">야후 파이낸스</span>^KS11(코스피) · ^KQ11(코스닥) · ^GSPC(S&amp;P 500) 차트 + Moving Average(20 · 200)</div>
+        </div>
+        <div class="hrow">
+          <div class="hk">반등 거래량 배수 · 20일선 위 연속일</div>
+          <div class="hv"><span class="hsrc">네이버 금융</span>기준 지수 차트에서 최근 상승 마감 봉의 거래량 ÷ 그 직전 20봉 평균, 20일선 위 마감이 며칠째인지 세기</div>
+          <div class="hv"><span class="hsrc">야후 파이낸스</span>지수 Historical Data의 Volume · Close로 같은 계산</div>
+        </div>
+      </div>
+      <p class="guide-foot">비워 둔 칸은 추정하지 않고 “미확인”으로 남기며, 그 항목이 필요한 판정만 보류합니다. 적어 둔 주소는 설명용 글자일 뿐 누르면 밖으로 나가는 링크가 아닙니다. 입력값은 이 기기의 저장 공간(localStorage)에만 저장되고 서버로 보내지 않습니다.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>이 계산은 지표 정리·리스크 관리 참고용이며 매매 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>
+  <p class="src">입력값은 이 기기에만 저장됩니다(서버로 안 감). 이 계산기는 인터넷에 연결하지 않고 직접 입력한 수치만으로 계산합니다. 값이 없으면 추정하지 않고 “미확인”으로 표시합니다.</p>
+  <div class="copybox" id="copyPanel" hidden>
+    <div class="copybox-h"><span>결과 텍스트</span><button type="button" class="cbtn" data-act="copyclose">닫기</button></div>
+    <div class="src">아래 상자를 길게 눌러 전체를 선택해 복사하세요.</div>
+    <textarea id="copyBox" class="copyta num" readonly rows="12" aria-label="복사할 결과 텍스트"></textarea>
+  </div>
+</footer>
+
+<div class="bottombar">
+  <div class="bb-in">
+    <button type="button" class="bb-btn" id="btnEditBar" data-act="gotoedit">✎ 수치 입력</button>
+    <button type="button" class="bb-btn" id="btnCopy" data-act="copy">⧉ 결과 복사</button>
+    <span class="bb-state" id="bbState">예시 수치</span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

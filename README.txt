@@ -17,7 +17,7 @@
   · #용어 그림 (PP·PA #1~#4) — 통합 카드 + 원문 사진 3장 내장 (img/)
   · 스윙 조립기 (5단계 레시피) · 마스터 레슨 & 말하기 사전
 ▸ offline/lesson_symptom_finder/ — 레슨 증상 찾기 (index.html)
-  · 증상 카드 30개 (AI 초안 표시 포함) · TGM 48단원 연결 · 개념 9개
+  · 증상 카드 30개 (AI 초안 표시 포함) · TGM 49단원 연결 · 개념 9개
   · TGM 코드 번역기 128코드 (codes.js)
 ▸ offline/tgm_study_cards/ — TGM 공부 카드 (index.html)
   · TGM 7판 49단원 요약 카드 + 0번 #용어 가이드
