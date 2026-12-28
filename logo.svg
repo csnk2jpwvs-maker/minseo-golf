@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="한 입 베어 문 채 웃는 골프공">
+  <defs>
+    <radialGradient id="ball" cx="38%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.7" stop-color="#f3f5ee"/>
+      <stop offset="1" stop-color="#d5ddd0"/>
+    </radialGradient>
+    <radialGradient id="dimfade" cx="36%" cy="28%" r="82%">
+      <stop offset="0" stop-color="#0d4a2d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d4a2d" stop-opacity="0.14"/>
+    </radialGradient>
+    <pattern id="dimples" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <circle cx="6" cy="6" r="5.2" fill="#dde3d8"/>
+      <circle cx="19" cy="19" r="5.2" fill="#dde3d8"/>
+    </pattern>
+    <mask id="ballmask">
+      <rect width="240" height="240" fill="#000000"/>
+      <circle cx="118" cy="126" r="92" fill="#ffffff"/>
+      <circle cx="206" cy="44" r="62" fill="#000000"/>
+      <circle cx="191" cy="99" r="15" fill="#000000"/>
+      <circle cx="150" cy="55" r="15" fill="#000000"/>
+    </mask>
+    <mask id="rimmask">
+      <rect width="240" height="240" fill="#000000"/>
+      <circle cx="118" cy="126" r="92" fill="#ffffff"/>
+      <circle cx="206" cy="44" r="62" fill="#000000"/>
+      <circle cx="191" cy="99" r="15" fill="#000000"/>
+      <circle cx="150" cy="55" r="15" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <ellipse cx="118" cy="228" rx="72" ry="9" fill="#083a22" opacity="0.2"/>
+
+  <g mask="url(#ballmask)">
+    <circle cx="118" cy="126" r="92" fill="url(#ball)"/>
+    <circle cx="118" cy="126" r="92" fill="url(#dimples)"/>
+    <circle cx="118" cy="126" r="92" fill="url(#dimfade)"/>
+  </g>
+
+  <path d="M42 100 A 92 92 0 0 1 92 42" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.9" mask="url(#rimmask)"/>
+
+  <!-- 얼굴 -->
+  <circle cx="94" cy="128" r="9" fill="#0d4a2d"/>
+  <circle cx="137" cy="123" r="9" fill="#0d4a2d"/>
+  <circle cx="97" cy="125" r="3" fill="#ffffff"/>
+  <circle cx="140" cy="120" r="3" fill="#ffffff"/>
+  <path d="M86 151 Q 115 181 148 146" fill="none" stroke="#0d4a2d" stroke-width="9" stroke-linecap="round"/>
+</svg>

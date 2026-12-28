@@ -126,16 +126,16 @@
     "project_items": 23
   },
   "notes": [
-    "모든 앱은 서버(api)·피클 없이 이 폴더 안의 파일만으로 동작한다.",
+    "모든 앱은 서버(api) 없이 이 폴더 안의 파일만으로 동작한다.",
     "입력·관심·체크는 브라우저 localStorage에만 저장된다."
   ],
   "file_count": 26,
-  "total_bytes": 731356,
+  "total_bytes": 731311,
   "files": [
     {
       "path": "README.txt",
-      "bytes": 2988,
-      "sha256": "3f5e4107cf9cdff7762e687bd7cef5e956cc32fd37dcc364732f7febe7df5005"
+      "bytes": 2973,
+      "sha256": "b25e4252d71f6d58c3e3c2903fbb6e2203c17572f26af363aa3cc8efc67bd340"
     },
     {
       "path": "daejeon-auction-board/app.js",
@@ -179,8 +179,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 12405,
-      "sha256": "dac23eddf8f091a66c0859d7c9e62540cf75c17e9eafa69bb55d3701a2881d22"
+      "bytes": 12382,
+      "sha256": "1728d938fae55d549147aa33399f3642cec4a670dc17edf940e8cc6d013b5585"
     },
     {
       "path": "project-hub/app.js",
@@ -254,8 +254,8 @@
     },
     {
       "path": "timing-dashboard/static-shim.js",
-      "bytes": 3886,
-      "sha256": "85e3c7c150df04801f8ebbcefe63000edc6bb7c73e6632afef94ecc5f7046b07"
+      "bytes": 3879,
+      "sha256": "cda3dbdd4faa46e97bd05a4c955f13bae4c68ff6ed6f066ec6d036a52717262e"
     },
     {
       "path": "timing-dashboard/style.css",

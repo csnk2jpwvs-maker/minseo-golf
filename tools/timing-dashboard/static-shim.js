@@ -1,6 +1,6 @@
 /* 오프라인 정적 스냅샷 shim — 종목 타점 대시보드 (2026-12-27)
  *
- * 피클 백엔드(api/load · api/dashboard · api/feargreed · api/search) 없이 돌도록
+ * 백엔드(api/load · api/dashboard · api/feargreed · api/search) 없이 돌도록
  * window.fetch 를 가로채 data.js 의 window.STATIC_SNAPSHOT 으로만 답한다.
  * 네트워크 요청은 단 한 건도 하지 않는다.
  */

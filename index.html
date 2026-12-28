@@ -1,479 +1,80 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FAF8F3">
-<title>피클 독립 오프라인 백업 팩 · 2026-12-27</title>
-<style>
-:root {
-  --ground: #FAF8F3;
-  --card: #FFFFFF;
-  --fill: #F4F0E6;
-  --fill-2: #EBE5D6;
-  --ink: #1B4332;
-  --ink-2: #244636;
-  --quiet: #5E6E62;
-  --orange: #D96B27;
-  --orange-deep: #B8551A;
-  --green-soft: #E7EFE8;
-  --bad-bg: #FBE7DB;
-  --bad-ink: #8F3E12;
-  --line: rgba(27, 67, 50, .10);
-  --shadow: 0 2px 10px rgba(27, 67, 50, .06), 0 1px 2px rgba(27, 67, 50, .05);
-  --r: 22px;
-  --r-sm: 14px;
-  --font: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --col: 640px;
-  --pad: 18px;
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  min-width: 0;
-  background: var(--ground);
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.55;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  -webkit-tap-highlight-color: transparent;
-  text-rendering: optimizeLegibility;
-}
-a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 2px; border-radius: 12px; }
-.wrap { width: 100%; max-width: var(--col); margin: 0 auto; padding: 0 var(--pad); }
-
-/* ───────── 히어로 ───────── */
-.hero {
-  padding: calc(env(safe-area-inset-top) + 30px) 0 8px;
-}
-.kicker {
-  margin: 0 0 8px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  color: var(--orange-deep);
-}
-.hero h1 {
-  margin: 0;
-  font-size: 33px;
-  line-height: 1.2;
-  letter-spacing: -.02em;
-  font-weight: 900;
-}
-.lead { margin: 10px 0 0; font-size: 16px; color: var(--quiet); }
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.stats li {
-  background: var(--card);
-  border-radius: var(--r-sm);
-  box-shadow: var(--shadow);
-  padding: 10px 4px 9px;
-  text-align: center;
-}
-.stats b { display: block; font-size: 22px; line-height: 1.15; font-weight: 900; color: var(--ink); }
-.stats span { display: block; margin-top: 2px; font-size: 11.5px; color: var(--quiet); font-weight: 700; }
-.made {
-  margin: 12px 0 0;
-  font-size: 13px;
-  color: var(--quiet);
-}
-.made b { color: var(--ink-2); }
-
-/* ───────── 섹션 ───────── */
-section { margin-top: 28px; }
-.sec-head { margin: 0 4px 12px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.sec-head h2 { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -.01em; }
-.sec-head small { font-size: 13px; font-weight: 700; color: var(--quiet); }
-
-/* ───────── 앱 3개 ───────── */
-.apps { display: grid; gap: 12px; }
-.app {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 16px;
-  border-radius: var(--r);
-  background: var(--card);
-  box-shadow: var(--shadow);
-  border-left: 6px solid var(--orange);
-  transition: transform .12s ease-out;
-}
-.app:active { transform: scale(.985); }
-.app.green { border-left-color: #2D6A4F; }
-.app.dark { border-left-color: #11241B; }
-.app-ico {
-  flex: 0 0 auto;
-  width: 52px; height: 52px;
-  border-radius: 16px;
-  background: var(--fill);
-  display: grid; place-items: center;
-  font-size: 27px; line-height: 1;
-}
-.app-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
-.app-name { font-size: 20px; font-weight: 900; line-height: 1.25; letter-spacing: -.01em; }
-.app-desc { margin-top: 4px; font-size: 13.5px; color: var(--quiet); line-height: 1.45; }
-.app-meta { margin-top: 7px; font-size: 12px; font-weight: 700; color: var(--orange-deep); }
-.app.green .app-meta { color: #2D6A4F; }
-.app.dark .app-meta { color: #11241B; }
-.app-go {
-  flex: 0 0 auto;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--orange-deep);
-  white-space: nowrap;
-}
-.app.green .app-go { color: #2D6A4F; }
-.app.dark .app-go { color: #11241B; }
-
-/* ───────── 카드 5장 ───────── */
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.card {
-  display: flex;
-  flex-direction: column;
-  background: var(--card);
-  border-radius: var(--r);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  transition: transform .12s ease-out;
-}
-.card:active { transform: scale(.985); }
-.card.wide { grid-column: 1 / -1; }
-.thumb {
-  display: block;
-  background: var(--fill-2);
-  overflow: hidden;
-  position: relative;
-}
-.thumb img {
-  display: block;
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  object-position: top center;
-}
-.card.wide .thumb img { height: 210px; }
-.thumb::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: 0; height: 46px;
-  background: linear-gradient(to bottom, rgba(17, 36, 27, 0), rgba(17, 36, 27, .22));
-  pointer-events: none;
-}
-.card-body { display: flex; flex-direction: column; padding: 12px 13px 13px; flex: 1 1 auto; }
-.card-tag {
-  align-self: flex-start;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--green-soft);
-  color: #1B4332;
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 1.6;
-}
-.card-name { margin-top: 6px; font-size: 16px; font-weight: 900; line-height: 1.3; letter-spacing: -.01em; }
-.card-desc { margin-top: 3px; font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
-.card-size { margin-top: auto; padding-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--quiet); }
-.card-open {
-  margin-top: 8px;
-  align-self: flex-start;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--orange-deep);
-}
-
-/* ───────── 오프라인 미포함 ───────── */
-.miss-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.miss {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 13px;
-  border-radius: var(--r-sm);
-  background: var(--bad-bg);
-  border: 1px dashed rgba(143, 62, 18, .35);
-}
-.miss-ico { font-size: 24px; line-height: 1; flex: 0 0 auto; }
-.miss b { display: block; font-size: 15px; font-weight: 900; color: var(--bad-ink); line-height: 1.3; }
-.miss span span { display: block; margin-top: 2px; font-size: 12px; color: var(--bad-ink); line-height: 1.4; }
-.miss-note { margin: 10px 4px 0; font-size: 13px; color: var(--quiet); line-height: 1.5; }
-.miss-note a { color: var(--orange-deep); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
-
-/* ───────── 안전한 것 ───────── */
-.safe {
-  background: var(--card);
-  border-radius: var(--r);
-  box-shadow: var(--shadow);
-  padding: 18px 18px 16px;
-}
-.safe h2 { margin: 0 0 10px; font-size: 17px; font-weight: 900; }
-.safe ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-.safe li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 8px;
-  padding-top: 9px;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--ink-2);
-}
-.safe li:first-child { border-top: 0; padding-top: 0; }
-.safe li b { font-weight: 900; }
-.safe li small { font-size: 12px; color: var(--quiet); }
-.safe li em {
-  font-style: normal;
-  font-size: 11.5px;
-  font-weight: 800;
-  color: #2D6A4F;
-  background: var(--green-soft);
-  border-radius: 999px;
-  padding: 1px 8px;
-}
-
-/* ───────── 푸터 ───────── */
-footer {
-  margin-top: 30px;
-  padding: 18px 0 calc(env(safe-area-inset-bottom) + 30px);
-  font-size: 12.5px;
-  color: var(--quiet);
-  line-height: 1.6;
-}
-footer p { margin: 0 0 6px; }
-footer b { color: var(--ink-2); }
-.foot-tip {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: var(--r-sm);
-  background: var(--fill);
-  color: var(--ink-2);
-  font-size: 12.5px;
-  line-height: 1.55;
-}
-
-@media (max-width: 380px) {
-  .hero h1 { font-size: 28px; }
-  .stats b { font-size: 19px; }
-  .cards { grid-template-columns: 1fr; }
-  .card.wide { grid-column: auto; }
-}
-@media (min-width: 700px) {
-  .hero { padding-top: 44px; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .thumb img { height: 230px; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>골프한입 — 어려운 말 없이, 한 입씩</title>
+  <meta name="description" content="골프 초보자를 위한 30초 한입 골프. 미스샷 30가지의 쉬운 원인과 공 5개 연습법, 1분 퀴즈, 오늘의 카드를 한곳에서 만나 보세요.">
+  <meta name="theme-color" content="#0d4a2d">
+  <link rel="canonical" href="https://csnk2jpwvs-maker.github.io/minseo-golf/">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="골프한입">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="골프한입 — 어려운 말 없이, 한 입씩">
+  <meta property="og:description" content="미스샷 30가지 쉬운 원인·1분 퀴즈·공 5개 연습 체크">
+  <meta property="og:url" content="https://csnk2jpwvs-maker.github.io/minseo-golf/">
+  <meta property="og:image" content="https://csnk2jpwvs-maker.github.io/minseo-golf/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
+<main class="hub">
+  <div class="wrap">
+    <header class="hub-top">
+      <span class="brand"><img src="logo.svg" alt="" width="34" height="34"><b>골프한입</b><small>@golf_hanip_kr</small></span>
+    </header>
 
-  <header class="hero">
-    <p class="kicker">PICKLE-FREE · OFFLINE BACKUP</p>
-    <h1>피클 독립<br>오프라인 백업 팩</h1>
-    <p class="lead">인터넷·피클·서버 없이, 이 폴더만 있으면 열려요.</p>
-    <ul class="stats">
-      <li><b>49</b><span>TGM 단원</span></li>
-      <li><b>30</b><span>증상 카드</span></li>
-      <li><b>128</b><span>코드 번역</span></li>
-      <li><b>5</b><span>핵심 카드</span></li>
-    </ul>
-    <p class="made"><b>2026-12-27</b> 생성 · 최신 완성본 복사 · 새로 바뀌면 매일 20:30 자동 갱신</p>
-  </header>
+    <section class="hub-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">30초 한입 골프</p>
+        <h1>어려운 말 없이,<br><em>한 입씩.</em></h1>
+        <p class="lede">골프를 처음 시작한 분을 위한 <strong>무료 연습 도구</strong>예요. 오늘 공이 왜 그렇게 날아갔는지, 쉬운 말로 하나씩 풀어 드려요.</p>
+        <div class="actions">
+          <a class="btn primary" href="hanip/">골프한입 열기 →</a>
+          <a class="btn ghost" href="hanip/#quiz">1분 퀴즈</a>
+        </div>
+      </div>
+      <div class="hero-art"><img src="logo.svg" alt="한 입 베어 문 채 웃는 골프공 캐릭터" width="300" height="300"></div>
+    </section>
 
-  <section aria-labelledby="appsTitle">
-    <div class="sec-head"><h2 id="appsTitle">오프라인 앱 3개</h2><small>눌러서 바로 열기</small></div>
-    <div class="apps">
-      <a class="app" href="offline/golf_home/index.html">
-        <span class="app-ico" aria-hidden="true">⛳</span>
-        <span class="app-body">
-          <span class="app-name">오늘의 골프</span>
-          <span class="app-desc">오늘 3분 핵심 카드 30장 · 1분 퀴즈 · 회원 미스샷 3초 레슨 · #용어 그림(PP·PA) · 스윙 조립기 · 마스터 레슨 사전</span>
-          <span class="app-meta">offline/golf_home/index.html</span>
-        </span>
-        <span class="app-go">열기 ›</span>
+    <section class="links" aria-label="골프한입 바로가기">
+      <a class="link-card" href="hanip/#symptoms">
+        <span class="n">1</span>
+        <b>미스샷 30가지</b>
+        <span>뒤땅, 슬라이스, 생크부터 퍼트까지. 쉬운 원인과 공 5개 연습법.</span>
       </a>
-      <a class="app green" href="offline/lesson_symptom_finder/index.html">
-        <span class="app-ico" aria-hidden="true">🩺</span>
-        <span class="app-body">
-          <span class="app-name">레슨 증상 찾기</span>
-          <span class="app-desc">회원 미스샷 30가지 → 원인 → 한 줄 레슨 멘트 · TGM 49단원 연결 · 개념 9개 · 코드 번역기 128코드</span>
-          <span class="app-meta">offline/lesson_symptom_finder/index.html</span>
-        </span>
-        <span class="app-go">열기 ›</span>
+      <a class="link-card" href="hanip/#quiz">
+        <span class="n">2</span>
+        <b>1분 퀴즈</b>
+        <span>5문항이면 내 약점이 보여요. 틀린 증상을 바로 연습해요.</span>
       </a>
-      <a class="app dark" href="offline/tgm_study_cards/index.html">
-        <span class="app-ico" aria-hidden="true">🃏</span>
-        <span class="app-body">
-          <span class="app-name">TGM 공부 카드</span>
-          <span class="app-desc">TGM 7판 49단원 요약 카드 + 0번 #용어 가이드 · 고화질 요약 시트 52장 · 진도 저장</span>
-          <span class="app-meta">offline/tgm_study_cards/index.html</span>
-        </span>
-        <span class="app-go">열기 ›</span>
+      <a class="link-card" href="hanip/#daily">
+        <span class="n">3</span>
+        <b>오늘의 카드</b>
+        <span>매일 바뀌는 초보자 한 줄 팁. 오늘은 이 한 가지만.</span>
       </a>
+    </section>
+
+    <section class="tools-note" aria-label="도구·보드">
+      <div>
+        <b>도구·보드 6개</b>
+        <p>주식 타점 계산기·대시보드, 대전 소형 오피스텔 경매 보드, 청약·LH 공고 보드, 무료 이벤트 보드, 프로젝트 허브를 모아 둔 공개 도구 페이지예요.</p>
+      </div>
+      <a class="btn line small" href="tools/index.html">도구·보드 열기 →</a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-brand"><img src="logo.svg" alt="" width="28" height="28">골프한입 <span>어려운 말 없이, 한 입씩.</span></div>
+    <div class="foot-links">
+      <a href="https://www.youtube.com/@golf_hanip" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://www.instagram.com/golf_hanip_kr/" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://www.threads.com/@golf_hanip_kr" target="_blank" rel="noopener">스레드</a>
     </div>
-  </section>
-
-  <section aria-labelledby="cardsTitle">
-    <div class="sec-head"><h2 id="cardsTitle">핵심 카드 5장</h2><small>눌러서 원본 PNG로 크게 보기</small></div>
-    <div class="cards">
-      <a class="card wide" href="cards/tgm_hash_terms_pp_pa_guide_20261227.png" target="_blank" rel="noopener">
-        <span class="thumb"><img src="cards/thumb_tgm_hash_terms_pp_pa_guide_20261227.jpg" alt="‘#’ 붙은 용어 정리 — PP·PA #1~#4 통합 카드" loading="lazy"></span>
-        <span class="card-body">
-          <span class="card-tag">#용어 그림</span>
-          <span class="card-name">‘#’ 붙은 용어, 이게 다예요 — PP · PA</span>
-          <span class="card-desc">PP #1~#4 프레슈어 포인트 ↔ PA #1~#4 파워 어큐뮬레이터 1초 암기 짝꿍 표 · 원문 도해 + 직접 만든 카드</span>
-          <span class="card-size">tgm_hash_terms_pp_pa_guide_20261227.png · 1200 × 5580</span>
-          <span class="card-open">전체 카드 크게 보기 ›</span>
-        </span>
-      </a>
-
-      <a class="card" href="cards/tgm_pp_photos_original_20261227.png" target="_blank" rel="noopener">
-        <span class="thumb"><img src="cards/thumb_tgm_pp_photos_original_20261227.jpg" alt="TGM 7판 p.445 원문 사진 — Pressure Point #1~#4" loading="lazy"></span>
-        <span class="card-body">
-          <span class="card-tag">원문 사진 ①</span>
-          <span class="card-name">PP 원문 사진 · #1~#4 위치</span>
-          <span class="card-desc">TGM 7판 p.445 · 10-11-0-1~4 · PP #1~#4 손 위치 도해</span>
-          <span class="card-size">855 × 720 · PNG</span>
-          <span class="card-open">크게 보기 ›</span>
-        </span>
-      </a>
-
-      <a class="card" href="cards/tgm_pa_photos_original_20261227.png" target="_blank" rel="noopener">
-        <span class="thumb"><img src="cards/thumb_tgm_pa_photos_original_20261227.jpg" alt="TGM 7판 p.184~187 원문 사진 — Power Accumulator #1~#4" loading="lazy"></span>
-        <span class="card-body">
-          <span class="card-tag">원문 사진 ②</span>
-          <span class="card-name">PA 원문 사진 · #1~#4</span>
-          <span class="card-desc">TGM 7판 p.184~187 · 6-B-1-0 ~ 6-B-4-0 · #1 근력 · #2 속도 · #3 전달 · #4 반지름</span>
-          <span class="card-size">900 × 2250 · PNG</span>
-          <span class="card-open">크게 보기 ›</span>
-        </span>
-      </a>
-
-      <a class="card wide" href="cards/tgm_swing_assembler_recipe_20261227.png" target="_blank" rel="noopener">
-        <span class="thumb"><img src="cards/thumb_tgm_swing_assembler_recipe_20261227.jpg" alt="TGM 5단계 스윙 조립 설명서 — 정답 스윙 1개가 아니라 궁합에 맞게 조립" loading="lazy"></span>
-        <span class="card-body">
-          <span class="card-tag">5단계 레시피</span>
-          <span class="card-name">TGM 5단계 스윙 조립 설명서</span>
-          <span class="card-desc">정답 스윙 1개가 아니라 궁합(호환성) 맞게 조립한다 — 1 엔진 → 2 그립·손목 → 3 플레인 → 4 힌지·릴리즈 → 5 고정 3요소 · 24개 조합 궁합 체크</span>
-          <span class="card-size">tgm_swing_assembler_recipe_20261227.png · 1200 × 8412</span>
-          <span class="card-open">전체 카드 크게 보기 ›</span>
-        </span>
-      </a>
-
-      <a class="card wide" href="cards/tgm_symptom_top10_cheatsheet_20261226.png" target="_blank" rel="noopener">
-        <span class="thumb"><img src="cards/thumb_tgm_symptom_top10_cheatsheet_20261226.jpg" alt="증상별 TOP 10 — TGM 코드 한 장 치트시트" loading="lazy"></span>
-        <span class="card-body">
-          <span class="card-tag">증상 치트시트</span>
-          <span class="card-name">증상별 TOP 10 — TGM 코드 한 장 치트시트</span>
-          <span class="card-desc">회원이 “이렇게 나와요” 하면 → 코드 3줄 → TGM 코드 → 원문 쪽수로 이어지는 현장용 표</span>
-          <span class="card-size">tgm_symptom_top10_cheatsheet_20261226.png · 1200 × 2328</span>
-          <span class="card-open">전체 카드 크게 보기 ›</span>
-        </span>
-      </a>
-    </div>
-  </section>
-
-  <section aria-labelledby="missTitle">
-    <div class="sec-head"><h2 id="missTitle">오프라인 팩에 없는 앱 2개</h2><small>서버가 필요해요</small></div>
-    <div class="miss-grid">
-      <a class="miss" href="offline/offline_notice.html#swing-lab">
-        <span class="miss-ico" aria-hidden="true">🔬</span>
-        <span><b>스윙 랩</b><span>AI 자세 추적(YOLOv8) 서버 필요</span></span>
-      </a>
-      <a class="miss" href="offline/offline_notice.html#golf-photo">
-        <span class="miss-ico" aria-hidden="true">🖼️</span>
-        <span><b>골프 사진</b><span>사진·영상 432개 항목 스트리밍 서버 필요</span></span>
-      </a>
-    </div>
-    <p class="miss-note">피클 안에서는 지금처럼 그대로 쓸 수 있어요. 왜 빠졌는지와 따로 백업하는 방법은 <a href="offline/offline_notice.html">안내 화면</a>에서 확인.</p>
-  </section>
-
-  <section aria-labelledby="toolsTitle">
-    <div class="sec-head"><h2 id="toolsTitle">도구·보드 6개</h2><small>정적 도구·보드 · 개인정보 제거 공개판</small></div>
-    <div class="apps">
-      <a class="app" href="tools/timing-calculator/index.html">
-        <span class="app-ico" aria-hidden="true">⚡</span>
-        <span class="app-body">
-          <span class="app-name">종목 타점 계산기</span>
-          <span class="app-desc">현재가·이동평균·볼린저·ATR·RSI 입력 → 3초 판단 점수 · 1·2차 매수·손절·목표가 · ATR 권장 비중 · 4관점 스코어카드</span>
-          <span class="app-meta">tools/timing-calculator/index.html</span>
-        </span>
-        <span class="app-go">열기 ›</span>
-      </a>
-      <a class="app green" href="tools/timing-dashboard/index.html">
-        <span class="app-ico" aria-hidden="true">📈</span>
-        <span class="app-body">
-          <span class="app-name">종목 타점 대시보드</span>
-          <span class="app-desc">2026-12-27 시세 스냅샷 · 관심종목 5개(삼성전자·SK하이닉스·KB금융·GOOGL·BTC-USD) · 차트·거시 방어·공포탐욕 5개 시장</span>
-          <span class="app-meta">tools/timing-dashboard/index.html</span>
-        </span>
-        <span class="app-go">열기 ›</span>
-      </a>
-      <a class="app dark" href="tools/daejeon-auction-board/index.html">
-        <span class="app-ico" aria-hidden="true">🏢</span>
-        <span class="app-body">
-          <span class="app-name">대전 소형 오피스텔 경매 보드</span>
-          <span class="app-desc">2026-12-23 스캔 15건 · 조건 충족·근접·제외 · 수익 계산기 · 경매 용어 12개 · 관심 ★·확인 체크</span>
-          <span class="app-meta">tools/daejeon-auction-board/index.html</span>
-        </span>
-        <span class="app-go">열기 ›</span>
-      </a>
-      <a class="app" href="tools/housing-board/index.html">
-        <span class="app-ico" aria-hidden="true">🏠</span>
-        <span class="app-body">
-          <span class="app-name">청약·LH 공고 보드</span>
-          <span class="app-desc">2026-12-25 스냅샷 6건(LH·청약홈·대전도시공사) · 내 조건 체크 · 일정 타임라인 · 준비물 · 공고 유형 7가지</span>
-          <span class="app-meta">tools/housing-board/index.html</span>
-        </span>
-        <span class="app-go">열기 ›</span>
-      </a>
-      <a class="app green" href="tools/revenue-dashboard/index.html">
-        <span class="app-ico" aria-hidden="true">🎁</span>
-        <span class="app-body">
-          <span class="app-name">무료 이벤트 보드</span>
-          <span class="app-desc">공공기관 무료 이벤트·공모전 22건 · 마감 D-day 자동 계산 · 검색·거르기 · 관심 ★ · 공식 링크 복사 (공개 정보만)</span>
-          <span class="app-meta">tools/revenue-dashboard/index.html</span>
-        </span>
-        <span class="app-go">열기 ›</span>
-      </a>
-      <a class="app dark" href="tools/project-hub/index.html">
-        <span class="app-ico" aria-hidden="true">🗂️</span>
-        <span class="app-body">
-          <span class="app-name">프로젝트 허브 보드</span>
-          <span class="app-desc">프로젝트 4개 구조만 공개(원래 항목 23건 비공개 제외) · 프로젝트 탭 · 내 메모는 브라우저에만 저장</span>
-          <span class="app-meta">tools/project-hub/index.html</span>
-        </span>
-        <span class="app-go">열기 ›</span>
-      </a>
-    </div>
-    <p class="miss-note">6개 허브는 <a href="tools/index.html">tools/index.html</a> 에서도 볼 수 있어요. 개인 응모·수익 기록과 프로젝트 항목 23건은 빼고 공개 정보만 담았어요.</p>
-  </section>
-
-  <section class="safe" aria-labelledby="safeTitle">
-    <h2 id="safeTitle">피클이 없어져도 이미 안전한 것</h2>
-    <ul>
-      <li><b>노션 「BACK 9」</b> — TGM 스터디 노트 · 투어프로 3년 플랜 · LIFE PLAN · 실내건축기능사 <em>개인 노션 계정</em></li>
-      <li><b>유튜브 「골프한입」</b> — @golf_hanip 쇼츠 <em>개인 구글 계정</em></li>
-      <li><b>핵심 카드 원본 PNG</b> — 이 팩의 cards/ 폴더에 그대로 <em>오프라인 소장</em></li>
-    </ul>
-  </section>
-
-  <footer>
-    <p><b>생성 2026-12-27 (Asia/Seoul)</b> · 기준: TGM 49단원 · 증상 30 · 코드 128 · 용어 가이드(0번) 포함</p>
-    <p>원본 work/·downloads/ 파일을 읽기만 하고 복사해서 만든 별도 사본이에요. 원본은 그대로 있어요.</p>
-    <p class="foot-tip">📄 사용법은 폴더 안 <b>README.txt</b>에 1분 사용법 5줄로 적어 뒀어요. 이 팩은 매일 20:30 자동 업그레이드에서 앱이 바뀌면 최신본으로 다시 묶여요.</p>
-  </footer>
-
-</div>
+  </div>
+</footer>
 </body>
 </html>
