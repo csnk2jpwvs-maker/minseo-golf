@@ -270,7 +270,7 @@
     }
     var done = !!(c && c.checks.every(Boolean) && c.countedOn === today);
     var badge = done ? '<span class="badge done">완료</span>' : (on ? '<span class="badge">' + on + '/5</span>' : '');
-    var label = s.title + ', ' + s.sub + (on ? ', 공 ' + on + '개 체크' : '');
+    var label = s.title + ', ' + s.sub + (on ? ', 연습 기록 ' + on + '개' : '');
     return '<button type="button" class="sym" data-id="' + s.id + '" aria-label="' + esc(label) + '">' +
       '<span class="cat">' + esc(catName[s.cat]) + '</span>' +
       '<span class="t">' + esc(s.title) + '</span>' +
@@ -296,7 +296,7 @@
     var oks = s.ok.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('');
     var balls = '';
     for (var i = 0; i < 5; i++) {
-      balls += '<button type="button" class="ball" data-i="' + i + '" aria-pressed="false" aria-label="공 ' + (i + 1) + '번 연습 체크">' +
+      balls += '<button type="button" class="ball" data-i="' + i + '" aria-pressed="false" aria-label="공 ' + (i + 1) + '번 연습 기록">' +
         '<span>' + (i + 1) + '</span><span class="tick" aria-hidden="true">✓</span></button>';
     }
     return '' +
@@ -317,8 +317,8 @@
         '<ul class="d-ok">' + oks + '</ul>' +
       '</section>' +
       '<section class="d-practice">' +
-        '<h3 class="d-label"><span class="d-num">5</span>공 5개 체크</h3>' +
-        '<div class="balls" role="group" aria-label="공 5개 연습 체크">' + balls + '</div>' +
+        '<h3 class="d-label"><span class="d-num">5</span>연습 기록</h3>' +
+        '<div class="balls" role="group" aria-label="연습 기록">' + balls + '</div>' +
         '<p class="practice-msg" id="practiceMsg" aria-live="polite"></p>' +
         '<div class="d-actions">' +
           '<button type="button" class="btn green small" id="copyBtn">연습법 복사하기</button>' +
