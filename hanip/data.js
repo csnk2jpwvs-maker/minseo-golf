@@ -1,7 +1,7 @@
-/* 골프한입 초보자 랜딩 데이터 — 전부 이 프로젝트에서 새로 쓴 오리지널 초보자용 문구입니다. */
+/* 김민서 골프노트 초보자 랜딩 데이터 — 전부 이 프로젝트에서 새로 쓴 오리지널 초보자용 문구입니다. */
 window.HANIP_DATA = {
   "site": {
-    "name": "골프한입",
+    "name": "김민서 골프노트",
     "handle": "@golf_hanip_kr",
     "tagline": "어려운 말 없이, 한 입씩.",
     "url": "https://csnk2jpwvs-maker.github.io/minseo-golf/hanip/"
@@ -11,7 +11,7 @@ window.HANIP_DATA = {
       "id": "youtube",
       "name": "유튜브",
       "handle": "@golf_hanip",
-      "desc": "매일 저녁 30초 골프 쇼츠",
+      "desc": "30초 골프노트 · 매일 저녁 7시",
       "url": "https://www.youtube.com/@golf_hanip"
     },
     {

@@ -1,4 +1,4 @@
-/* 골프한입 초보자 랜딩 — app.js
+/* 김민서 골프노트 초보자 랜딩 — app.js
  * 1) HANIP_CORE: DOM 없이도 테스트할 수 있는 순수 로직(날짜 로테이션·퀴즈 출제·연습 기록 저장)
  * 2) DOM 앱: 렌더링·검색/탭·상세 시트·퀴즈·라운드 전 체크
  */
@@ -122,14 +122,14 @@
   }
 
   function practiceText(sym) {
-    var out = '골프한입 · ' + sym.title + ' (' + sym.sub + ')\n\n';
+    var out = '김민서 골프노트 · ' + sym.title + ' (' + sym.sub + ')\n\n';
     out += '[왜 그럴까요]\n' + sym.why + '\n\n';
     out += '[오늘 바꿀 한 가지]\n' + sym.fix + '\n\n';
     out += '[공 5개 연습법]\n';
     sym.practice.forEach(function (p, i) { out += (i + 1) + '. ' + p + '\n'; });
     out += '\n[이렇게 되면 잘 되고 있는 거예요]\n';
     sym.ok.forEach(function (o) { out += '- ' + o + '\n'; });
-    out += '\n골프한입 @golf_hanip_kr';
+    out += '\n김민서 골프노트 @golf_hanip_kr';
     return out;
   }
 
@@ -471,7 +471,7 @@
     }
     el.quizBody.innerHTML =
       '<div class="quiz-progress" aria-hidden="true"><i style="width:' + Math.round((quiz.idx / total) * 100) + '%"></i></div>' +
-      '<div class="quiz-meta"><span>문제 ' + (quiz.idx + 1) + ' / ' + total + '</span><span>골프한입 1분 퀴즈</span></div>' +
+      '<div class="quiz-meta"><span>문제 ' + (quiz.idx + 1) + ' / ' + total + '</span><span>김민서 골프노트 1분 퀴즈</span></div>' +
       '<h3 class="quiz-q">' + esc(q.q) + '</h3>' +
       '<div class="options">' + opts + '</div>' +
       feedback +
