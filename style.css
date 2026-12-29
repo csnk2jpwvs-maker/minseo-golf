@@ -53,10 +53,6 @@ a { color: inherit; }
 .link-card b { color: var(--green-900); font-size: 18px; letter-spacing: -0.02em; }
 .link-card span { color: var(--muted); font-size: 14px; line-height: 1.58; }
 
-.tools-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px; background: var(--cream-2); border: 1px solid var(--line); border-radius: 22px; margin-bottom: 46px; }
-.tools-note b { display: block; color: var(--green-900); font-size: 18px; margin-bottom: 4px; }
-.tools-note p { margin: 0; max-width: 600px; color: var(--muted); font-size: 14.5px; line-height: 1.62; }
-
 footer { padding: 26px 0 34px; background: var(--green-900); color: #cfe2d3; }
 .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
 .foot-brand { display: flex; align-items: center; gap: 9px; color: #fff; font-weight: 900; font-size: 17px; }
@@ -71,6 +67,5 @@ footer { padding: 26px 0 34px; background: var(--green-900); color: #cfe2d3; }
   .hero-art { order: -1; justify-content: flex-start; }
   .hero-art img { width: 120px; }
   .links { grid-template-columns: 1fr; }
-  .tools-note { padding: 18px; border-radius: 18px; }
   .wrap { padding: 0 16px; }
 }

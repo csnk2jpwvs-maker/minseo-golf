@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-245 -272 490 621" role="img" aria-label="김민서 골프노트 심볼">
+  <title>김민서 골프노트 심볼</title>
+  <!-- 깃대 + 깃발 -->
+  <circle cx="16.0" cy="-232.0" r="13.0" fill="#C8A252"/>
+  <line x1="16.0" y1="-232.0" x2="16.0" y2="-80.0" stroke="#C8A252" stroke-width="16.0" stroke-linecap="round"/>
+  <polygon points="16.0,-234.0 186.0,-186.0 16.0,-138.0" fill="#C8A252"/>
+  <!-- 홀컵 림 -->
+  <path d="M -212.0 316.0 A 212.0 58.0 0 0 1 212.0 316.0" fill="none" stroke="#C8A252" stroke-width="22.0" stroke-linecap="round"/>
+  <!-- 골프공 + 노트 줄 -->
+  <circle cx="0.0" cy="78.0" r="204.0" fill="#F7F4EC"/>
+  <path d="M 152.3 -57.7 A 204 204 0 1 1 -167.3 194.7 A 204 204 0 0 0 152.3 -57.7 Z" fill="#E5DCC5"/>
+  <line x1="-120.0" y1="25.0" x2="120.0" y2="25.0" stroke="#163A2B" stroke-width="22.0" stroke-linecap="round"/><line x1="-120.0" y1="85.0" x2="72.0" y2="85.0" stroke="#163A2B" stroke-width="22.0" stroke-linecap="round"/><line x1="-120.0" y1="145.0" x2="4.0" y2="145.0" stroke="#163A2B" stroke-width="22.0" stroke-linecap="round"/>
+  <circle cx="46.0" cy="145.0" r="15.0" fill="#C8A252"/>
+</svg>

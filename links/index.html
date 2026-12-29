@@ -90,7 +90,7 @@
       border: 1.5px solid rgba(200, 162, 74, .55);
       box-shadow: 0 12px 28px rgba(0, 0, 0, .35), 0 0 0 6px rgba(200, 162, 74, .07), inset 0 1px 0 rgba(255, 255, 255, .10);
     }
-    .logo svg { display: block; width: 62px; height: 62px; }
+    .logo svg { display: block; width: 52px; height: 66px; }
     .idline {
       display: flex;
       flex-wrap: wrap;
@@ -234,49 +234,18 @@
 
   <header class="profile">
     <div class="logo" aria-hidden="true">
-      <!-- 한 입 베어 문 채 웃는 골프공 (김민서 골프노트 심볼 · 인라인 SVG) -->
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
-        <defs>
-          <radialGradient id="hl-ball" cx="38%" cy="30%" r="78%">
-            <stop offset="0" stop-color="#ffffff"/>
-            <stop offset="0.7" stop-color="#f3f5ee"/>
-            <stop offset="1" stop-color="#d5ddd0"/>
-          </radialGradient>
-          <radialGradient id="hl-dimfade" cx="36%" cy="28%" r="82%">
-            <stop offset="0" stop-color="#133A2C" stop-opacity="0"/>
-            <stop offset="1" stop-color="#133A2C" stop-opacity="0.14"/>
-          </radialGradient>
-          <pattern id="hl-dimples" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
-            <circle cx="6" cy="6" r="5.2" fill="#dde3d8"/>
-            <circle cx="19" cy="19" r="5.2" fill="#dde3d8"/>
-          </pattern>
-          <mask id="hl-ballmask">
-            <rect width="240" height="240" fill="#000000"/>
-            <circle cx="118" cy="126" r="92" fill="#ffffff"/>
-            <circle cx="206" cy="44" r="62" fill="#000000"/>
-            <circle cx="191" cy="99" r="15" fill="#000000"/>
-            <circle cx="150" cy="55" r="15" fill="#000000"/>
-          </mask>
-          <mask id="hl-rimmask">
-            <rect width="240" height="240" fill="#000000"/>
-            <circle cx="118" cy="126" r="92" fill="#ffffff"/>
-            <circle cx="206" cy="44" r="62" fill="#000000"/>
-            <circle cx="191" cy="99" r="15" fill="#000000"/>
-            <circle cx="150" cy="55" r="15" fill="#000000"/>
-          </mask>
-        </defs>
-        <ellipse cx="118" cy="228" rx="72" ry="9" fill="#083a22" opacity="0.2"/>
-        <g mask="url(#hl-ballmask)">
-          <circle cx="118" cy="126" r="92" fill="url(#hl-ball)"/>
-          <circle cx="118" cy="126" r="92" fill="url(#hl-dimples)"/>
-          <circle cx="118" cy="126" r="92" fill="url(#hl-dimfade)"/>
-        </g>
-        <path d="M42 100 A 92 92 0 0 1 92 42" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.9" mask="url(#hl-rimmask)"/>
-        <circle cx="94" cy="128" r="9" fill="#133A2C"/>
-        <circle cx="137" cy="123" r="9" fill="#133A2C"/>
-        <circle cx="97" cy="125" r="3" fill="#ffffff"/>
-        <circle cx="140" cy="120" r="3" fill="#ffffff"/>
-        <path d="M86 151 Q 115 181 148 146" fill="none" stroke="#133A2C" stroke-width="9" stroke-linecap="round"/>
+      <!-- 김민서 골프노트 심볼 (노트 줄 3줄 + 골드 깃발 핀 + 홀컵 림 · 인라인 SVG) -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-245 -272 490 621" role="img" aria-label="김민서 골프노트 심볼">
+        <circle cx="16.0" cy="-232.0" r="13.0" fill="#C8A252"/>
+        <line x1="16.0" y1="-232.0" x2="16.0" y2="-80.0" stroke="#C8A252" stroke-width="16.0" stroke-linecap="round"/>
+        <polygon points="16.0,-234.0 186.0,-186.0 16.0,-138.0" fill="#C8A252"/>
+        <path d="M -212.0 316.0 A 212.0 58.0 0 0 1 212.0 316.0" fill="none" stroke="#C8A252" stroke-width="22.0" stroke-linecap="round"/>
+        <circle cx="0.0" cy="78.0" r="204.0" fill="#F7F4EC"/>
+        <path d="M 152.3 -57.7 A 204 204 0 1 1 -167.3 194.7 A 204 204 0 0 0 152.3 -57.7 Z" fill="#E5DCC5"/>
+        <line x1="-120.0" y1="25.0" x2="120.0" y2="25.0" stroke="#163A2B" stroke-width="22.0" stroke-linecap="round"/>
+        <line x1="-120.0" y1="85.0" x2="72.0" y2="85.0" stroke="#163A2B" stroke-width="22.0" stroke-linecap="round"/>
+        <line x1="-120.0" y1="145.0" x2="4.0" y2="145.0" stroke="#163A2B" stroke-width="22.0" stroke-linecap="round"/>
+        <circle cx="46.0" cy="145.0" r="15.0" fill="#C8A252"/>
       </svg>
     </div>
     <div class="idline">
