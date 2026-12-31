@@ -1150,3 +1150,1006 @@ window.HANIP_DATA = {
     "url": "https://www.instagram.com/golf_hanip_kr/"
   }
 };
+
+/* ===== EN (English) — 한/영 전환용 영문 데이터 · 구조는 HANIP_DATA 와 동일 ===== */
+window.HANIP_DATA_EN = {
+  "site": {
+    "tagline": "Golf, one bite at a time."
+  },
+  "channels": {
+    "youtube": {
+      "name": "YouTube",
+      "desc": "30-sec golf notes · daily 7 PM"
+    },
+    "instagram": {
+      "name": "Instagram",
+      "desc": "Golf tips, one card at a time"
+    },
+    "threads": {
+      "name": "Threads",
+      "desc": "Quick golf talk, back and forth"
+    }
+  },
+  "categories": {
+    "all": "All",
+    "direction": "Shot Shape",
+    "impact": "Impact",
+    "distance": "Distance & Slope",
+    "motion": "Swing Motion",
+    "short": "Short Game & Putting"
+  },
+  "feedback": {
+    "label": "Send 'feedback' via Instagram DM",
+    "help": "Open Instagram (@golf_hanip_kr), tap Message and send 'feedback'. Leave a swing video and I'll go through it point by point."
+  },
+  "symptoms": {
+    "slice": {
+      "title": "Slice",
+      "sub": "The ball curves away to the right",
+      "keys": [
+        "right",
+        "curve",
+        "slice",
+        "fade",
+        "open face",
+        "outside in"
+      ],
+      "why": "At impact the clubface points to the right of the target and the club travels on a slant from outside to inside, so the ball spins away to the right. It shows up when you swing with arm power alone, or when the left-hand grip is weak and the club never releases.",
+      "fix": "Don't force the ball left. Set your shoulders square to the target and turn your body so the club passes through toward the target.",
+      "practice": [
+        "Set the club behind the ball and check with your eyes that the face looks straight at the target.",
+        "Swing at 50% power with a half backswing. Feel the back of your left hand facing the target.",
+        "Through the ball, feel only your right shoulder moving toward the target.",
+        "After the hit, check that the club swings around to the left side, and make the finish the same.",
+        "If the short swing curves right less, that's a success. Hit the other four with that same feel."
+      ],
+      "ok": [
+        "The ball curves right less than before.",
+        "At impact the clubface stands square to the target.",
+        "Even an easy swing no longer slices hard."
+      ]
+    },
+    "hook": {
+      "title": "Hook",
+      "sub": "The ball bends hard to the left",
+      "keys": [
+        "left",
+        "curve",
+        "hook",
+        "wrist",
+        "closed face"
+      ],
+      "why": "The clubface arrives closed and the club swings strongly from inside to outside, so the ball curves left. It happens when you roll the wrists early, or wrap the club behind you after impact.",
+      "fix": "Don't turn the club with your wrists. Keep your chest facing the target and extend your arms long to finish the swing.",
+      "practice": [
+        "At address, forget the far left of the target and keep your eyes on the grass 1 m ahead of the ball.",
+        "Grip a touch lighter than usual so the club closes less.",
+        "Turn your chest only 90 degrees to the right in the backswing and barely hinge the wrists.",
+        "After the hit, don't roll the wrists: hold the club facing the target for 3 seconds.",
+        "If the ball curves left less, remember that feel and hit the other four the same way."
+      ],
+      "ok": [
+        "The ball no longer snaps left and stays near the target line.",
+        "At the finish the club points at the target instead of wrapping behind you.",
+        "Your chest is still facing the target after impact."
+      ]
+    },
+    "duck-hook": {
+      "title": "Duck Hook",
+      "sub": "Low driver shots that dive left",
+      "keys": [
+        "driver",
+        "low",
+        "left",
+        "tee shot",
+        "duck hook"
+      ],
+      "why": "A driver ball sits on a tee, so you need to catch it slightly on the way up. If your hands turn left too early, or the face is badly closed and you hit down, the ball flies low along the ground and snaps left.",
+      "fix": "With the driver, don't hit down on the ball. Sweep it slightly up on the underside and let your right arm extend long toward the target.",
+      "practice": [
+        "Tee the ball a little higher than usual.",
+        "At address, feel you will catch the ball just left of center and send it up into the air.",
+        "Turn only your chest in the backswing, and don't force the left wrist over at impact.",
+        "After the hit, let your right arm stretch out toward the target.",
+        "If the first ball flies high instead of low and curves left less, that's a success. Hit the other four with that feel."
+      ],
+      "ok": [
+        "The ball launches at a normal height instead of skidding low.",
+        "It no longer dives sharply left.",
+        "The driver sweeps the ball up rather than hitting down on it."
+      ]
+    },
+    "push": {
+      "title": "Push",
+      "sub": "The ball flies straight to the right",
+      "keys": [
+        "right",
+        "push",
+        "straight",
+        "shoulders",
+        "aim"
+      ],
+      "why": "The ball doesn't curve, it just goes right. That happens when the clubface looks right of the target at impact. It also shows up if your body stays behind the ball, the ball sits too far toward your right foot, or your shoulders aim right of the target.",
+      "fix": "Set your shoulders and feet parallel to the target line, and turn your chest so it faces the target through the shot.",
+      "practice": [
+        "Hold a club across your chest and check that both ends point at the target.",
+        "Place the ball 2 cm further left than usual (inside your left heel).",
+        "In the backswing, move only your right shoulder back — don't push to the right.",
+        "After the hit, turn until your chest and belly button face the target.",
+        "If the ball pushes right less, hit the other four with that feel."
+      ],
+      "ok": [
+        "The ball starts toward the target instead of drifting right.",
+        "At the finish your chest and belly button face the target.",
+        "The clubface meets the ball square to the target."
+      ]
+    },
+    "pull": {
+      "title": "Pull",
+      "sub": "The ball flies straight to the left",
+      "keys": [
+        "left",
+        "pull",
+        "straight",
+        "shoulders",
+        "open early"
+      ],
+      "why": "When the ball flies straight left without curving, your upper body is opening to the left before the ball and the club cuts across in front of you. It comes from pulling the shoulders first to hit hard, or from the ball sitting too far right.",
+      "fix": "Make a full backswing and keep the right shoulder back for a moment as you strike the ball.",
+      "practice": [
+        "Set the ball 2 cm further right than usual.",
+        "In the backswing, turn your chest so the right shoulder tucks under the left.",
+        "Start the downswing by turning the left hip slightly first, not the shoulders.",
+        "At impact, feel that your right shoulder is still behind the ball.",
+        "If the ball pulls left less, hit the other four with the same feel."
+      ],
+      "ok": [
+        "The ball starts toward the target instead of pulling left.",
+        "Your shoulders don't open early at impact.",
+        "The swing feels easier and the ball drifts sideways less."
+      ]
+    },
+    "fat": {
+      "title": "Fat Shot",
+      "sub": "The club hits the ground before the ball",
+      "keys": [
+        "ground",
+        "divot",
+        "fat",
+        "chunk",
+        "scoop",
+        "behind the ball"
+      ],
+      "why": "If the lowest point of your swing is behind the ball, the club digs into the turf first. Lifting your hands early to scoop the ball, or standing up as your hips and knees straighten, drops the club behind the ball.",
+      "fix": "Don't try to scoop the ball. Feel the sole of the club brush the grass just in front of the ball; the club will lift the ball for you.",
+      "practice": [
+        "Put a small leaf on the grass 5 cm in front of the ball and look only at that spot.",
+        "Keep the left wrist flat through impact (back of the hand flat).",
+        "Hold your head still for a beat after the hit and listen for the ball first.",
+        "Put 60% of your weight on the left foot and turn your body without straightening the knees.",
+        "If you take a thin grass mark in front of the ball instead of digging, that's a success."
+      ],
+      "ok": [
+        "The club no longer hits the ground before the ball.",
+        "A thin divot appears in front of the ball.",
+        "Distance doesn't suddenly drop and the ball flies straight."
+      ]
+    },
+    "top": {
+      "title": "Top",
+      "sub": "The club catches the top of the ball",
+      "keys": [
+        "top",
+        "thin",
+        "roll",
+        "stand up",
+        "head",
+        "ball position"
+      ],
+      "why": "The sole of the club catches the top half of the ball. It happens when your body stands up early, when your arms chop down alone, or when the ball sits too far toward your right foot.",
+      "fix": "Don't just stare at the ball. Send the club through the ball toward the grass ahead and turn your shoulders to the left.",
+      "practice": [
+        "Mark a spot on the grass 10 cm in front of the ball and practice swinging through that spot.",
+        "Place the ball 1–2 cm further left than usual (inside the left heel).",
+        "Turn your chest to the right in the backswing while keeping your head still.",
+        "Through the shot, keep the feel of brushing the grass under the ball.",
+        "If the ball lifts off instead of rolling, hit the other four with that feel."
+      ],
+      "ok": [
+        "The ball lifts into the air instead of rolling along the ground.",
+        "Your head doesn't lift early after the hit.",
+        "The club brushes the grass in front of the ball."
+      ]
+    },
+    "shank": {
+      "title": "Shank",
+      "sub": "The ball comes off the heel of the club",
+      "keys": [
+        "sideways",
+        "heel",
+        "shank",
+        "low",
+        "sting"
+      ],
+      "why": "A ball struck on the heel instead of the center of the face shoots out low and to the right. It happens when your body creeps toward the ball just before impact, or when your hands pull in toward your body.",
+      "fix": "At address put the ball in the center of the face, and keep that distance throughout the swing. Don't move toward the ball to hit it.",
+      "practice": [
+        "Hold a tee against the center of the face and set up so that point sits behind the ball.",
+        "Stand 1 cm further from the ball than usual.",
+        "Turn your chest in the backswing and keep your hands the same distance from your body.",
+        "At impact feel the outside of your hands pass toward the ball.",
+        "If the ball comes off the center and flies straight, remember that distance and posture."
+      ],
+      "ok": [
+        "The ball flies forward instead of shooting sideways.",
+        "The ball hits the center of the face and your hands don't sting.",
+        "Your body doesn't dive toward the ball."
+      ]
+    },
+    "toe-heel": {
+      "title": "Toe / Heel",
+      "sub": "The ball hits near the edge of the face",
+      "keys": [
+        "toe",
+        "heel",
+        "center",
+        "distance",
+        "mark"
+      ],
+      "why": "The ball lands away from the center of the face. Standing too close or too far makes a heel or toe strike likely. Moving forward or back during the swing causes it too.",
+      "fix": "Always place the ball in the center of the face, and hold your forward bend throughout the swing.",
+      "practice": [
+        "Set the club behind the ball and check that the ball lines up with the center of the face.",
+        "Keep about a hand-span between your toes and the ball and bend from the chest.",
+        "In practice swings, let the toe of the club pass 1 cm in front of your toes.",
+        "After the hit, check whether the grass mark on the face is in the center.",
+        "All five out of the center is a success."
+      ],
+      "ok": [
+        "The ball mark sits in the center of the clubface.",
+        "The ball spreads left and right less.",
+        "Distance doesn't suddenly drop."
+      ]
+    },
+    "iron-direction": {
+      "title": "Iron Direction",
+      "sub": "Irons wobble left and right",
+      "keys": [
+        "direction",
+        "iron",
+        "left",
+        "right",
+        "target",
+        "aim"
+      ],
+      "why": "With irons you hit the underside of the ball to lift it and hold your line. If the ball sits too far left or your shoulders aren't square to the target, it wanders right or left. Too much force twists the face at impact.",
+      "fix": "Pick a small target about 1 m ahead of the ball (a lighter patch of grass) and let the club pass straight through it.",
+      "practice": [
+        "Choose a small target on the grass 1 m ahead of the ball and look at it.",
+        "Square the clubface to that target and check your shoulders are parallel to it.",
+        "Use 70% power and a half backswing, turning your chest.",
+        "Finish with the club pointing at that target.",
+        "Three or more of five balls heading toward the target is a success."
+      ],
+      "ok": [
+        "The ball misses left or right of the target less.",
+        "At the finish the club points at the target.",
+        "With an easier swing the ball flies straighter."
+      ]
+    },
+    "distance": {
+      "title": "Short Distance",
+      "sub": "Solid contact, but the ball goes short",
+      "keys": [
+        "short",
+        "power",
+        "distance",
+        "weak",
+        "no distance"
+      ],
+      "why": "Even with good contact, the ball goes short if no power gets through. Hitting with your arms only without turning your body, or releasing the wrists too early so the club slows down, kills the shot. Tension can stiffen you and shrink the swing.",
+      "fix": "Don't try to add force. Feel your left arm against your chest and turn your body first so the club passes through the ball.",
+      "practice": [
+        "At address keep the left arm lightly against your chest and don't grip too hard.",
+        "Turn your chest fully to the right in the backswing (right shoulder behind the chest).",
+        "Start the downswing by turning the left hip first, not the arms.",
+        "After the hit, your belly button faces the target and the club wraps behind you.",
+        "If the ball goes further than before, remember that feel and hit the other four."
+      ],
+      "ok": [
+        "The same club goes further than before.",
+        "At the finish your belly button and chest face the target.",
+        "The arms feel less tense and the swing sounds lighter."
+      ]
+    },
+    "casting": {
+      "title": "Casting",
+      "sub": "The club releases early and the shot loses power",
+      "keys": [
+        "casting",
+        "early release",
+        "wrist",
+        "weak",
+        "scoop"
+      ],
+      "why": "If the clubhead throws down before your hands come down to the ball, the club is already slowing when it meets the ball. Throwing the club with your hands to add power actually makes the shot weaker.",
+      "fix": "Keep your hands back and turn the hips first, so the clubhead trails your hands as it comes down.",
+      "practice": [
+        "Stop for 3 seconds at the top of the backswing: hands back, clubhead above the ball.",
+        "From there, turn the left hip slightly toward the target.",
+        "Keep your hands back and hit with the feel that the clubhead arrives after them.",
+        "Right after impact the club should still feel behind the ball.",
+        "Hit the other four slowly with the same feel."
+      ],
+      "ok": [
+        "The ball flies out with more power than before.",
+        "While the club comes down, your hands stay ahead of the clubhead.",
+        "Impact makes a clean sound."
+      ]
+    },
+    "driver-high": {
+      "title": "Skyed Driver",
+      "sub": "Only the driver pops straight up",
+      "keys": [
+        "driver",
+        "sky",
+        "high",
+        "tee shot",
+        "shoulders"
+      ],
+      "why": "A driver should launch low and climb. Hitting down on it, letting the right shoulder drop at address, or placing the ball too far left makes the club hit up on the ball and pop it into the air.",
+      "fix": "With the ball on a tee, raise the left shoulder slightly and lower the right, and sweep the ball up.",
+      "practice": [
+        "Set the left shoulder slightly higher than the right (right shoulder about 5 cm lower).",
+        "Place the ball inside the left heel and keep your head behind the ball.",
+        "Turn your chest in the backswing but keep the shoulder tilt the same.",
+        "Through the shot, feel the right arm extend long toward the sky on the left.",
+        "If the ball flies forward instead of up, that's a success."
+      ],
+      "ok": [
+        "The ball launches forward low instead of up.",
+        "At address the right shoulder is lower than the left.",
+        "You sweep the ball up instead of hitting down on it."
+      ]
+    },
+    "iron-high": {
+      "title": "High Iron Shots",
+      "sub": "The ball flies too high and short",
+      "keys": [
+        "iron",
+        "high",
+        "short",
+        "scoop",
+        "face"
+      ],
+      "why": "Irons that fly too high go short. Trying to lift the ball, the ball sitting toward the left foot, or an open face sends it up. Hands too far forward with the shoulders straightening early also causes it.",
+      "fix": "Place the ball a little further right, hands slightly ahead, and set the face square so you strike down and through.",
+      "practice": [
+        "Place the ball 2 cm further right than usual and the hands 2 cm ahead (left) of it.",
+        "Make a half backswing and don't hinge the wrists much.",
+        "Hit down on the ball as if cutting the grass in front of it.",
+        "Finish with the club low on the left side (not lifted high).",
+        "If the ball flies lower and further than before, that's a success."
+      ],
+      "ok": [
+        "The ball flies lower than before and goes further.",
+        "The hands meet the ball slightly ahead of it.",
+        "The clubface meets the ball square."
+      ]
+    },
+    "uphill-downhill": {
+      "title": "Slopes",
+      "sub": "Uphill and downhill change distance and line",
+      "keys": [
+        "uphill",
+        "downhill",
+        "slope",
+        "hill",
+        "distance",
+        "direction"
+      ],
+      "why": "Uphill shots fly high and short; downhill shots stay low and run far. Keeping your shoulders level on a slope makes the club hit the ground first or hit the top of the ball. Your normal distance won't work.",
+      "fix": "Tilt your shoulders to match the slope and keep your weight on the higher foot. Take one more club uphill and one less downhill.",
+      "practice": [
+        "Tilt your shoulders with the slope and keep a little more weight on the higher foot.",
+        "Keep the ball inside the left heel as usual, but set your body to the slope.",
+        "Uphill, take one more club (e.g., a 6 instead of a 7); downhill, one less.",
+        "Uphill the ball tends to go left, so aim slightly right; downhill aim slightly left.",
+        "Two or more of five balls near the target is a success."
+      ],
+      "ok": [
+        "The ball lands near the target and the distance is close to normal.",
+        "The club doesn't hit the ground first.",
+        "Your shoulder tilt matches the slope."
+      ]
+    },
+    "toe-lie": {
+      "title": "Sidehill Lies",
+      "sub": "Ball above or below your feet",
+      "keys": [
+        "sidehill",
+        "ball above",
+        "ball below",
+        "slope",
+        "feet"
+      ],
+      "why": "When the ground puts your feet higher or lower than the ball, your body tilts and the club is likely to hit the top or back of the ball. With the ball below your feet, the ball tends to go right; with the ball above your feet, it tends to go left.",
+      "fix": "Don't tilt your upper body toward the slope. Bend your knees and keep your hips level, standing close to the ball.",
+      "practice": [
+        "Bend your knees a bit more and keep your hips level with the ground.",
+        "Adjust your hand position at address to match the distance between ball and body.",
+        "Turn only your chest in the backswing and don't tilt your upper body toward the slope.",
+        "Ball below your feet: aim slightly right. Ball above your feet: aim slightly left.",
+        "Two or more of five balls near the target is a success."
+      ],
+      "ok": [
+        "The ball curves sideways less and finishes near the target.",
+        "The club doesn't hit the ground first.",
+        "The knee bend holds through the swing."
+      ]
+    },
+    "chicken-wing": {
+      "title": "Chicken Wing",
+      "sub": "The left elbow flares out",
+      "keys": [
+        "elbow",
+        "left arm",
+        "chicken wing",
+        "follow-through",
+        "finish"
+      ],
+      "why": "If the left elbow pops out away from your body at the finish, it's hard to keep the club steady. It comes from stopping with your arms after hitting hard, or failing to turn your body through the shot.",
+      "fix": "Keep the left arm against your chest and turn your body all the way through. Let your body carry the club, not your arms.",
+      "practice": [
+        "In practice swings, keep the left elbow lightly against your body as you turn your chest.",
+        "Turn your chest 90 degrees in the backswing and keep the left arm extended.",
+        "After the hit, keep the left elbow in front of your body.",
+        "Finish with the club wrapping behind you and the right arm passing your chest.",
+        "All five with the elbow staying in is a success."
+      ],
+      "ok": [
+        "At the finish the left elbow stays close to your body.",
+        "The ball flies straight with less left-right wobble.",
+        "At the finish the right arm crosses your chest behind you."
+      ]
+    },
+    "early-extension": {
+      "title": "Early Extension",
+      "sub": "You stand up and thrust your hips toward the ball",
+      "keys": [
+        "stand up",
+        "hips",
+        "lower back",
+        "early extension",
+        "lift"
+      ],
+      "why": "If your pelvis pushes forward and your back straightens as you strike, the club can't meet the ball cleanly. It happens when you straighten the legs and force it, or lose your forward bend.",
+      "fix": "At address push your hips slightly back, and keep the space between your hips and the ball the same throughout the swing.",
+      "practice": [
+        "At address, set your hips back as if lightly touching a doorframe behind you.",
+        "In the backswing, send the right hip slightly back.",
+        "In the downswing rotate the left hip back — don't push it toward the ball.",
+        "After the hit, check your hips are still behind the ball.",
+        "Four or more of five swings without standing up is a success."
+      ],
+      "ok": [
+        "Your hips don't push toward the ball at impact.",
+        "Your forward bend angle stays the same throughout the swing.",
+        "Fat and topped shots become rarer."
+      ]
+    },
+    "over-the-top": {
+      "title": "Over the Top",
+      "sub": "Shoulders start first and the club comes from outside in",
+      "keys": [
+        "outside",
+        "inside",
+        "shoulder",
+        "over the top",
+        "cut"
+      ],
+      "why": "If the club goes too far inside in the backswing, or the downswing starts with shoulder and arm force so the right shoulder comes forward, the club cuts across from outside to inside. The ball then slices hard to the right.",
+      "fix": "Don't drop the arms to start the downswing. Turn the left hip and chest first so the club comes from inside and passes behind the ball.",
+      "practice": [
+        "Set the club behind the ball and practice following a path drawn about 30 cm behind it to the right.",
+        "Tuck your right elbow close to your side in the backswing.",
+        "Start the downswing by turning the left hip and keep the right shoulder back for a moment.",
+        "At impact, check that the right elbow points down toward the ground.",
+        "If the ball curves right less, hit the other four with that feel."
+      ],
+      "ok": [
+        "The ball no longer slices sharply to the right.",
+        "The club approaches the ball from inside.",
+        "At 70% power the ball flies straighter."
+      ]
+    },
+    "overswing": {
+      "title": "Overswing",
+      "sub": "The backswing goes too far",
+      "keys": [
+        "backswing",
+        "too long",
+        "past parallel",
+        "overswing",
+        "big"
+      ],
+      "why": "An overly long backswing lets the club drift past your body and distorts your posture, making clean contact hard. If the club goes past shoulder height, the elbows collapse, or your head moves, that's an overswing.",
+      "fix": "Stop the backswing when your left arm is level with the ground at shoulder height. Turning accurately matters more than swinging big.",
+      "practice": [
+        "In a practice swing, stop for 3 seconds where the left arm is level with the ground.",
+        "Make backswings that stop there, with your chest facing right.",
+        "Check your head and body height stay the same throughout the backswing.",
+        "Start the downswing slowly and rhythmically.",
+        "All five backswings stopping at shoulder level is a success."
+      ],
+      "ok": [
+        "The backswing stops at shoulder height.",
+        "You keep your balance easily after the swing.",
+        "Accuracy improves before distance."
+      ]
+    },
+    "reverse-pivot": {
+      "title": "Reverse Pivot",
+      "sub": "Weight goes to the wrong foot",
+      "keys": [
+        "weight",
+        "reverse",
+        "left foot",
+        "knees",
+        "turn"
+      ],
+      "why": "If your weight goes to the left foot in the backswing instead of the right, you lose the power to turn and the shot gets weak. It happens when the knees squeeze inward, or when only the shoulders turn without a weight shift.",
+      "fix": "In the backswing, let the right hip and right shoulder move back so your weight goes to the inside of the right foot.",
+      "practice": [
+        "Practice a backswing feeling 70% of your weight on the right foot.",
+        "Don't straighten the right knee; send the right hip back.",
+        "Keep your head over the ball and turn your shoulders.",
+        "In the downswing, shift your weight to the left foot.",
+        "Four or more of five backswings feeling weight on the right foot is a success."
+      ],
+      "ok": [
+        "At the top of the backswing your weight is on the right foot.",
+        "Weight moves to the left foot in the downswing.",
+        "The ball flies further and stronger than before."
+      ]
+    },
+    "hanging-back": {
+      "title": "Hanging Back",
+      "sub": "Weight stays on the right foot at the finish",
+      "keys": [
+        "right foot",
+        "weight",
+        "stay",
+        "back",
+        "finish",
+        "belly"
+      ],
+      "why": "If weight stays on the right foot after impact, the ball flies high or weak and your body falls back. It happens when you push off the right foot to hit, or forget to shift left.",
+      "fix": "At the finish your belly button should face the target with about 90% of your weight on the left foot.",
+      "practice": [
+        "In practice swings, turn your chest as if the right shoulder moves into the left shoulder's place.",
+        "On the shot, rotate the left hip toward the target.",
+        "After the hit, lift the right heel slightly.",
+        "Hold the finish as if standing on just the left foot for 3 seconds.",
+        "All five finishes with weight on the left foot is a success."
+      ],
+      "ok": [
+        "At the finish almost all your weight is on the left foot.",
+        "Your belly button and chest face the target.",
+        "The ball doesn't pop up and travels a normal distance."
+      ]
+    },
+    "sway": {
+      "title": "Sway",
+      "sub": "Your body slides sideways in the backswing",
+      "keys": [
+        "sideways",
+        "slide",
+        "backswing",
+        "head",
+        "hips"
+      ],
+      "why": "If your hips and upper body slide as a block to the right in the backswing, hitting the ball accurately in the downswing gets hard and direction wobbles. It happens when you move sideways instead of turning.",
+      "fix": "Don't move sideways in the backswing. Turn your body as if rotating the right hip and shoulder back.",
+      "practice": [
+        "In the backswing, rotate the right hip back (behind you to the right).",
+        "Keep your head and belly button within 5 cm sideways over the ball.",
+        "Keep the right knee in place without straightening it.",
+        "At the top of the backswing keep weight on the inside of the right foot, not the outside.",
+        "All five swings with the head moving less sideways is a success."
+      ],
+      "ok": [
+        "Your head and hips don't slide sideways in the backswing.",
+        "Weight sits on the inside, not the outside, of the right foot.",
+        "You strike the same spot on the ball every time."
+      ]
+    },
+    "head-up": {
+      "title": "Head Up",
+      "sub": "Your head lifts the moment you hit",
+      "keys": [
+        "head",
+        "look up",
+        "peek",
+        "look",
+        "one second"
+      ],
+      "why": "When you lift your head right away to watch the ball, your whole body rises with it and the club misses the ball or hits the ground first. It comes from wanting to see the shot too soon.",
+      "fix": "Lift your head only after you hear the ball struck. Keep your head still for one second after impact.",
+      "practice": [
+        "Place a second, fake ball just ahead of the real one; after the hit keep looking at the fake spot for over a second.",
+        "In practice swings look only at the fake-ball spot and don't lift your head.",
+        "Lift your head only when you hear the click of a solid hit.",
+        "All five shots with the head staying down right after impact is a success.",
+        "Your shoulders turn, but your head stays over the ball."
+      ],
+      "ok": [
+        "Your head holds still for about a second after impact.",
+        "Your eyes don't jump to the target before the ball.",
+        "Fat and topped shots become rarer."
+      ]
+    },
+    "chip-shot": {
+      "title": "Chipping",
+      "sub": "The ball stays low and catches the green's edge",
+      "keys": [
+        "chip",
+        "short approach",
+        "green",
+        "edge",
+        "low",
+        "wedge"
+      ],
+      "why": "When you try to scoop a chip with your hands behind the ball, or your weight is on the right foot, the club hits the ground before the ball — or the ball stays low and catches the front edge of the green.",
+      "fix": "Put 70% of your weight on the left foot, hands ahead (left) of the ball, and make a short stroke so the ball lands on the green first.",
+      "practice": [
+        "Open your feet 10 cm and put 70% of your weight on the left foot.",
+        "Set the club (9-iron or wedge) ahead of the ball, keep the wrists still and move only the shoulders.",
+        "Look at a spot on the green about 30 cm ahead of the ball, not at the ball.",
+        "Land the ball on the green first, then let it roll.",
+        "All five balls landing on the green is a success."
+      ],
+      "ok": [
+        "The ball lands on the green first and rolls out.",
+        "The club doesn't hit the ground before the ball.",
+        "The swing is short and smooth."
+      ]
+    },
+    "approach-distance": {
+      "title": "Approach Distance",
+      "sub": "Controlling chip and pitch distances",
+      "keys": [
+        "approach",
+        "distance control",
+        "chip",
+        "pitch",
+        "landing spot"
+      ],
+      "why": "Distances usually miss because the backswing size changes each time. Without picking where the ball should land, and looking only at the flag, you can't build distance feel.",
+      "fix": "Decide where the ball should land on the green first, and match the backswing size to that spot every time.",
+      "practice": [
+        "Pick a landing spot on the green and point at it with your right hand.",
+        "Set your backswing at knee height (a short chip) and keep that size the same.",
+        "Hit five balls with the same club and backswing, watching where they land.",
+        "Short? Make the backswing slightly bigger; long? Smaller. You don't need to change clubs.",
+        "Three or more of five balls landing near the target on the green is a success."
+      ],
+      "ok": [
+        "Your backswing size is similar every time.",
+        "You pick a landing spot and the ball lands near it.",
+        "You can control distance with the same club."
+      ]
+    },
+    "bunker-escape": {
+      "title": "Bunker Escape",
+      "sub": "Too much sand, or the ball won't leave the bunker",
+      "keys": [
+        "bunker",
+        "sand",
+        "escape",
+        "buried",
+        "plugged",
+        "lip"
+      ],
+      "why": "In a bunker, open the face and hit the sand behind the ball so the ball rides out with the sand. Trying to hit the ball itself makes it dig in or hit the lip and stay in.",
+      "fix": "Don't hit the ball. Sweep the sand 3 cm behind it with the open face and swing all the way through toward the green.",
+      "practice": [
+        "Open the clubface slightly (10–20 degrees to the right) and place the ball inside the left heel.",
+        "At address, dig your feet slightly into the sand and set your hands left of the ball.",
+        "Feel you hit the sand 3 cm behind the ball, not the ball.",
+        "Let the club pass through the sand and finish toward the green without stopping.",
+        "All five balls leaving the bunker is a success."
+      ],
+      "ok": [
+        "The ball gets out in one shot.",
+        "A sweep mark in the sand is left behind.",
+        "The ball lifts out even without touching it."
+      ]
+    },
+    "putt-direction": {
+      "title": "Putt Direction",
+      "sub": "Short putts keep sliding past the hole",
+      "keys": [
+        "putt",
+        "direction",
+        "short putt",
+        "miss",
+        "shoulders",
+        "face"
+      ],
+      "why": "Short putts usually miss because the clubface doesn't square to the target, or because you push the putter with your hands instead of your shoulders. Lifting your head early often twists the face too.",
+      "fix": "Make sure the face, not your shoulders, looks straight at the target, and move your shoulders back and forth like a pendulum.",
+      "practice": [
+        "Line the center mark of the putter face up with the target line.",
+        "Set your feet shoulder-width apart and your eyes directly over the ball.",
+        "Keep your hands still and move only your shoulders 10 cm back and through.",
+        "Keep your head still for one second after the hit.",
+        "Four or more of five 1 m putts holing out or stopping within 30 cm is a success."
+      ],
+      "ok": [
+        "The ball stays close to the line you chose.",
+        "Only your shoulders move; the wrists don't twist.",
+        "From the same distance the ball goes the same line every time."
+      ]
+    },
+    "putt-distance": {
+      "title": "Putt Distance",
+      "sub": "Distance is off on short and long putts",
+      "keys": [
+        "putt",
+        "distance",
+        "short",
+        "long",
+        "too hard",
+        "pendulum"
+      ],
+      "why": "Distance feel doesn't grow unless your backswing size is consistent. Snapping at the putt with your wrists to hit it harder also makes distance control harder.",
+      "fix": "When your shoulders swing like a pendulum, the backswing length sets the distance. Try a repeatable length and measure.",
+      "practice": [
+        "Check how far back your 1 m putt goes (about 20 cm past the left toes).",
+        "Hit five with that length and watch where the ball stops.",
+        "Short? Make the backswing a little longer. Long? Shorter.",
+        "Set your backswing length the same way for 3 m and 5 m putts.",
+        "Three or more of five balls stopping within 1 m of the hole is a success."
+      ],
+      "ok": [
+        "Your backswing length is similar every time.",
+        "The ball doesn't roll more than 1 m past the hole.",
+        "You putt with your shoulders, not your wrists."
+      ]
+    },
+    "putt-push-pull": {
+      "title": "Putt Push / Pull",
+      "sub": "The putter wanders off the target line",
+      "keys": [
+        "putt",
+        "push",
+        "pull",
+        "target line",
+        "inside",
+        "outside"
+      ],
+      "why": "If the putter doesn't travel along the target line but cuts inside or outside, the putt misses. It happens when the wrists twist or your body moves back and forth.",
+      "fix": "Set the putter behind the ball and first practice moving straight back and through along the target line. On the stroke, use your shoulders, not your hands.",
+      "practice": [
+        "Set the putter behind the ball and imagine a ruler laid along the target line; move along it.",
+        "Send the putter 20 cm forward and check the face is square to the line.",
+        "Keep your arms lightly against your chest and lock the wrists.",
+        "Don't let the right shoulder pull the putter first.",
+        "Four or more of five balls rolling straight off the target line is a success."
+      ],
+      "ok": [
+        "The putter moves back and through along the target line.",
+        "The face meets the ball square to the target.",
+        "The ball doesn't curve sideways off the putter."
+      ]
+    }
+  },
+  "daily": [
+    {
+      "tag": "Today's bite",
+      "tip": "Don't stare only at the ball — practice looking at the grass 5 cm in front of it."
+    },
+    {
+      "tag": "Grip",
+      "tip": "Hold the club gently, like a handshake. Tight hands make the ball weaker."
+    },
+    {
+      "tag": "Finish",
+      "tip": "If your weight is on the left foot at the finish, you struck the ball well."
+    },
+    {
+      "tag": "Practice size",
+      "tip": "A half backswing is plenty in practice. Accurate comes before powerful."
+    },
+    {
+      "tag": "One more second",
+      "tip": "After the hit, keep your head still for one second and listen for the sound first."
+    },
+    {
+      "tag": "Target",
+      "tip": "Don't aim far away — pick a small target on the grass 1 m ahead of the ball."
+    },
+    {
+      "tag": "5 balls",
+      "tip": "Five balls focused on one thing beats hitting many. It's much faster."
+    },
+    {
+      "tag": "Putting",
+      "tip": "Let the shoulders swing like a pendulum; leave the hands out of it."
+    },
+    {
+      "tag": "Rhythm",
+      "tip": "One for the backswing, two for the downswing. Say it softly to find your rhythm."
+    },
+    {
+      "tag": "70% power",
+      "tip": "At 70% power the distance barely changes, and direction gets much better."
+    },
+    {
+      "tag": "Ball position",
+      "tip": "For irons, place the ball inside the left heel so it lifts easily."
+    },
+    {
+      "tag": "Short putts",
+      "tip": "Start by getting five 1 m putts within 30 cm of the hole."
+    },
+    {
+      "tag": "Grass, not dirt",
+      "tip": "If you hit the ground first, don't scoop — brush the grass just ahead of the ball."
+    },
+    {
+      "tag": "Grip pressure",
+      "tip": "Grip at about 3 out of 10. Relaxed hands make a relaxed ball."
+    },
+    {
+      "tag": "Balance",
+      "tip": "Hold your finish for 3 seconds. It shows you which part breaks down."
+    },
+    {
+      "tag": "Bunker",
+      "tip": "In the sand, sweep the sand 3 cm behind the ball — not the ball."
+    },
+    {
+      "tag": "Uphill",
+      "tip": "On an uphill slope, one more club gets your distance back."
+    },
+    {
+      "tag": "Log it",
+      "tip": "Check off the five balls you hit today here. Small records build skill."
+    },
+    {
+      "tag": "Shoulder aim",
+      "tip": "Before you swing, check that your shoulders and feet are parallel to the target."
+    },
+    {
+      "tag": "Breathe",
+      "tip": "Take one breath at address, let the tension out, then start."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Your irons keep hitting the ground before the ball. What should you change?",
+      "options": [
+        "Look at the grass 5 cm ahead of the ball and let the club brush through it",
+        "Lift your hands faster to scoop the ball up",
+        "Hit down harder",
+        "Lift your head to see where the ball went"
+      ],
+      "explain": "Lifting your hands to lift the ball makes the club hit the ground behind it. Look only at the grass ahead and brush through — the ball will lift naturally."
+    },
+    {
+      "q": "Your ball slices hard to the right. Which is the best single change for today?",
+      "options": [
+        "Add more arm power to force the ball left",
+        "Turn your body so the club passes toward the target",
+        "Place the ball behind your right foot",
+        "Make the backswing as big as possible"
+      ],
+      "explain": "Slices usually come from an open face or an outside-in path. Rather than forcing the ball left, turn your body so the club goes to the target."
+    },
+    {
+      "q": "Your 1 m putts keep missing. What should you check first?",
+      "options": [
+        "Hit the putter harder",
+        "Use your wrists more to steer the direction",
+        "Check the face looks straight at the target and only the shoulders move",
+        "Move the ball in front of your left foot"
+      ],
+      "explain": "Short putts come down to face direction and moving the shoulders like a pendulum."
+    },
+    {
+      "q": "The ball won't come out of the bunker. What's the right way?",
+      "options": [
+        "Hit down and try to strike the ball cleanly",
+        "Sweep the sand 3 cm behind the ball and finish toward the green",
+        "Just hit the ball as hard as you can",
+        "Close the clubface and hit"
+      ],
+      "explain": "In a bunker you don't hit the ball — you sweep the sand behind it, and the ball rides out with the sand."
+    },
+    {
+      "q": "Your body slides sideways to the right as you start the backswing (a sway). How do you fix it?",
+      "options": [
+        "Rotate the right hip and shoulder back instead of sideways",
+        "Straighten the right knee and push right",
+        "Move your head to the right",
+        "Grip the club tighter"
+      ],
+      "explain": "A sway is your body sliding sideways. Turn it into rotation and your weight settles on the inside of the right foot."
+    },
+    {
+      "q": "Only your driver keeps popping straight up. What's a good fix?",
+      "options": [
+        "Put the ball behind your right foot and hit down",
+        "Swing at 100% power and hit up hard",
+        "Place the ball right and keep your shoulders level",
+        "Raise the left shoulder slightly, lower the right, and sweep the ball up"
+      ],
+      "explain": "With the driver you sweep the teed ball up. Getting the shoulder tilt right stops the ball from popping up."
+    },
+    {
+      "q": "Your head lifts the moment you hit the ball. Which practice works?",
+      "options": [
+        "Look at the target early to see the ball quickly",
+        "Place a fake ball ahead of the real one and keep looking at that spot for over a second after the hit",
+        "Don't look at the ball at all",
+        "Make the backswing bigger"
+      ],
+      "explain": "Keeping your head still for a beat after the hit stops your body from rising with it."
+    },
+    {
+      "q": "On an uphill slope, which is right?",
+      "options": [
+        "Use your normal club and expect normal distance",
+        "Take a shorter club and aim left",
+        "Take one more club and aim slightly right, since the ball tends to go left",
+        "Keep the shoulders level and hit as usual"
+      ],
+      "explain": "Uphill shots fly higher, shorter, and tend to go left. Take more club and aim slightly right."
+    },
+    {
+      "q": "The ball shoots out low to the side and your hands sting. What caused the shank?",
+      "options": [
+        "The ball hit the heel of the club, not the center",
+        "The ball hit the top of the face",
+        "The backswing was too small",
+        "You hinged the wrists too much"
+      ],
+      "explain": "Shanks happen when the ball meets the heel. Keep the ball in the center of the face and don't move toward the ball."
+    },
+    {
+      "q": "Your weight stays on the right foot after the hit. What does a good finish look like?",
+      "options": [
+        "90% of weight on the right foot",
+        "Weight split evenly on both feet",
+        "Leaning backwards",
+        "Almost all weight on the left foot, belly button facing the target"
+      ],
+      "explain": "At the finish your weight should be on the left foot with your belly button facing the target."
+    }
+  ],
+  "roundCheck": [
+    {
+      "title": "Pick a target",
+      "desc": "Before the tee shot, pick a small target on the grass 1 m ahead of the ball — are your shoulders and feet parallel to it?"
+    },
+    {
+      "title": "Light grip",
+      "desc": "Are you holding the club like a handshake, about 3 out of 10 pressure? Tight hands cost you distance."
+    },
+    {
+      "title": "Weight left",
+      "desc": "At address is about 60% of your weight on the left foot, finishing there?"
+    },
+    {
+      "title": "One promise for today",
+      "desc": "Did you pick just one thing to focus on today (e.g., head down, eyes on the grass ahead)?"
+    },
+    {
+      "title": "Relax",
+      "desc": "Taken a big breath and let your shoulders drop? When ready, tee it up."
+    }
+  ]
+};
+/* ===== /EN ===== */

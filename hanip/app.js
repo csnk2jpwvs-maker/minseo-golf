@@ -1,11 +1,12 @@
-/* 김민서 골프노트 초보자 랜딩 — app.js
+/* 김민서 골프노트 초보자 랜딩 — app.js (한/영 병기 · KR/EN)
  * 1) HANIP_CORE: DOM 없이도 테스트할 수 있는 순수 로직(날짜 로테이션·퀴즈 출제·연습 기록 저장)
- * 2) DOM 앱: 렌더링·검색/탭·상세 시트·퀴즈·라운드 전 체크
+ * 2) DOM 앱: 렌더링·검색/탭·상세 시트·퀴즈·라운드 전 체크·언어 전환(KR/EN)
  */
 (function (global) {
   'use strict';
 
   var DATA = global.HANIP_DATA;
+  var EN = global.HANIP_DATA_EN || null;
 
   /* ================= 순수 로직 (HANIP_CORE) ================= */
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -121,15 +122,20 @@
     return { todayBalls: balls, todayDone: done, totalSessions: sessions, totalTaps: store.totalTaps || 0 };
   }
 
-  function practiceText(sym) {
-    var out = '김민서 골프노트 · ' + sym.title + ' (' + sym.sub + ')\n\n';
-    out += '[왜 그럴까요]\n' + sym.why + '\n\n';
-    out += '[오늘 바꿀 한 가지]\n' + sym.fix + '\n\n';
-    out += '[공 5개 연습법]\n';
+  // 연습법 복사용 텍스트 — lang 을 주면 영문 머리말로 내보낸다(기본 ko)
+  function practiceText(sym, lang) {
+    var en = (lang === 'en');
+    var h = en
+      ? { why: '[Why it happens]', fix: '[One change for today]', practice: '[5-ball practice]', ok: "[You're doing it right when]", foot: '\nKim Minseo Golf Note · KPGA Pro @golf_hanip_kr' }
+      : { why: '[왜 그럴까요]', fix: '[오늘 바꿀 한 가지]', practice: '[공 5개 연습법]', ok: '[이렇게 되면 잘 되고 있는 거예요]', foot: '\n김민서 골프노트 @golf_hanip_kr' };
+    var out = (en ? 'Kim Minseo Golf Note · ' : '김민서 골프노트 · ') + sym.title + ' (' + sym.sub + ')\n\n';
+    out += h.why + '\n' + sym.why + '\n\n';
+    out += h.fix + '\n' + sym.fix + '\n\n';
+    out += h.practice + '\n';
     sym.practice.forEach(function (p, i) { out += (i + 1) + '. ' + p + '\n'; });
-    out += '\n[이렇게 되면 잘 되고 있는 거예요]\n';
+    out += '\n' + h.ok + '\n';
     sym.ok.forEach(function (o) { out += '- ' + o + '\n'; });
-    out += '\n김민서 골프노트 @golf_hanip_kr';
+    out += h.foot;
     return out;
   }
 
@@ -144,6 +150,7 @@
   /* ================= DOM 앱 ================= */
   var KEY = 'hanip.practice.v1';
   var RKEY = 'hanip.roundcheck.v1';
+  var LKEY = 'hanip.lang.v1';
   var LETTERS = ['A', 'B', 'C', 'D'];
 
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -154,11 +161,162 @@
   }
   function readJSON(k) { try { var t = global.localStorage.getItem(k); return t ? JSON.parse(t) : null; } catch (e) { return null; } }
   function writeJSON(k, v) { try { global.localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function readPref(k) { try { return global.localStorage.getItem(k); } catch (e) { return null; } }
+  function writePref(k, v) { try { global.localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---------- 언어 (KR/EN) ---------- */
+  function initialLang() {
+    var saved = readPref(LKEY);
+    if (saved === 'en' || saved === 'ko') return saved;
+    var attr = document.documentElement.getAttribute('data-lang');
+    if (attr === 'en' || attr === 'ko') return attr;
+    var nav = (global.navigator && (navigator.language || (navigator.languages && navigator.languages[0]))) || 'ko';
+    return /^ko\b/i.test(nav) ? 'ko' : 'en';
+  }
+  var LANG = initialLang();
+
+  var TITLE = {
+    ko: '김민서 골프노트 — 어려운 말 없이, 한 입씩',
+    en: 'Kim Minseo Golf Note — Golf, one bite at a time'
+  };
+  var DESC = {
+    ko: 'KPGA 프로의 30초 골프노트. 골프 초보자를 위한 30초 한입 골프 — 미스샷 30가지의 쉬운 원인과 공 5개 연습법, 1분 퀴즈, 오늘의 카드, 라운드 전 체크 5개를 한곳에서 써 보세요. 내년 2월부터 직접 찍은 실물 레슨 영상도 올라와요.',
+    en: 'KPGA Pro’s 30-second golf notes. Beginner-friendly golf in one bite — simple causes and 5-ball practice for 30 common miss shots, a 1-minute quiz, today’s card and a 5-point pre-round check. Real lesson videos filmed from February 2027.'
+  };
+
+  var UI = {
+    ko: {
+      recBalls: function (n) { return n + '개'; },
+      recDone: function (n) { return n + '가지'; },
+      recSessions: function (n) { return n + '회'; },
+      dailyDate: function (d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 · 오늘의 카드'; },
+      dailyLink: function (t) { return t + ' 연습하러 가기'; },
+      resultFiltered: function (n, total) { return '조건에 맞는 증상 ' + n + '개 (전체 ' + total + '개)'; },
+      resultAll: function (total) { return '증상 ' + total + '가지 · 오늘 공이 어디로 갔는지 골라 보세요'; },
+      badgeDone: '완료',
+      cardLabel: function (t, s, on) { return t + ', ' + s + (on ? ', 연습 기록 ' + on + '개' : ''); },
+      stepBall: function (i) { return '공 ' + i; },
+      ballAria: function (i) { return '공 ' + i + '번 연습 기록'; },
+      dWhy: '왜 그럴까요', dFix: '오늘 바꿀 한 가지', dPractice: '공 5개 연습법', dOk: '이렇게 되면 잘 되고 있는 거예요', dLog: '연습 기록',
+      copyBtn: '연습법 복사하기', copied: '복사됐어요 ✓', close: '닫기',
+      msg0: '공 1번부터 차례로 눌러 보세요. 5개를 다 체크하면 오늘 연습 끝!',
+      msgMid: function (n, left) { return n + '개 완료 · ' + left + '개 남았어요'; },
+      msg5: '다섯 개 완료! 오늘 연습 끝!',
+      toastCopied: '연습법이 복사됐어요',
+      toastCopyFail: '복사가 안 됐어요. 길게 눌러 직접 복사해 주세요',
+      roundReady: function (n) { return n === 5 ? '5 / 5 준비 완료! 오늘의 약속 한 가지만 기억하고 즐겁게 다녀오세요.' : n + ' / 5 준비됐어요'; },
+      quizBig: '1분',
+      quizIdleH: '라운드에서 자주 겪는 미스샷, 몇 개나 고칠 수 있을까요?',
+      quizIdleP: '10문제 중에서 5문제가 매번 새로 나와요. 정답을 고르면 바로 쉬운 해설이 붙어요.',
+      quizStart: '퀴즈 시작하기',
+      quizQ: function (i, total) { return '문제 ' + i + ' / ' + total; },
+      quizBrand: '김민서 골프노트 1분 퀴즈',
+      quizCorrect: '정답이에요!',
+      quizWrong: function (L) { return '아쉬워요. 정답은 ' + L + '예요.'; },
+      quizNext: '다음 문제', quizSeeResult: '결과 보기',
+      quizResultAria: function (score, total) { return total + '문항 중 ' + score + '문항 정답'; },
+      quizYourAnswer: '내 답:', quizAnswer: '정답:',
+      quizPracticeLink: function (title) { return title + ' 연습하러 가기'; },
+      quizPracticeWrong: function (n) { return '틀린 거 연습하러 가기 (' + n + ')'; },
+      quizRetry: '다시 풀기', quizGoSymptoms: '증상 30가지 보기',
+      symFallback: '증상',
+      resultMsgs: {
+        perfect: ['완벽해요!', '틀린 문제가 없어요. 오늘은 바로 필드에 나가도 좋아요.'],
+        almost: ['거의 다 맞혔어요!', '한 문제만 더 다듬으면 오늘 목표는 충분해요.'],
+        good: ['좋아요, 반 이상 맞혔어요.', '틀린 증상 하나만 오늘 연습해 봐요.'],
+        start: ['괜찮아요, 지금이 시작이에요.', '틀린 증상부터 하나씩 연습하면 금방 늘어요.']
+      }
+    },
+    en: {
+      recBalls: function (n) { return n + (n === 1 ? ' ball' : ' balls'); },
+      recDone: function (n) { return n + ' done'; },
+      recSessions: function (n) { return n + (n === 1 ? ' round' : ' rounds'); },
+      dailyDate: function (d) {
+        var m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return m[d.getMonth()] + ' ' + d.getDate() + ' · Today’s card';
+      },
+      dailyLink: function (t) { return 'Practice: ' + t; },
+      resultFiltered: function (n, total) { return n + ' matching (of ' + total + ')'; },
+      resultAll: function (total) { return total + ' symptoms · pick where today’s ball went'; },
+      badgeDone: 'Done',
+      cardLabel: function (t, s, on) { return t + ', ' + s + (on ? ', practice log ' + on : ''); },
+      stepBall: function (i) { return 'Ball ' + i; },
+      ballAria: function (i) { return 'Log practice ball ' + i; },
+      dWhy: 'Why it happens', dFix: 'One change for today', dPractice: '5-ball practice', dOk: 'Signs it’s working', dLog: 'Practice log',
+      copyBtn: 'Copy practice steps', copied: 'Copied ✓', close: 'Close',
+      msg0: 'Tap ball 1, then 2, and so on. Check all five to finish today’s practice!',
+      msgMid: function (n, left) { return n + ' done · ' + left + ' to go'; },
+      msg5: 'All five done! Today’s practice complete!',
+      toastCopied: 'Practice steps copied',
+      toastCopyFail: 'Copy failed. Press and hold to copy manually.',
+      roundReady: function (n) { return n === 5 ? '5 / 5 ready! Remember your one promise today and enjoy your round.' : n + ' / 5 ready'; },
+      quizBig: '1 min',
+      quizIdleH: 'How many of golf’s most common misses can you fix?',
+      quizIdleP: '5 of 10 questions come up fresh every time. Pick an answer and get a simple explanation right away.',
+      quizStart: 'Start the quiz',
+      quizQ: function (i, total) { return 'Question ' + i + ' / ' + total; },
+      quizBrand: 'Kim Minseo Golf Note · 1-min quiz',
+      quizCorrect: 'Correct!',
+      quizWrong: function (L) { return 'Not quite. The answer is ' + L + '.'; },
+      quizNext: 'Next question', quizSeeResult: 'See results',
+      quizResultAria: function (score, total) { return score + ' of ' + total + ' correct'; },
+      quizYourAnswer: 'Your answer:', quizAnswer: 'Answer:',
+      quizPracticeLink: function (title) { return 'Practice: ' + title; },
+      quizPracticeWrong: function (n) { return 'Practice the ones I missed (' + n + ')'; },
+      quizRetry: 'Try again', quizGoSymptoms: 'See all 30 symptoms',
+      symFallback: 'Symptom',
+      resultMsgs: {
+        perfect: ['Perfect!', 'Not a single miss. Go enjoy the course today.'],
+        almost: ['Almost perfect!', 'Tidy up one more and today’s goal is done.'],
+        good: ['Nice — more than half right.', 'Practice just one of the misses today.'],
+        start: ['It’s fine — this is the start.', 'Practice the ones you missed one by one and you’ll improve fast.']
+      }
+    }
+  };
+  function S() { return UI[LANG] || UI.ko; }
 
   var byId = {};
   DATA.symptoms.forEach(function (s) { byId[s.id] = s; });
   var catName = {};
   DATA.categories.forEach(function (c) { catName[c.id] = c.name; });
+
+  /* ---------- 한/영 보기 도우미 ---------- */
+  function enSym(id) { return (LANG === 'en' && EN && EN.symptoms && EN.symptoms[id]) ? EN.symptoms[id] : null; }
+  function symView(s) {
+    var e = enSym(s.id);
+    if (!e) return s;
+    return { id: s.id, cat: s.cat, title: e.title, sub: e.sub, keys: e.keys, why: e.why, fix: e.fix, practice: e.practice, ok: e.ok };
+  }
+  function catLabel(id) {
+    if (LANG === 'en' && EN && EN.categories && EN.categories[id]) return EN.categories[id];
+    return catName[id];
+  }
+  function chView(c) {
+    var e = (LANG === 'en' && EN && EN.channels && EN.channels[c.id]) || null;
+    return { id: c.id, url: c.url, name: (e && e.name) || c.name, handle: c.handle, desc: (e && e.desc) || c.desc };
+  }
+  function dailyView(i) {
+    var c = DATA.daily[i];
+    if (LANG === 'en' && EN && EN.daily && EN.daily[i]) return { tag: EN.daily[i].tag, tip: EN.daily[i].tip, link: c.link };
+    return c;
+  }
+  function roundView(i) {
+    var r = DATA.roundCheck[i];
+    var e = (LANG === 'en' && EN && EN.roundCheck && EN.roundCheck[i]) || null;
+    return e ? { title: e.title, desc: e.desc } : r;
+  }
+  function quizBank() {
+    if (LANG !== 'en' || !EN || !EN.quiz) return DATA.quiz;
+    return DATA.quiz.map(function (q, i) {
+      var e = EN.quiz[i] || {};
+      return { q: e.q || q.q, options: e.options || q.options, answer: q.answer, explain: e.explain || q.explain, symptom: q.symptom };
+    });
+  }
+  function feedbackView() {
+    var f = DATA.feedback;
+    if (LANG === 'en' && EN && EN.feedback) return { label: EN.feedback.label, help: EN.feedback.help, url: f.url };
+    return f;
+  }
 
   var today = dateKey(new Date());
   var store = normalizeStore(readJSON(KEY));
@@ -180,7 +338,7 @@
     dailyDate: $('#dailyDate'), dailyTag: $('#dailyTag'), dailyTip: $('#dailyTip'), dailyLink: $('#dailyLink'),
     sheet: $('#sheet'), sheetBackdrop: $('#sheetBackdrop'), sheetClose: $('#sheetClose'),
     sheetCat: $('#sheetCat'), sheetTitle: $('#sheetTitle'), sheetSub: $('#sheetSub'), sheetBody: $('#sheetBody'),
-    toast: $('#toast')
+    toast: $('#toast'), langSwitch: $('#langSwitch')
   };
 
   function refreshToday() { today = dateKey(new Date()); if (round.date !== today) { round = { date: today, checks: [false, false, false, false, false] }; writeJSON(RKEY, round); } }
@@ -201,30 +359,31 @@
   };
 
   function renderChannels() {
-    el.chGrid.innerHTML = DATA.channels.map(function (c) {
+    el.chGrid.innerHTML = DATA.channels.map(function (c0) {
+      var c = chView(c0);
       var ico = ICONS[c.id] || ICONS.instagram;
-      var ext = (c.id === 'threads') ? '' : '';
       return '<a class="ch" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
         '<span class="ico">' + ico + '</span>' +
-        '<span><b>' + esc(c.name) + ' ' + ext + '</b><span>' + esc(c.handle) + ' · ' + esc(c.desc) + '</span></span></a>';
+        '<span><b>' + esc(c.name) + '</b><span>' + esc(c.handle) + ' · ' + esc(c.desc) + '</span></span></a>';
     }).join('');
-    el.feedbackHelp.textContent = DATA.feedback.help;
-    el.feedbackBtn.textContent = DATA.feedback.label;
-    el.feedbackBtn.href = DATA.feedback.url;
+    var fb = feedbackView();
+    el.feedbackHelp.textContent = fb.help;
+    el.feedbackBtn.textContent = fb.label;
+    el.feedbackBtn.href = fb.url;
   }
 
   /* ---------- 오늘의 카드 ---------- */
   function renderDaily() {
     var now = new Date();
     var idx = dayIndex(now, DATA.daily.length);
-    var card = DATA.daily[idx];
-    el.dailyDate.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 · 오늘의 카드';
+    var card = dailyView(idx);
+    el.dailyDate.textContent = S().dailyDate(now);
     el.dailyTag.textContent = card.tag;
     el.dailyTip.textContent = card.tip;
     if (card.link && byId[card.link]) {
       el.dailyLink.hidden = false;
       el.dailyLink.dataset.id = card.link;
-      el.dailyLink.textContent = byId[card.link].title + ' 연습하러 가기';
+      el.dailyLink.textContent = S().dailyLink(symView(byId[card.link]).title);
     } else {
       el.dailyLink.hidden = true;
       el.dailyLink.dataset.id = '';
@@ -234,9 +393,9 @@
   /* ---------- 기록 ---------- */
   function renderRecord() {
     var st = todayStats(store, today);
-    el.recBalls.textContent = st.todayBalls + '개';
-    el.recDone.textContent = st.todayDone + '가지';
-    el.recSessions.textContent = st.totalSessions + '회';
+    el.recBalls.textContent = S().recBalls(st.todayBalls);
+    el.recDone.textContent = S().recDone(st.todayDone);
+    el.recSessions.textContent = S().recSessions(st.totalSessions);
   }
 
   /* ---------- 탭 + 카드 ---------- */
@@ -244,23 +403,27 @@
     el.tabs.innerHTML = DATA.categories.map(function (c) {
       var n = (c.id === 'all') ? DATA.symptoms.length : DATA.symptoms.filter(function (s) { return s.cat === c.id; }).length;
       return '<button type="button" class="tab" role="tab" aria-selected="' + (c.id === filterState.cat) + '" data-cat="' + c.id + '">' +
-        esc(c.name) + ' <span class="tab-n">' + n + '</span></button>';
+        esc(catLabel(c.id)) + ' <span class="tab-n">' + n + '</span></button>';
     }).join('');
   }
 
   function filteredSymptoms() {
     var q = filterState.q.trim().toLowerCase();
     var words = q ? q.split(/\s+/) : [];
-    return DATA.symptoms.filter(function (s) {
-      if (filterState.cat !== 'all' && s.cat !== filterState.cat) return false;
+    return DATA.symptoms.filter(function (s0) {
+      if (filterState.cat !== 'all' && s0.cat !== filterState.cat) return false;
       if (!words.length) return true;
-      var hay = (s.title + ' ' + s.sub + ' ' + (s.keys || []).join(' ') + ' ' + catName[s.cat]).toLowerCase();
+      var s = symView(s0);
+      // 검색은 지금 언어 + 한국어 원문 둘 다 찾는다
+      var hay = (s.title + ' ' + s.sub + ' ' + (s.keys || []).join(' ') + ' ' + catLabel(s.cat) + ' ' +
+        s0.title + ' ' + s0.sub + ' ' + (s0.keys || []).join(' ') + ' ' + catName[s0.cat]).toLowerCase();
       for (var i = 0; i < words.length; i++) { if (hay.indexOf(words[i]) === -1) return false; }
       return true;
     });
   }
 
-  function cardHTML(s) {
+  function cardHTML(s0) {
+    var s = symView(s0);
     var c = store.symptoms[s.id];
     var on = 0, pips = '', i;
     for (i = 0; i < 5; i++) {
@@ -269,10 +432,10 @@
       pips += '<span class="pip' + (checked ? ' on' : '') + '"></span>';
     }
     var done = !!(c && c.checks.every(Boolean) && c.countedOn === today);
-    var badge = done ? '<span class="badge done">완료</span>' : (on ? '<span class="badge">' + on + '/5</span>' : '');
-    var label = s.title + ', ' + s.sub + (on ? ', 연습 기록 ' + on + '개' : '');
+    var badge = done ? '<span class="badge done">' + esc(S().badgeDone) + '</span>' : (on ? '<span class="badge">' + on + '/5</span>' : '');
+    var label = S().cardLabel(s.title, s.sub, on);
     return '<button type="button" class="sym" data-id="' + s.id + '" aria-label="' + esc(label) + '">' +
-      '<span class="cat">' + esc(catName[s.cat]) + '</span>' +
+      '<span class="cat">' + esc(catLabel(s.cat)) + '</span>' +
       '<span class="t">' + esc(s.title) + '</span>' +
       '<span class="s">' + esc(s.sub) + '</span>' +
       '<span class="foot"><span class="pips" aria-hidden="true">' + pips + '</span>' + badge + '</span></button>';
@@ -283,46 +446,46 @@
     el.cards.innerHTML = list.map(cardHTML).join('');
     var filtering = filterState.cat !== 'all' || filterState.q.trim() !== '';
     el.resultLine.textContent = filtering
-      ? '조건에 맞는 증상 ' + list.length + '개 (전체 ' + DATA.symptoms.length + '개)'
-      : '증상 ' + DATA.symptoms.length + '가지 · 오늘 공이 어디로 갔는지 골라 보세요';
+      ? S().resultFiltered(list.length, DATA.symptoms.length)
+      : S().resultAll(DATA.symptoms.length);
     el.empty.style.display = list.length ? 'none' : 'block';
   }
 
   /* ---------- 상세 시트 ---------- */
   function detailHTML(s) {
     var steps = s.practice.map(function (p, i) {
-      return '<li><span class="n">공 ' + (i + 1) + '</span><span>' + esc(p) + '</span></li>';
+      return '<li><span class="n">' + esc(S().stepBall(i + 1)) + '</span><span>' + esc(p) + '</span></li>';
     }).join('');
     var oks = s.ok.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('');
     var balls = '';
     for (var i = 0; i < 5; i++) {
-      balls += '<button type="button" class="ball" data-i="' + i + '" aria-pressed="false" aria-label="공 ' + (i + 1) + '번 연습 기록">' +
+      balls += '<button type="button" class="ball" data-i="' + i + '" aria-pressed="false" aria-label="' + esc(S().ballAria(i + 1)) + '">' +
         '<span>' + (i + 1) + '</span><span class="tick" aria-hidden="true">✓</span></button>';
     }
     return '' +
       '<section class="d-block">' +
-        '<h3 class="d-label"><span class="d-num">1</span>왜 그럴까요</h3>' +
+        '<h3 class="d-label"><span class="d-num">1</span>' + esc(S().dWhy) + '</h3>' +
         '<p class="d-text">' + esc(s.why) + '</p>' +
       '</section>' +
       '<section class="d-block">' +
-        '<h3 class="d-label"><span class="d-num">2</span>오늘 바꿀 한 가지</h3>' +
+        '<h3 class="d-label"><span class="d-num">2</span>' + esc(S().dFix) + '</h3>' +
         '<p class="d-fix">' + esc(s.fix) + '</p>' +
       '</section>' +
       '<section class="d-block">' +
-        '<h3 class="d-label"><span class="d-num">3</span>공 5개 연습법</h3>' +
+        '<h3 class="d-label"><span class="d-num">3</span>' + esc(S().dPractice) + '</h3>' +
         '<ol class="d-steps">' + steps + '</ol>' +
       '</section>' +
       '<section class="d-block">' +
-        '<h3 class="d-label"><span class="d-num">4</span>이렇게 되면 잘 되고 있는 거예요</h3>' +
+        '<h3 class="d-label"><span class="d-num">4</span>' + esc(S().dOk) + '</h3>' +
         '<ul class="d-ok">' + oks + '</ul>' +
       '</section>' +
       '<section class="d-practice">' +
-        '<h3 class="d-label"><span class="d-num">5</span>연습 기록</h3>' +
-        '<div class="balls" role="group" aria-label="연습 기록">' + balls + '</div>' +
+        '<h3 class="d-label"><span class="d-num">5</span>' + esc(S().dLog) + '</h3>' +
+        '<div class="balls" role="group" aria-label="' + esc(S().dLog) + '">' + balls + '</div>' +
         '<p class="practice-msg" id="practiceMsg" aria-live="polite"></p>' +
         '<div class="d-actions">' +
-          '<button type="button" class="btn green small" id="copyBtn">연습법 복사하기</button>' +
-          '<button type="button" class="btn line small" id="sheetClose2">닫기</button>' +
+          '<button type="button" class="btn green small" id="copyBtn">' + esc(S().copyBtn) + '</button>' +
+          '<button type="button" class="btn line small" id="sheetClose2">' + esc(S().close) + '</button>' +
         '</div>' +
       '</section>';
   }
@@ -339,18 +502,19 @@
     }
     var msg = $('#practiceMsg', el.sheetBody);
     if (!msg) return;
-    if (n === 0) msg.textContent = '공 1번부터 차례로 눌러 보세요. 5개를 다 체크하면 오늘 연습 끝!';
-    else if (n < 5) msg.textContent = n + '개 완료 · ' + (5 - n) + '개 남았어요';
-    else msg.textContent = '다섯 개 완료! 오늘 연습 끝!';
+    if (n === 0) msg.textContent = S().msg0;
+    else if (n < 5) msg.textContent = S().msgMid(n, 5 - n);
+    else msg.textContent = S().msg5;
   }
 
   function openSymptom(id) {
-    var s = byId[id];
-    if (!s) return;
+    var raw = byId[id];
+    if (!raw) return;
+    var s = symView(raw);
     refreshToday();
     currentId = id;
     lastFocus = document.activeElement;
-    el.sheetCat.textContent = catName[s.cat];
+    el.sheetCat.textContent = catLabel(s.cat);
     el.sheetTitle.textContent = s.title;
     el.sheetSub.textContent = s.sub;
     el.sheetBody.innerHTML = detailHTML(s);
@@ -386,16 +550,16 @@
   }
 
   function copyPractice(id) {
-    var s = byId[id];
-    if (!s) return;
-    var text = practiceText(s);
+    var raw = byId[id];
+    if (!raw) return;
+    var text = practiceText(symView(raw), LANG);
     var done = function (ok) {
       if (ok) {
-        showToast('연습법이 복사됐어요');
+        showToast(S().toastCopied);
         var b = $('#copyBtn', el.sheetBody);
-        if (b) { b.textContent = '복사됐어요 ✓'; setTimeout(function () { if (b) b.textContent = '연습법 복사하기'; }, 1800); }
+        if (b) { b.textContent = S().copied; setTimeout(function () { if (b) b.textContent = S().copyBtn; }, 1800); }
       } else {
-        showToast('복사가 안 됐어요. 길게 눌러 직접 복사해 주세요');
+        showToast(S().toastCopyFail);
       }
     };
     if (global.navigator && navigator.clipboard && navigator.clipboard.writeText) {
@@ -407,7 +571,8 @@
 
   /* ---------- 라운드 전 체크 ---------- */
   function renderRound() {
-    el.roundList.innerHTML = DATA.roundCheck.map(function (it, i) {
+    el.roundList.innerHTML = DATA.roundCheck.map(function (it0, i) {
+      var it = roundView(i);
       return '<label class="rc' + (round.checks[i] ? ' on' : '') + '">' +
         '<input type="checkbox" data-i="' + i + '"' + (round.checks[i] ? ' checked' : '') + '>' +
         '<span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>' +
@@ -418,9 +583,7 @@
 
   function updateRoundStatus() {
     var n = round.checks.filter(Boolean).length;
-    el.roundStatus.textContent = n === 5
-      ? '5 / 5 준비 완료! 오늘의 약속 한 가지만 기억하고 즐겁게 다녀오세요.'
-      : n + ' / 5 준비됐어요';
+    el.roundStatus.textContent = S().roundReady(n);
   }
 
   /* ---------- 퀴즈 ---------- */
@@ -430,21 +593,19 @@
     quiz.active = false;
     el.quizBody.innerHTML =
       '<div class="quiz-idle">' +
-        '<p class="quiz-big">1분</p>' +
-        '<h3>라운드에서 자주 겪는 미스샷, 몇 개나 고칠 수 있을까요?</h3>' +
-        '<p>10문제 중에서 5문제가 매번 새로 나와요. 정답을 고르면 바로 쉬운 해설이 붙어요.</p>' +
-        '<button type="button" class="btn primary" id="quizStart">퀴즈 시작하기</button>' +
+        '<p class="quiz-big">' + esc(S().quizBig) + '</p>' +
+        '<h3>' + esc(S().quizIdleH) + '</h3>' +
+        '<p>' + esc(S().quizIdleP) + '</p>' +
+        '<button type="button" class="btn primary" id="quizStart">' + esc(S().quizStart) + '</button>' +
       '</div>';
   }
 
   function startQuiz() {
-    quiz.qs = buildQuiz(DATA.quiz, 5);
+    quiz.qs = buildQuiz(quizBank(), 5);
     quiz.idx = 0;
     quiz.answers = [];
     quiz.active = true;
     renderQuizQuestion();
-    var top = $('#quiz');
-    if (top && top.scrollIntoView) { /* 위치 유지 */ }
   }
 
   function renderQuizQuestion() {
@@ -465,13 +626,13 @@
     var nextBtn = '';
     if (answered) {
       var good = ans.correct;
-      var title = good ? '정답이에요!' : '아쉬워요. 정답은 ' + LETTERS[q.answerPos] + '예요.';
-      feedback = '<div class="quiz-feedback' + (good ? '' : ' bad') + '"><span class="fb-title">' + title + '</span>' + esc(q.explain) + '</div>';
-      nextBtn = '<button type="button" class="btn primary" id="quizNext">' + (quiz.idx + 1 < total ? '다음 문제' : '결과 보기') + '</button>';
+      var title = good ? S().quizCorrect : S().quizWrong(LETTERS[q.answerPos]);
+      feedback = '<div class="quiz-feedback' + (good ? '' : ' bad') + '"><span class="fb-title">' + esc(title) + '</span>' + esc(q.explain) + '</div>';
+      nextBtn = '<button type="button" class="btn primary" id="quizNext">' + esc(quiz.idx + 1 < total ? S().quizNext : S().quizSeeResult) + '</button>';
     }
     el.quizBody.innerHTML =
       '<div class="quiz-progress" aria-hidden="true"><i style="width:' + Math.round((quiz.idx / total) * 100) + '%"></i></div>' +
-      '<div class="quiz-meta"><span>문제 ' + (quiz.idx + 1) + ' / ' + total + '</span><span>김민서 골프노트 1분 퀴즈</span></div>' +
+      '<div class="quiz-meta"><span>' + esc(S().quizQ(quiz.idx + 1, total)) + '</span><span>' + esc(S().quizBrand) + '</span></div>' +
       '<h3 class="quiz-q">' + esc(q.q) + '</h3>' +
       '<div class="options">' + opts + '</div>' +
       feedback +
@@ -498,11 +659,12 @@
     var score = 0;
     quiz.answers.forEach(function (a) { if (a && a.correct) score++; });
     var pct = Math.round((score / total) * 100);
+    var M = S().resultMsgs;
     var msg;
-    if (score === total) msg = ['완벽해요!', '틀린 문제가 없어요. 오늘은 바로 필드에 나가도 좋아요.'];
-    else if (score === total - 1) msg = ['거의 다 맞혔어요!', '한 문제만 더 다듬으면 오늘 목표는 충분해요.'];
-    else if (score >= total - 2) msg = ['좋아요, 반 이상 맞혔어요.', '틀린 증상 하나만 오늘 연습해 봐요.'];
-    else msg = ['괜찮아요, 지금이 시작이에요.', '틀린 증상부터 하나씩 연습하면 금방 늘어요.'];
+    if (score === total) msg = M.perfect;
+    else if (score === total - 1) msg = M.almost;
+    else if (score >= total - 2) msg = M.good;
+    else msg = M.start;
 
     var wrong = [];
     var items = quiz.qs.map(function (q, i) {
@@ -511,29 +673,29 @@
       var rightText = q.opts[q.answerPos] ? q.opts[q.answerPos].text : '';
       var ok = a && a.correct;
       if (!ok) wrong.push(q.symptom);
-      var symTitle = byId[q.symptom] ? byId[q.symptom].title : '증상';
+      var symTitle = byId[q.symptom] ? symView(byId[q.symptom]).title : S().symFallback;
       return '<div class="result-item ' + (ok ? 'right' : 'wrong') + '">' +
         '<p class="ri-q">' + (ok ? '✓' : '✗') + ' ' + (i + 1) + '. ' + esc(q.q) + '</p>' +
-        (ok ? '' : '<p class="ri-line"><b>내 답:</b> ' + esc(LETTERS[a ? a.chosen : 0]) + '. ' + esc(chosenText) + '</p>') +
-        '<p class="ri-line"><b>정답:</b> ' + esc(LETTERS[q.answerPos]) + '. ' + esc(rightText) + '</p>' +
+        (ok ? '' : '<p class="ri-line"><b>' + esc(S().quizYourAnswer) + '</b> ' + esc(LETTERS[a ? a.chosen : 0]) + '. ' + esc(chosenText) + '</p>') +
+        '<p class="ri-line"><b>' + esc(S().quizAnswer) + '</b> ' + esc(LETTERS[q.answerPos]) + '. ' + esc(rightText) + '</p>' +
         '<p class="ri-e">' + esc(q.explain) + '</p>' +
-        (ok ? '' : '<button type="button" class="btn line small" data-open="' + q.symptom + '">' + esc(symTitle) + ' 연습하러 가기</button>') +
+        (ok ? '' : '<button type="button" class="btn line small" data-open="' + q.symptom + '">' + esc(S().quizPracticeLink(symTitle)) + '</button>') +
         '</div>';
     }).join('');
 
     var cta;
     if (wrong.length) {
-      cta = '<button type="button" class="btn primary" id="practiceWrong">틀린 거 연습하러 가기 (' + wrong.length + ')</button>' +
-            '<button type="button" class="btn line" id="quizRetry">다시 풀기</button>';
+      cta = '<button type="button" class="btn primary" id="practiceWrong">' + esc(S().quizPracticeWrong(wrong.length)) + '</button>' +
+            '<button type="button" class="btn line" id="quizRetry">' + esc(S().quizRetry) + '</button>';
     } else {
-      cta = '<button type="button" class="btn primary" id="goSymptoms">증상 30가지 보기</button>' +
-            '<button type="button" class="btn line" id="quizRetry">다시 풀기</button>';
+      cta = '<button type="button" class="btn primary" id="goSymptoms">' + esc(S().quizGoSymptoms) + '</button>' +
+            '<button type="button" class="btn line" id="quizRetry">' + esc(S().quizRetry) + '</button>';
     }
 
     el.quizBody.innerHTML =
       '<div class="result-head">' +
-        '<div class="score-ring" style="--p:' + pct + '" role="img" aria-label="' + total + '문항 중 ' + score + '문항 정답"><span>' + score + '/' + total + '</span></div>' +
-        '<div class="result-msg"><h3>' + msg[0] + '</h3><p>' + msg[1] + '</p></div>' +
+        '<div class="score-ring" style="--p:' + pct + '" role="img" aria-label="' + esc(S().quizResultAria(score, total)) + '"><span>' + score + '/' + total + '</span></div>' +
+        '<div class="result-msg"><h3>' + esc(msg[0]) + '</h3><p>' + esc(msg[1]) + '</p></div>' +
       '</div>' +
       '<div class="result-list">' + items + '</div>' +
       '<div class="result-cta">' + cta + '</div>';
@@ -541,8 +703,22 @@
     try { el.quizBody.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
   }
 
-  /* ---------- 이벤트 연결 ---------- */
-  function bind() {
+  /* ---------- 언어 적용 ---------- */
+  function applyLangDoc() {
+    document.documentElement.setAttribute('data-lang', LANG);
+    document.documentElement.lang = (LANG === 'en') ? 'en' : 'ko';
+    document.title = TITLE[LANG] || TITLE.ko;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', DESC[LANG] || DESC.ko);
+    if (el.langSwitch) {
+      var btns = el.langSwitch.querySelectorAll('button[data-lang]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-lang') === LANG ? 'true' : 'false');
+      }
+    }
+  }
+
+  function renderAll(keepSheet) {
     renderChannels();
     renderDaily();
     renderTabs();
@@ -550,6 +726,30 @@
     renderRecord();
     renderRound();
     renderQuizIdle();
+    if (keepSheet && currentId) openSymptom(currentId);
+    else if (keepSheet) closeSheet();
+  }
+
+  function setLang(lang) {
+    if (lang !== 'en' && lang !== 'ko') return;
+    if (lang === LANG) { applyLangDoc(); return; }
+    LANG = lang;
+    writePref(LKEY, LANG);
+    applyLangDoc();
+    renderAll(true);
+  }
+
+  /* ---------- 이벤트 연결 ---------- */
+  function bind() {
+    applyLangDoc();
+    renderAll(false);
+
+    if (el.langSwitch) {
+      el.langSwitch.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('button[data-lang]') : null;
+        if (b) setLang(b.getAttribute('data-lang'));
+      });
+    }
 
     el.cards.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('.sym') : null;

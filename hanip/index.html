@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,6 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="김민서 골프노트">
   <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="김민서 골프노트 — 어려운 말 없이, 한 입씩">
   <meta property="og:description" content="미스샷 30가지 쉬운 원인·1분 퀴즈·연습 기록">
   <meta property="og:url" content="https://csnk2jpwvs-maker.github.io/minseo-golf/hanip/">
@@ -25,6 +26,20 @@
   <meta name="twitter:image" content="https://csnk2jpwvs-maker.github.io/minseo-golf/hanip/og.png">
 
   <link rel="stylesheet" href="style.css">
+  <script>
+    /* 첫 화면 깜빡임 방지 — 저장된 언어(없으면 브라우저 언어)를 그리기 전에 적용 */
+    (function () {
+      try {
+        var l = localStorage.getItem('hanip.lang.v1');
+        if (l !== 'en' && l !== 'ko') {
+          var n = navigator.language || (navigator.languages && navigator.languages[0]) || 'ko';
+          l = /^ko\b/i.test(n) ? 'ko' : 'en';
+        }
+        document.documentElement.setAttribute('data-lang', l);
+        document.documentElement.lang = l === 'en' ? 'en' : 'ko';
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -32,17 +47,24 @@
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="김민서 골프노트 맨 위로">
       <img src="logo.svg" alt="" width="34" height="34">
-      <span>김민서 골프노트</span>
+      <span class="lang-ko">김민서 골프노트</span>
+      <span class="lang-en" lang="en">Kim Minseo Golf Note</span>
       <small>@golf_hanip_kr</small>
     </a>
-    <nav class="nav-links" aria-label="페이지 안 이동">
-      <a href="#how">사용법</a>
-      <a href="#daily">오늘의 카드</a>
-      <a href="#symptoms">미스샷 30</a>
-      <a href="#quiz">1분 퀴즈</a>
-      <a href="#round">라운드 전 체크</a>
-      <a href="#channels">채널</a>
-    </nav>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="페이지 안 이동">
+        <a href="#how"><span class="lang-ko">사용법</span><span class="lang-en" lang="en">How it works</span></a>
+        <a href="#daily"><span class="lang-ko">오늘의 카드</span><span class="lang-en" lang="en">Today’s card</span></a>
+        <a href="#symptoms"><span class="lang-ko">미스샷 30</span><span class="lang-en" lang="en">30 Misses</span></a>
+        <a href="#quiz"><span class="lang-ko">1분 퀴즈</span><span class="lang-en" lang="en">1-min Quiz</span></a>
+        <a href="#round"><span class="lang-ko">라운드 전 체크</span><span class="lang-en" lang="en">Pre-round</span></a>
+        <a href="#channels"><span class="lang-ko">채널</span><span class="lang-en" lang="en">Channels</span></a>
+      </nav>
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="언어 / Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -52,17 +74,17 @@
   <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">KPGA 프로의 30초 골프노트</p>
-        <h1 id="heroTitle">어려운 말 없이,<br><em>한 입씩.</em></h1>
-        <p class="lede"><strong>KPGA 프로의 30초 골프노트.</strong> 실전 미스샷 교정과 핵심 원리를 짧고 쉬운 쇼츠로 정리해요. 공이 왜 그렇게 날아갔는지, 초보 눈높이로 딱 한 가지만 풀어드려요. 오늘 내 미스샷부터 골라 보세요.</p>
+        <p class="eyebrow"><span class="lang-ko">KPGA 프로의 30초 골프노트</span><span class="lang-en" lang="en">KPGA Pro’s 30-second golf notes</span></p>
+        <h1 id="heroTitle"><span class="lang-ko">어려운 말 없이,<br><em>한 입씩.</em></span><span class="lang-en" lang="en">Golf, one bite<br><em>at a time.</em></span></h1>
+        <p class="lede"><span class="lang-ko"><strong>KPGA 프로의 30초 골프노트.</strong> 실전 미스샷 교정과 핵심 원리를 짧고 쉬운 쇼츠로 정리해요. 공이 왜 그렇게 날아갔는지, 초보 눈높이로 딱 한 가지만 풀어드려요. 오늘 내 미스샷부터 골라 보세요.</span><span class="lang-en" lang="en"><strong>KPGA Pro’s 30-second golf notes.</strong> Real miss-shot fixes and core principles in short, easy videos. Why did the ball fly that way? One simple point at beginner level. Start with your miss shot today.</span></p>
         <div class="hero-actions">
-          <a class="btn primary" href="#symptoms">내 미스샷 찾기</a>
-          <a class="btn ghost" href="#quiz">1분 퀴즈</a>
+          <a class="btn primary" href="#symptoms"><span class="lang-ko">내 미스샷 찾기</span><span class="lang-en" lang="en">Find my miss shot</span></a>
+          <a class="btn ghost" href="#quiz"><span class="lang-ko">1분 퀴즈</span><span class="lang-en" lang="en">1-min quiz</span></a>
         </div>
         <ul class="hero-stats">
-          <li>미스샷 30가지</li>
-          <li>1분 퀴즈 5문항</li>
-          <li>연습 기록</li>
+          <li><span class="lang-ko">미스샷 30가지</span><span class="lang-en" lang="en">30 miss shots</span></li>
+          <li><span class="lang-ko">1분 퀴즈 5문항</span><span class="lang-en" lang="en">1-min quiz, 5 questions</span></li>
+          <li><span class="lang-ko">연습 기록</span><span class="lang-en" lang="en">Practice log</span></li>
         </ul>
       </div>
       <div class="hero-art">
@@ -75,30 +97,30 @@
   <section class="section" id="how" aria-labelledby="howTitle">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">사용법 3단계</span>
-        <h2 id="howTitle">3분이면 충분해요</h2>
-        <p>오늘 라운드에서 제일 아팠던 공 하나만 떠올려 보세요.</p>
+        <span class="kicker"><span class="lang-ko">사용법 3단계</span><span class="lang-en" lang="en">How it works · 3 steps</span></span>
+        <h2 id="howTitle"><span class="lang-ko">3분이면 충분해요</span><span class="lang-en" lang="en">Three minutes is all you need</span></h2>
+        <p><span class="lang-ko">오늘 라운드에서 제일 아팠던 공 하나만 떠올려 보세요.</span><span class="lang-en" lang="en">Think of the one ball that hurt most in today’s round.</span></p>
       </div>
       <div class="steps">
         <div class="step">
           <span class="step-num" aria-hidden="true">1</span>
           <div>
-            <h3>증상 고르기</h3>
-            <p>오늘 유독 나온 미스샷을 30가지 중에서 하나 고르세요.</p>
+            <h3><span class="lang-ko">증상 고르기</span><span class="lang-en" lang="en">Pick a symptom</span></h3>
+            <p><span class="lang-ko">오늘 유독 나온 미스샷을 30가지 중에서 하나 고르세요.</span><span class="lang-en" lang="en">Choose today’s worst miss from 30 options.</span></p>
           </div>
         </div>
         <div class="step">
           <span class="step-num" aria-hidden="true">2</span>
           <div>
-            <h3>원인 한 줄</h3>
-            <p>왜 그랬는지 쉬운 말로 읽고, 오늘 바꿀 한 가지만 기억해요.</p>
+            <h3><span class="lang-ko">원인 한 줄</span><span class="lang-en" lang="en">One-line cause</span></h3>
+            <p><span class="lang-ko">왜 그랬는지 쉬운 말로 읽고, 오늘 바꿀 한 가지만 기억해요.</span><span class="lang-en" lang="en">Read why in plain words, and remember the one change for today.</span></p>
           </div>
         </div>
         <div class="step">
           <span class="step-num" aria-hidden="true">3</span>
           <div>
-            <h3>공 5개 연습</h3>
-            <p>연습장에서 공 5개만 차례로 쳐 보고, 하나씩 체크해요.</p>
+            <h3><span class="lang-ko">공 5개 연습</span><span class="lang-en" lang="en">5-ball practice</span></h3>
+            <p><span class="lang-ko">연습장에서 공 5개만 차례로 쳐 보고, 하나씩 체크해요.</span><span class="lang-en" lang="en">Hit just five balls in order at the range and check them off one by one.</span></p>
           </div>
         </div>
       </div>
@@ -109,9 +131,9 @@
   <section class="section alt" id="daily" aria-labelledby="dailyTitle">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">오늘의 카드</span>
-        <h2 id="dailyTitle">매일 바뀌는 한 줄</h2>
-        <p>날짜가 바뀌면 새 한입이 열려요. 오늘은 이 한 가지만 해 보세요.</p>
+        <span class="kicker"><span class="lang-ko">오늘의 카드</span><span class="lang-en" lang="en">Today’s card</span></span>
+        <h2 id="dailyTitle"><span class="lang-ko">매일 바뀌는 한 줄</span><span class="lang-en" lang="en">One line that changes daily</span></h2>
+        <p><span class="lang-ko">날짜가 바뀌면 새 한입이 열려요. 오늘은 이 한 가지만 해 보세요.</span><span class="lang-en" lang="en">A new bite opens each day. Try just this one thing today.</span></p>
       </div>
       <div class="daily-card">
         <div class="daily-copy">
@@ -120,7 +142,7 @@
           <p class="daily-tip" id="dailyTip"></p>
           <div class="daily-actions">
             <button type="button" class="btn primary small" id="dailyLink" hidden>관련 증상 연습하러 가기</button>
-            <a class="btn outline-light small" href="#symptoms">증상 30가지 보기</a>
+            <a class="btn outline-light small" href="#symptoms"><span class="lang-ko">증상 30가지 보기</span><span class="lang-en" lang="en">See all 30 symptoms</span></a>
           </div>
         </div>
         <div class="daily-art" aria-hidden="true">
@@ -134,15 +156,15 @@
   <section class="section" id="symptoms" aria-labelledby="symTitle">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">미스샷 30가지</span>
-        <h2 id="symTitle">오늘 공, 어떻게 날아갔나요?</h2>
-        <p>가장 가까운 걸 눌러 보세요. 왜 그런지, 오늘 바꿀 한 가지, 공 5개 연습법, 잘 되고 있는 기준까지 한 번에 정리해 드려요.</p>
+        <span class="kicker"><span class="lang-ko">미스샷 30가지</span><span class="lang-en" lang="en">30 miss shots</span></span>
+        <h2 id="symTitle"><span class="lang-ko">오늘 공, 어떻게 날아갔나요?</span><span class="lang-en" lang="en">Where did today’s ball go?</span></h2>
+        <p><span class="lang-ko">가장 가까운 걸 눌러 보세요. 왜 그런지, 오늘 바꿀 한 가지, 공 5개 연습법, 잘 되고 있는 기준까지 한 번에 정리해 드려요.</span><span class="lang-en" lang="en">Tap the closest one. Why it happens, the one change for today, 5-ball practice and the signs it’s working — all in one place.</span></p>
       </div>
 
       <div class="record" aria-label="내 연습 기록">
-        <div><b id="recBalls">0개</b><span>오늘 체크한 공</span></div>
-        <div><b id="recDone">0가지</b><span>오늘 완료한 증상</span></div>
-        <div><b id="recSessions">0회</b><span>누적 완료</span></div>
+        <div><b id="recBalls">0개</b><span class="lang-ko">오늘 체크한 공</span><span class="lang-en" lang="en">Balls checked today</span></div>
+        <div><b id="recDone">0가지</b><span class="lang-ko">오늘 완료한 증상</span><span class="lang-en" lang="en">Symptoms done today</span></div>
+        <div><b id="recSessions">0회</b><span class="lang-ko">누적 완료</span><span class="lang-en" lang="en">Completed all-time</span></div>
       </div>
 
       <div class="tools">
@@ -157,9 +179,9 @@
       <p class="result-line" id="resultLine" aria-live="polite"></p>
       <div class="cards" id="cards"></div>
       <div class="empty" id="empty">
-        <b>찾는 증상이 없어요.</b>
-        <p>다른 말로 검색해 보세요. 예: 훅, 생크, 벙커, 퍼트</p>
-        <button type="button" class="btn line small" id="emptyReset">전체 증상 보기</button>
+        <b><span class="lang-ko">찾는 증상이 없어요.</span><span class="lang-en" lang="en">No matching symptom.</span></b>
+        <p><span class="lang-ko">다른 말로 검색해 보세요. 예: 훅, 생크, 벙커, 퍼트</span><span class="lang-en" lang="en">Try another word. E.g., hook, shank, bunker, putt</span></p>
+        <button type="button" class="btn line small" id="emptyReset"><span class="lang-ko">전체 증상 보기</span><span class="lang-en" lang="en">Show all symptoms</span></button>
       </div>
       <noscript><p class="result-line">자바스크립트를 켜면 증상 30가지와 1분 퀴즈를 쓸 수 있어요.</p></noscript>
     </div>
@@ -169,9 +191,9 @@
   <section class="section alt" id="quiz" aria-labelledby="quizTitle">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">1분 퀴즈</span>
-        <h2 id="quizTitle">5문항이면 내 약점이 보여요</h2>
-        <p>라운드에서 자주 겪는 미스샷 5문제. 정답을 고르면 바로 쉬운 해설이 붙고, 틀린 증상을 바로 연습하러 갈 수 있어요.</p>
+        <span class="kicker"><span class="lang-ko">1분 퀴즈</span><span class="lang-en" lang="en">1-minute quiz</span></span>
+        <h2 id="quizTitle"><span class="lang-ko">5문항이면 내 약점이 보여요</span><span class="lang-en" lang="en">Five questions show your weak spots</span></h2>
+        <p><span class="lang-ko">라운드에서 자주 겪는 미스샷 5문제. 정답을 고르면 바로 쉬운 해설이 붙고, 틀린 증상을 바로 연습하러 갈 수 있어요.</span><span class="lang-en" lang="en">Five miss shots you meet on the course. Pick an answer, get a simple explanation right away, and jump straight to practice the ones you missed.</span></p>
       </div>
       <div class="quiz-wrap" id="quizBody" aria-live="polite"></div>
     </div>
@@ -181,9 +203,9 @@
   <section class="section" id="round" aria-labelledby="roundTitle">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">라운드 전 체크</span>
-        <h2 id="roundTitle">티 올리기 전, 이것만 5개</h2>
-        <p>출발 전에 하나씩 눌러 보세요. 오늘 하루 동안 체크한 상태가 기억돼요.</p>
+        <span class="kicker"><span class="lang-ko">라운드 전 체크</span><span class="lang-en" lang="en">Pre-round check</span></span>
+        <h2 id="roundTitle"><span class="lang-ko">티 올리기 전, 이것만 5개</span><span class="lang-en" lang="en">Before you tee up, just these five</span></h2>
+        <p><span class="lang-ko">출발 전에 하나씩 눌러 보세요. 오늘 하루 동안 체크한 상태가 기억돼요.</span><span class="lang-en" lang="en">Tap each one before you head out. Today’s checks are remembered for the day.</span></p>
       </div>
       <div class="round" id="roundList"></div>
       <p class="round-status" id="roundStatus" aria-live="polite"></p>
@@ -194,14 +216,14 @@
   <section class="section alt" id="channels" aria-labelledby="chTitle">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">채널</span>
-        <h2 id="chTitle">매일 저녁, 한 입 더</h2>
-        <p>짧은 영상과 한 장짜리 팁을 김민서 골프노트 채널에서 만나요. 내년 2월부터는 직접 찍은 실물 레슨 영상도 올라와요.</p>
+        <span class="kicker"><span class="lang-ko">채널</span><span class="lang-en" lang="en">Channels</span></span>
+        <h2 id="chTitle"><span class="lang-ko">매일 저녁, 한 입 더</span><span class="lang-en" lang="en">Every evening, one more bite</span></h2>
+        <p><span class="lang-ko">짧은 영상과 한 장짜리 팁을 김민서 골프노트 채널에서 만나요. 내년 2월부터는 직접 찍은 실물 레슨 영상도 올라와요.</span><span class="lang-en" lang="en">Short videos and one-card tips on Kim Minseo Golf Note. Real lesson videos filmed from February 2027.</span></p>
       </div>
       <div class="ch-grid" id="chGrid"></div>
       <div class="feedback">
         <div>
-          <h3>스윙 영상 피드백 (베타)</h3>
+          <h3><span class="lang-ko">스윙 영상 피드백 (베타)</span><span class="lang-en" lang="en">Swing video feedback (beta)</span></h3>
           <p id="feedbackHelp"></p>
         </div>
         <a class="btn primary" id="feedbackBtn" href="https://www.instagram.com/golf_hanip_kr/" target="_blank" rel="noopener"></a>
@@ -214,14 +236,14 @@
 <footer>
   <div class="wrap">
     <div class="foot-row">
-      <div class="foot-brand"><img src="logo.svg" alt="" width="30" height="30">김민서 골프노트 <span class="foot-tag">어려운 말 없이, 한 입씩.</span></div>
+      <div class="foot-brand"><img src="logo.svg" alt="" width="30" height="30"><span class="lang-ko">김민서 골프노트 <span class="foot-tag">어려운 말 없이, 한 입씩.</span></span><span class="lang-en" lang="en">Kim Minseo Golf Note <span class="foot-tag">Golf, one bite at a time.</span></span></div>
       <div class="foot-links">
-        <a href="https://www.youtube.com/@golf_hanip" target="_blank" rel="noopener">유튜브</a>
-        <a href="https://www.instagram.com/golf_hanip_kr/" target="_blank" rel="noopener">인스타그램</a>
-        <a href="https://www.threads.com/@golf_hanip_kr" target="_blank" rel="noopener">스레드</a>
+        <a href="https://www.youtube.com/@golf_hanip" target="_blank" rel="noopener"><span class="lang-ko">유튜브</span><span class="lang-en" lang="en">YouTube</span></a>
+        <a href="https://www.instagram.com/golf_hanip_kr/" target="_blank" rel="noopener"><span class="lang-ko">인스타그램</span><span class="lang-en" lang="en">Instagram</span></a>
+        <a href="https://www.threads.com/@golf_hanip_kr" target="_blank" rel="noopener"><span class="lang-ko">스레드</span><span class="lang-en" lang="en">Threads</span></a>
       </div>
     </div>
-    <p class="foot-note">김민서 골프노트 · 골프를 처음 시작한 분을 위한 무료 연습 도구 · @golf_hanip_kr<br>이 페이지의 내용은 일반적인 골프 연습 안내예요. 몸이 아프거나 통증이 있으면 무리하지 말고 전문가와 상담하세요.</p>
+    <p class="foot-note"><span class="lang-ko">김민서 골프노트 · 골프를 처음 시작한 분을 위한 무료 연습 도구 · @golf_hanip_kr<br>이 페이지의 내용은 일반적인 골프 연습 안내예요. 몸이 아프거나 통증이 있으면 무리하지 말고 전문가와 상담하세요.</span><span class="lang-en" lang="en">Kim Minseo Golf Note · Free practice tool for golf beginners · @golf_hanip_kr<br>This page is general golf practice guidance. If you feel pain, don’t push it and see a specialist.</span></p>
   </div>
 </footer>
 

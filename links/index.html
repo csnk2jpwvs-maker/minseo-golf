@@ -228,12 +228,44 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    /* ---------- 한/영 병기 (KR/EN) — 스크립트 없이 체크박스로 전환 (2026-12-31) ---------- */
+    .lang-toggle-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .en { display: none; }
+    #langEn:checked ~ .page .en { display: inline; }
+    #langEn:checked ~ .page .ko { display: none; }
+    .lang-switch {
+      position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 18px; z-index: 2;
+      display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+      border-radius: 999px; border: 1px solid rgba(246, 243, 236, .22);
+      background: rgba(246, 243, 236, .08);
+    }
+    .lang-switch label {
+      display: grid; place-items: center; min-width: 40px; height: 30px; padding: 0 10px;
+      border-radius: 999px; cursor: pointer; user-select: none;
+      font-size: 12.5px; font-weight: 800; letter-spacing: .02em; line-height: 1;
+      color: rgba(246, 243, 236, .78);
+      transition: background .16s ease, color .16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #langEn:not(:checked) ~ .page .lang-switch .opt-ko,
+    #langEn:checked ~ .page .lang-switch .opt-en { background: var(--gold-hi); color: #133A2C; }
+    #langEn:focus-visible ~ .page .lang-switch { outline: 3px solid var(--gold-hi); outline-offset: 3px; }
+    @media (max-width: 359px) {
+      .lang-switch { right: 14px; }
+      .lang-switch label { min-width: 36px; padding: 0 8px; font-size: 12px; }
+    }
   </style>
 </head>
 <body>
+<input type="checkbox" id="langEn" class="lang-toggle-input" aria-label="Switch to English">
 <main class="page">
 
   <header class="profile">
+    <div class="lang-switch" role="group" aria-label="언어 / Language">
+      <label for="langEn" class="opt-ko">KR</label>
+      <label for="langEn" class="opt-en">EN</label>
+    </div>
     <div class="logo" aria-hidden="true">
       <!-- 김민서 골프노트 KM 모노그램 (크림 페이퍼 #F4F0E8 + 차콜 #181A18 · 인라인 SVG) -->
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="김민서 골프노트 KM 로고">
@@ -257,11 +289,11 @@
       </svg>
     </div>
     <div class="idline">
-      <h1>김민서 골프노트</h1>
+      <h1><span class="ko">김민서 골프노트</span><span class="en" lang="en">Kim Minseo Golf Note</span></h1>
       <span class="bar" aria-hidden="true">|</span>
       <span class="handle">@golf_hanip_kr</span>
     </div>
-    <p class="tagline">KPGA 프로의 30초 골프노트 · 매일 저녁 7시<br>내년 2월부터 직접 찍은 실물 레슨 영상 예정</p>
+    <p class="tagline"><span class="ko">KPGA 프로의 30초 골프노트 · 매일 저녁 7시<br>내년 2월부터 직접 찍은 실물 레슨 영상 예정</span><span class="en" lang="en">KPGA Pro’s 30-second golf notes · daily 7 PM<br>Real lesson videos starting February 2027</span></p>
   </header>
 
   <nav class="links" aria-label="김민서 골프노트 링크 모음">
@@ -269,8 +301,8 @@
     <a class="card card--cta" style="--i:0" href="../hanip/">
       <span class="icon" aria-hidden="true">🎯</span>
       <span class="text">
-        <strong>내 미스샷 30초 진단하기</strong>
-        <small>증상 30가지 · 1분 퀴즈 · 연습 기록</small>
+        <strong><span class="ko">내 미스샷 30초 진단하기</span><span class="en" lang="en">Diagnose your miss in 30 seconds</span></strong>
+        <small><span class="ko">증상 30가지 · 1분 퀴즈 · 연습 기록</span><span class="en" lang="en">30 symptoms · 1-min quiz · practice log</span></small>
       </span>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
@@ -278,8 +310,8 @@
     <a class="card" style="--i:1" href="https://www.youtube.com/@golf_hanip" target="_blank" rel="noopener noreferrer">
       <span class="icon" aria-hidden="true">🎬</span>
       <span class="text">
-        <strong>유튜브 김민서 골프노트 보러 가기</strong>
-        <small>매일 저녁 7시 · 30초 골프 쇼츠</small>
+        <strong><span class="ko">유튜브 김민서 골프노트 보러 가기</span><span class="en" lang="en">Watch Kim Minseo Golf Note on YouTube</span></strong>
+        <small><span class="ko">매일 저녁 7시 · 30초 골프 쇼츠</span><span class="en" lang="en">Daily 7 PM · 30-second golf shorts</span></small>
       </span>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
@@ -288,7 +320,7 @@
       <span class="icon" aria-hidden="true">🧵</span>
       <span class="text">
         <strong>Threads @golf_hanip_kr</strong>
-        <small>연습장에서 바로 읽는 짧은 팁</small>
+        <small><span class="ko">연습장에서 바로 읽는 짧은 팁</span><span class="en" lang="en">Short tips to read right at the range</span></small>
       </span>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
@@ -297,7 +329,7 @@
       <span class="icon" aria-hidden="true">📸</span>
       <span class="text">
         <strong>Instagram @golf_hanip_kr</strong>
-        <small>카드뉴스 · 슬라이드 정리</small>
+        <small><span class="ko">카드뉴스 · 슬라이드 정리</span><span class="en" lang="en">Card news · slide summaries</span></small>
       </span>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
@@ -308,11 +340,11 @@
        <a class="card" style="--i:4" href="여기에-링크"><span class="icon" aria-hidden="true">💬</span><span class="text"><strong>레슨 문의 오픈채팅</strong><small>궁금한 점 편하게 물어보세요</small></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>
   -->
 
-  <p class="note"><span class="bubble" aria-hidden="true">🎬</span><span><b>내년 2월부터</b>는 직접 찍은 <b>실물 레슨 영상</b>도 올라와요!</span></p>
+  <p class="note"><span class="bubble" aria-hidden="true">🎬</span><span class="ko"><b>내년 2월부터</b>는 직접 찍은 <b>실물 레슨 영상</b>도 올라와요!</span><span class="en" lang="en"><b>Starting February 2027</b>, real <b>lesson videos</b> filmed by me are coming too!</span></p>
 
-  <p class="note"><span class="bubble" aria-hidden="true">💬</span><span>스윙 고민·레슨 문의는 <b>인스타 DM 또는 댓글</b>로 편하게 남겨 주세요.</span></p>
+  <p class="note"><span class="bubble" aria-hidden="true">💬</span><span class="ko">스윙 고민·레슨 문의는 <b>인스타 DM 또는 댓글</b>로 편하게 남겨 주세요.</span><span class="en" lang="en">Swing questions or lesson inquiries? Leave them in an <b>Instagram DM or comment</b>.</span></p>
 
-  <footer class="foot">© 김민서 골프노트 · @golf_hanip_kr</footer>
+  <footer class="foot"><span class="ko">© 김민서 골프노트 · @golf_hanip_kr</span><span class="en" lang="en">© Kim Minseo Golf Note · @golf_hanip_kr</span></footer>
 </main>
 </body>
 </html>
