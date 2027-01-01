@@ -180,7 +180,7 @@
     en: 'Kim Minseo Golf Note — Golf, one bite at a time'
   };
   var DESC = {
-    ko: 'KPGA 프로의 30초 골프노트. 골프 초보자를 위한 30초 한입 골프 — 미스샷 30가지의 쉬운 원인과 공 5개 연습법, 1분 퀴즈, 오늘의 카드, 라운드 전 체크 5개를 한곳에서 써 보세요. 내년 2월부터 직접 찍은 실물 레슨 영상도 올라와요.',
+    ko: 'KPGA 프로의 30초 골프노트. 골프 초보자를 위한 30초 한입 골프 — 미스샷 30가지의 쉬운 원인과 공 5개 연습법, 1분 퀴즈, 오늘의 카드, 라운드 전 체크 5개를 한곳에서 써 보세요. 2월부터 직접 찍은 실물 레슨 영상도 올라와요.',
     en: 'KPGA Pro’s 30-second golf notes. Beginner-friendly golf in one bite — simple causes and 5-ball practice for 30 common miss shots, a 1-minute quiz, today’s card and a 5-point pre-round check. Real lesson videos filmed from February 2027.'
   };
 

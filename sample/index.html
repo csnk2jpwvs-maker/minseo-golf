@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>김민서 프로의 골프 레슨북 — 맛보기판 (9쪽) | 김민서 골프노트</title>
+  <meta name="description" content="KPGA 프로 김민서의 골프 레슨북 맛보기판. 36쪽 레슨북에서 8쪽을 골라 담은 무료 9쪽 PDF — 국문판·영문판 모두 바로 열고 저장할 수 있어요.">
+  <meta name="theme-color" content="#133A2C">
+  <link rel="canonical" href="https://csnk2jpwvs-maker.github.io/minseo-golf/sample/">
+  <link rel="icon" type="image/svg+xml" href="../logo.svg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="김민서 골프노트">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="김민서 프로의 골프 레슨북 — 맛보기판 (9쪽)">
+  <meta property="og:description" content="36쪽 레슨북에서 8쪽을 골라 담은 무료 9쪽 PDF. 국문판·영문판.">
+  <meta property="og:url" content="https://csnk2jpwvs-maker.github.io/minseo-golf/sample/">
+  <meta property="og:image" content="https://csnk2jpwvs-maker.github.io/minseo-golf/sample/cover_kr.jpg">
+  <meta property="og:image:width" content="720">
+  <meta property="og:image:height" content="1019">
+  <meta property="og:image:alt" content="김민서 프로의 골프 레슨북 맛보기판 표지">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="김민서 프로의 골프 레슨북 — 맛보기판 (9쪽)">
+  <meta name="twitter:description" content="36쪽 레슨북에서 8쪽을 골라 담은 무료 9쪽 PDF. 국문판·영문판.">
+  <meta name="twitter:image" content="https://csnk2jpwvs-maker.github.io/minseo-golf/sample/cover_kr.jpg">
+
+  <style>
+    :root {
+      --green-950: #0B241B;
+      --green-900: #133A2C;
+      --green-800: #1C4F3D;
+      --green-700: #23604B;
+      --cream: #F6F3EC;
+      --ink: #10261E;
+      --muted: #52665B;
+      --gold: #C8A24A;
+      --gold-hi: #E2C274;
+      --line: rgba(246, 243, 236, .14);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      background:
+        radial-gradient(120% 55% at 50% -8%, rgba(200, 162, 74, .20) 0%, rgba(200, 162, 74, 0) 62%),
+        radial-gradient(100% 45% at 50% 108%, rgba(35, 96, 75, .55) 0%, rgba(35, 96, 75, 0) 70%),
+        var(--green-900);
+      color: var(--cream);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* 골프공 딤플을 닮은 은은한 배경 텍스처 (이미지 파일 없음) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle at 5px 5px, rgba(246, 243, 236, .055) 2.1px, transparent 2.6px);
+      background-size: 24px 24px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .35) 45%, transparent 85%);
+      mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .35) 45%, transparent 85%);
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));
+    }
+
+    /* ---------- 상단 바: 뒤로가기 + 언어 전환 ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      min-height: 38px;
+      padding: 0 13px 0 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 243, 236, .22);
+      background: rgba(246, 243, 236, .08);
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .16s ease;
+    }
+    .back svg { width: 17px; height: 17px; flex: none; }
+    .back:active { background: rgba(246, 243, 236, .16); }
+    .back:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 3px; }
+
+    /* 한/영 병기 (KR/EN) — 스크립트 없이 체크박스로 전환 (/links/ 와 같은 방식) */
+    .lang-toggle-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .en { display: none; }
+    #langEn:checked ~ .page .en { display: inline; }
+    #langEn:checked ~ .page .ko { display: none; }
+    .lang-switch {
+      display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+      border-radius: 999px; border: 1px solid rgba(246, 243, 236, .22);
+      background: rgba(246, 243, 236, .08);
+    }
+    .lang-switch label {
+      display: grid; place-items: center; min-width: 40px; height: 30px; padding: 0 10px;
+      border-radius: 999px; cursor: pointer; user-select: none;
+      font-size: 12.5px; font-weight: 800; letter-spacing: .02em; line-height: 1;
+      color: rgba(246, 243, 236, .78);
+      transition: background .16s ease, color .16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #langEn:not(:checked) ~ .page .lang-switch .opt-ko,
+    #langEn:checked ~ .page .lang-switch .opt-en { background: var(--gold-hi); color: #133A2C; }
+    #langEn:focus-visible ~ .page .lang-switch { outline: 3px solid var(--gold-hi); outline-offset: 3px; }
+
+    /* ---------- 히어로 ---------- */
+    .hero { padding: 18px 2px 0; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 7px; margin: 0;
+      padding: 6px 12px 6px 10px; border-radius: 999px;
+      border: 1px solid rgba(226, 194, 116, .46);
+      background: rgba(200, 162, 74, .14);
+      color: var(--gold-hi);
+      font-size: 11px; font-weight: 800; letter-spacing: .09em; line-height: 1.2;
+    }
+    .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-hi); box-shadow: 0 0 0 3px rgba(226, 194, 116, .22); }
+    .hero h1 {
+      margin: 13px 0 0;
+      font-size: 31px; font-weight: 900; line-height: 1.2; letter-spacing: -.04em;
+      color: var(--cream);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, .22);
+    }
+    .hero h1 .gold-dot { color: var(--gold-hi); }
+    .hero .sub {
+      margin: 9px 0 0;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+      color: var(--gold-hi);
+    }
+    .hero .lede {
+      margin: 11px auto 0; max-width: 330px;
+      font-size: 13.8px; line-height: 1.62; letter-spacing: -.01em;
+      color: rgba(246, 243, 236, .84);
+    }
+    .hero .lede b { font-weight: 800; color: var(--cream); }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      margin: 16px 0 0; padding: 0;
+      border-radius: 17px; border: 1px solid var(--line);
+      background: rgba(246, 243, 236, .065);
+      overflow: hidden;
+    }
+    .stats div { padding: 10px 4px 9px; text-align: center; border-left: 1px solid var(--line); }
+    .stats div:first-child { border-left: 0; }
+    .stats b { display: block; font-size: 15.5px; font-weight: 900; letter-spacing: -.02em; color: var(--cream); line-height: 1.3; }
+    .stats div > span { display: block; margin-top: 1px; font-size: 10.8px; font-weight: 600; letter-spacing: -.02em; color: rgba(246, 243, 236, .62); line-height: 1.35; }
+
+    /* ---------- 레슨북 카드 (KR · EN) ---------- */
+    .books { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
+    .book {
+      position: relative;
+      padding: 15px 14px 14px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      background: var(--cream);
+      color: var(--ink);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, .16), 0 14px 28px rgba(0, 0, 0, .22);
+      animation: rise .42s cubic-bezier(.2, .7, .2, 1) both;
+      animation-delay: calc(var(--i, 0) * 70ms);
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+    .book-head { display: flex; align-items: center; gap: 11px; }
+    .chip {
+      flex: none; display: grid; place-items: center;
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(150deg, #1E5441 0%, #133A2C 70%);
+      color: var(--cream); font-size: 12.5px; font-weight: 900; letter-spacing: .04em; line-height: 1;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 3px 8px rgba(16, 38, 30, .22);
+    }
+    .book-head h2 { margin: 0; font-size: 18px; font-weight: 900; line-height: 1.25; letter-spacing: -.03em; color: var(--ink); }
+    .book-head p { margin: 2px 0 0; font-size: 12.3px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; color: var(--muted); }
+
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .shot { display: block; text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+    .shot-img {
+      display: block; aspect-ratio: 210 / 297;
+      border-radius: 12px; overflow: hidden; background: #E7E1D2;
+      box-shadow: 0 1px 0 rgba(16, 38, 30, .10), 0 8px 18px rgba(16, 38, 30, .16), 0 0 0 1px rgba(16, 38, 30, .08);
+      transition: transform .18s ease;
+    }
+    .shot-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .28s ease; }
+    .shot:active .shot-img { transform: scale(.985); }
+    .shot .cap {
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 6px; min-height: 17px;
+      font-size: 11.4px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; color: var(--muted); text-align: center;
+    }
+    @media (hover: hover) {
+      .shot:hover .shot-img img { transform: scale(1.03); }
+      .shot:hover .cap { color: var(--ink); }
+    }
+    .shot:focus-visible .shot-img { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .btns { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 50px; padding: 0 15px; border-radius: 15px;
+      font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1; text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .btn--primary {
+      background: linear-gradient(150deg, #1F5843 0%, #133A2C 72%);
+      color: var(--cream);
+      box-shadow: 0 2px 0 rgba(11, 36, 27, .55), 0 10px 20px rgba(16, 38, 30, .22), inset 0 1px 0 rgba(255, 255, 255, .14);
+    }
+    .btn--primary .arrow { font-size: 14px; line-height: 1; opacity: .85; }
+    .btn--ghost {
+      padding: 0 13px;
+      border: 1.5px solid rgba(16, 38, 30, .22);
+      background: transparent; color: var(--ink);
+      font-size: 14px;
+    }
+    .btn--ghost svg { width: 16px; height: 16px; flex: none; }
+    .btn:active { transform: scale(.98); }
+    .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    @media (hover: hover) {
+      .btn:hover { transform: translateY(-1px); }
+      .btn--primary:hover { box-shadow: 0 4px 0 rgba(11, 36, 27, .5), 0 14px 24px rgba(16, 38, 30, .26), inset 0 1px 0 rgba(255, 255, 255, .14); }
+      .btn--ghost:hover { background: rgba(16, 38, 30, .06); }
+    }
+
+    /* ---------- 9쪽 구성 ---------- */
+    .toc {
+      margin-top: 20px; padding: 15px 15px 11px; border-radius: 22px;
+      border: 1px solid var(--line); background: rgba(246, 243, 236, .065);
+    }
+    .toc h2 { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 15.5px; font-weight: 900; letter-spacing: -.02em; color: var(--cream); }
+    .toc h2 .em { font-size: 15px; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+    .toc ol { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: toc; }
+    .toc li {
+      counter-increment: toc; display: flex; align-items: flex-start; gap: 9px;
+      padding: 7px 0; border-top: 1px solid rgba(246, 243, 236, .09);
+      font-size: 13px; line-height: 1.45; letter-spacing: -.01em; color: rgba(246, 243, 236, .82);
+    }
+    .toc li:first-child { border-top: 0; }
+    .toc li::before {
+      content: counter(toc); flex: none; display: grid; place-items: center;
+      width: 20px; height: 20px; margin-top: 0; border-radius: 7px;
+      background: rgba(200, 162, 74, .18); color: var(--gold-hi);
+      font-size: 11px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1;
+    }
+    .toc li b { font-weight: 800; color: var(--cream); }
+    .toc li .pt { color: rgba(246, 243, 236, .5); }
+
+    /* ---------- 풀버전 안내 ---------- */
+    .full {
+      margin-top: 14px; padding: 15px 15px 14px; border-radius: 20px;
+      border: 1px solid rgba(226, 194, 116, .34);
+      background: linear-gradient(160deg, rgba(200, 162, 74, .17) 0%, rgba(200, 162, 74, .05) 72%);
+    }
+    .full h2 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 14px; font-weight: 900; letter-spacing: -.01em; color: var(--gold-hi); }
+    .full h2 .em { font-size: 14px; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+    .full p { margin: 6px 0 0; font-size: 13.3px; line-height: 1.62; letter-spacing: -.01em; color: rgba(246, 243, 236, .9); }
+    .full a.handle { color: var(--cream); font-weight: 800; text-decoration: underline; text-decoration-color: rgba(226, 194, 116, .7); text-underline-offset: 3px; }
+
+    /* ---------- 하단 돌아가기 · 푸터 ---------- */
+    .back-bottom {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 16px; min-height: 46px; border-radius: 15px;
+      border: 1px solid rgba(246, 243, 236, .22); background: rgba(246, 243, 236, .06);
+      color: var(--cream); font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .16s ease;
+    }
+    .back-bottom:active { background: rgba(246, 243, 236, .14); }
+    .back-bottom:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 3px; }
+    .foot {
+      margin-top: auto;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 11.5px;
+      letter-spacing: .03em;
+      color: rgba(246, 243, 236, .45);
+    }
+
+    @media (max-width: 359px) {
+      .page { padding-left: 14px; padding-right: 14px; }
+      .hero h1 { font-size: 27px; }
+      .book-head h2 { font-size: 16.5px; }
+      .btn { font-size: 14.5px; padding: 0 11px; }
+    }
+    @media (min-width: 500px) {
+      .page { padding-top: 30px; padding-bottom: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<input type="checkbox" id="langEn" class="lang-toggle-input" aria-label="Switch to English">
+<main class="page">
+
+  <div class="topbar">
+    <a class="back" href="../links/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      <span class="ko">링크 모음</span><span class="en" lang="en">All links</span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="언어 / Language">
+      <label for="langEn" class="opt-ko">KR</label>
+      <label for="langEn" class="opt-en">EN</label>
+    </div>
+  </div>
+
+  <header class="hero">
+    <p class="badge"><span class="dot" aria-hidden="true"></span><span class="ko">무료 맛보기판 · FREE SAMPLE</span><span class="en" lang="en">FREE SAMPLE · 9 PAGES</span></p>
+    <h1><span class="ko">김민서 프로의<br>골프 레슨북<span class="gold-dot">.</span></span><span class="en" lang="en">Kim Minseo’s<br>Golf Lesson Book<span class="gold-dot">.</span></span></h1>
+    <p class="sub"><span class="ko">맛보기판 · 9쪽 · 무료</span><span class="en" lang="en">Sample edition · 9 pages · Free</span></p>
+    <p class="lede"><span class="ko">공이 날아가는 이유부터 연습장 30분 루틴까지. <b>36쪽 레슨북</b>에서 가장 많이 보는 8쪽을 골라 담은 맛보기판이에요. A4로 인쇄하거나 아이패드에 넣어 두고 봐도 좋아요.</span><span class="en" lang="en">From why the ball flies to a 30-minute range routine. Eight key pages picked from the <b>36-page lesson book</b>. Print it on A4 or keep it on your iPad.</span></p>
+    <div class="stats" role="list">
+      <div role="listitem"><b><span class="ko">9쪽</span><span class="en" lang="en">9 pages</span></b><span><span class="ko">36쪽 중 8쪽 + 안내</span><span class="en" lang="en">8 of 36 + guide</span></span></div>
+      <div role="listitem"><b>A4</b><span><span class="ko">인쇄 · 아이패드</span><span class="en" lang="en">Print · iPad</span></span></div>
+      <div role="listitem"><b><span class="ko">무료</span><span class="en" lang="en">Free</span></b><span>KR · EN</span></div>
+    </div>
+  </header>
+
+  <section class="books" aria-label="맛보기판 PDF">
+
+    <!-- 국문판 -->
+    <article class="book" style="--i:0">
+      <div class="book-head">
+        <span class="chip" aria-hidden="true">KR</span>
+        <div>
+          <h2><span class="ko">국문판</span><span class="en" lang="en">Korean edition</span></h2>
+          <p><span class="ko">맛보기판 9쪽 · A4 · 2.9 MB</span><span class="en" lang="en">Sample · 9 pages · A4 · 2.9 MB</span></p>
+        </div>
+      </div>
+      <div class="shots">
+        <a class="shot" href="lessonbook_sample_kr.pdf" target="_blank" rel="noopener">
+          <span class="shot-img"><img src="cover_kr.jpg" alt="김민서 프로의 골프 레슨북 맛보기판 국문판 표지" width="720" height="1019"></span>
+          <span class="cap"><span class="ko">1쪽 · 표지</span><span class="en" lang="en">p.1 · Cover</span></span>
+        </a>
+        <a class="shot" href="lessonbook_sample_kr.pdf" target="_blank" rel="noopener">
+          <span class="shot-img"><img src="p4_kr.jpg" alt="국문판 4쪽 어드레스 4체크 미리보기" width="720" height="1019"></span>
+          <span class="cap"><span class="ko">4쪽 · 어드레스 4체크</span><span class="en" lang="en">p.4 · Address 4-Check</span></span>
+        </a>
+      </div>
+      <div class="btns">
+        <a class="btn btn--primary" href="lessonbook_sample_kr.pdf" target="_blank" rel="noopener">
+          <span class="ko">맛보기판 PDF 열기</span><span class="en" lang="en">Open the sample PDF</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost" href="lessonbook_sample_kr.pdf" download="lessonbook_sample_kr.pdf" aria-label="국문판 맛보기판 PDF 저장">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4.5 19.5h15"/></svg>
+          <span class="ko">저장</span><span class="en" lang="en">Save</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- 영문판 -->
+    <article class="book" style="--i:1">
+      <div class="book-head">
+        <span class="chip" aria-hidden="true">EN</span>
+        <div>
+          <h2><span class="ko">영문판</span><span class="en" lang="en">English edition</span></h2>
+          <p><span class="ko">English Edition · 9쪽 · A4 · 0.9 MB</span><span class="en" lang="en">Sample · 9 pages · A4 · 0.9 MB</span></p>
+        </div>
+      </div>
+      <div class="shots">
+        <a class="shot" href="lessonbook_sample_en.pdf" target="_blank" rel="noopener">
+          <span class="shot-img"><img src="cover_en.jpg" alt="Kim Minseo’s Golf Lesson Book sample English edition cover" width="720" height="1019"></span>
+          <span class="cap"><span class="ko">1쪽 · 표지</span><span class="en" lang="en">p.1 · Cover</span></span>
+        </a>
+        <a class="shot" href="lessonbook_sample_en.pdf" target="_blank" rel="noopener">
+          <span class="shot-img"><img src="p4_en.jpg" alt="English edition page 4 — The Address 4-Check preview" width="720" height="1019"></span>
+          <span class="cap"><span class="ko">4쪽 · 어드레스 4체크</span><span class="en" lang="en">p.4 · Address 4-Check</span></span>
+        </a>
+      </div>
+      <div class="btns">
+        <a class="btn btn--primary" href="lessonbook_sample_en.pdf" target="_blank" rel="noopener">
+          <span class="ko">영문판 PDF 열기</span><span class="en" lang="en">Open the sample PDF</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost" href="lessonbook_sample_en.pdf" download="lessonbook_sample_en.pdf" aria-label="영문판 맛보기판 PDF 저장">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4.5 19.5h15"/></svg>
+          <span class="ko">저장</span><span class="en" lang="en">Save</span>
+        </a>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- 9쪽 구성 -->
+  <section class="toc" aria-labelledby="tocTitle">
+    <h2 id="tocTitle"><span class="em" aria-hidden="true">📖</span><span class="ko">맛보기판 9쪽에 담긴 것</span><span class="en" lang="en">What’s inside the 9 pages</span></h2>
+    <ol>
+      <li><span class="ko"><b>표지</b> — FREE SAMPLE 배지</span><span class="en" lang="en"><b>Cover</b> — FREE SAMPLE badge</span></li>
+      <li><span class="ko"><b>목차</b> — 전체 36쪽 미리보기</span><span class="en" lang="en"><b>Contents</b> — preview of all 36 pages</span></li>
+      <li><span class="ko"><b>9구질 지도</b> — 공이 어디서 출발해 어디로 휘었나</span><span class="en" lang="en"><b>The Nine Flights Map</b> — where the ball started and how it curved</span></li>
+      <li><span class="ko"><b>어드레스 4체크</b> — 매 샷 전 3초 점검</span><span class="en" lang="en"><b>The Address 4-Check</b> — a 3-second check before every shot</span></li>
+      <li><span class="ko"><b>미스샷 처방 ①</b> — 슬라이스 · 훅</span><span class="en" lang="en"><b>Miss-Hit Prescription ①</b> — slice · hook</span></li>
+      <li><span class="ko"><b>미스샷 처방 ②</b> — 푸시 · 풀</span><span class="en" lang="en"><b>Miss-Hit Prescription ②</b> — push · pull</span></li>
+      <li><span class="ko"><b>연습장 30분 루틴</b> — 무엇을 몇 개, 어떤 순서로</span><span class="en" lang="en"><b>The 30-minute range routine</b> — what, how many, in what order</span></li>
+      <li><span class="ko"><b>첫날 진단표</b> — 워크북 맛보기</span><span class="en" lang="en"><b>Day-one assessment</b> — a taste of the workbook</span></li>
+      <li><span class="ko"><b>전체 36쪽 풀버전 안내</b></span><span class="en" lang="en"><b>About the full 36-page edition</b></span></li>
+    </ol>
+  </section>
+
+  <!-- 풀버전 안내 -->
+  <section class="full" aria-labelledby="fullTitle">
+    <h2 id="fullTitle"><span class="em" aria-hidden="true">💬</span><span class="ko">풀버전 36쪽은 레슨 회원용이에요</span><span class="en" lang="en">The full 36-page edition is for lesson students</span></h2>
+    <p><span class="ko">맛보기판으로 먼저 살펴보고, 풀버전·레슨이 궁금하면 인스타그램 <a class="handle" href="https://www.instagram.com/golf_hanip_kr/" target="_blank" rel="noopener noreferrer">@golf_hanip_kr</a>로 편하게 DM 주세요.</span><span class="en" lang="en">Look through the sample first — for the full edition or lessons, just DM <a class="handle" href="https://www.instagram.com/golf_hanip_kr/" target="_blank" rel="noopener noreferrer">@golf_hanip_kr</a> on Instagram.</span></p>
+  </section>
+
+  <a class="back-bottom" href="../links/"><span aria-hidden="true">←</span><span class="ko">링크 모음으로 돌아가기</span><span class="en" lang="en">Back to all links</span></a>
+
+  <footer class="foot"><span class="ko">© 김민서 골프노트 · @golf_hanip_kr</span><span class="en" lang="en">© Kim Minseo Golf Note · @golf_hanip_kr</span></footer>
+</main>
+</body>
+</html>
